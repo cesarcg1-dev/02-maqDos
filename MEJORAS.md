@@ -93,7 +93,6 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 
 ## P2 — Calidad y entrega
 
-- [ ] Crear `eslint.config.js` (el export de Lovable no la incluye; `npm run lint` falla).
 - [ ] Pruebas unitarias del cálculo de cotización y de los KPIs.
 - [ ] Ampliar `src/test/app-routing.test.tsx` a todas las rutas.
 - [ ] CI en GitHub Actions: `lint` + `test` + `build`.

@@ -2,6 +2,17 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-06 (tarde, 2) — Lint operativo
+
+- Creado `eslint.config.js` (config plana de ESLint 9) con reglas recomendadas
+  de JavaScript/TypeScript, hooks de React y aviso de Fast Refresh; ignora
+  `routeTree.gen.ts` y carpetas de build (`.output`, `.nitro`, `.tanstack`, `.wrangler`).
+- `npm run lint` ya funciona: **0 errores** y 7 avisos de Fast Refresh en
+  componentes de `src/components/ui/` y `wf.tsx` (inofensivos; shadcn/ui no se
+  modifica). Código de salida 0.
+- No se instaló nada nuevo: las dependencias ya estaban en `devDependencies`.
+- Se retiró de `MEJORAS.md` la tarea pendiente de crear la configuración.
+
 ## 2026-11-06 (tarde) — Entrada por usuario y dashboards por rol
 
 - Pantalla `/entrar` (par `entrar.tsx` + `entrar.lazy.tsx`): tarjetas para

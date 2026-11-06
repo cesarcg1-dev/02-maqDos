@@ -23,8 +23,8 @@ ficticios, sin backend ni base de datos.
 - **Módulo Maquinaria y Activos** (`/maquinaria`): catálogo de equipos por tipo,
   hoja de vida con línea de tiempo (solicitud ➡️ cotización ➡️ trabajo) y planes
   de mantenimiento preventivo. Sin errores de consola; pruebas en verde.
-- `eslint.config.js` no existe (el proyecto exportado de Lovable no lo trae):
-  `npm run lint` falla hasta crearlo. Pendiente de decisión.
+- `eslint.config.js` creado (config plana de ESLint 9): `npm run lint` funciona
+  con **0 errores** y 7 avisos de Fast Refresh (shadcn/ui y `wf.tsx`).
 - Principios **Modular · Lazy Load · Progresivo** aplicados: todas las rutas cargan
   bajo demanda (`<modulo>.lazy.tsx`); app ligera en celular verificada.
 - **Módulo Producción** (`/produccion`): dashboard del piso — KPIs, avance por OT,

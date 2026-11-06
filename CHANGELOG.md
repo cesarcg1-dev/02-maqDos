@@ -31,6 +31,8 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   `/entrar` cuando no hay sesión.
 - `src/lib/session.ts` y `src/hooks/use-sesion.ts`: catálogo de usuarios y
   sesión local de demostración (sin contraseña).
+- `eslint.config.js` (config plana de ESLint 9): `npm run lint` ya funciona
+  (0 errores; avisos de Fast Refresh en componentes shadcn/ui y `wf.tsx`).
 - `Docs/PLAN.md`: plan de fases del proyecto.
 - Principios del proyecto documentados en `Docs/ARQUITECTURA.md`:
   **Modular · Lazy Load · Progresivo**.
