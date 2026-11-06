@@ -17,6 +17,9 @@ ficticios, sin backend ni base de datos.
 - Repositorio git inicializado; `.gitignore` creado (excluye `node_modules`, `.env`, `.vscode`).
 - Primer commit `abf3020` en rama `master` (76 archivos).
 - Documentación base creada: README, AGENTS, MEJORAS, CONTRIBUTING, CHANGELOG, Docs/*.
+- `Docs/PLAN.md` creado: hoja de ruta por fases (wireframe → pantallas conectadas
+  → listado de datos y tablas → backend InsForge/Supabase → integración →
+  diseño final → entrega). Estilos siguen en wireframe hasta conectar pantallas.
 
 ## En curso
 
