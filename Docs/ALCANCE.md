@@ -1,0 +1,73 @@
+# Docs/ALCANCE.md
+
+Qué es este sistema, qué incluye hoy y qué no. Derivado de los wireframes
+existentes en `src/routes/`.
+
+## Qué es
+
+Herramienta de gestión interna para un taller de maquinado: control de clientes
+(CRM), cotizaciones, órdenes de trabajo (OT), inventario de materiales y un
+tablero de control.
+
+## Qué incluye hoy (wireframes, datos ficticios)
+
+### Dashboard — `/`
+- KPIs: OT activas, cotizaciones pendientes, entregas a tiempo / atrasadas.
+- Alertas del día de máquinas (parada / mantenimiento, motivo y desde qué hora).
+- Accesos rápidos: nueva cotización, nueva OT, nuevo cliente, nuevo material,
+  registrar tiempos.
+- Estado de entregas de los próximos 7 días (OT, cliente, pieza, entrega, estado).
+
+### Clientes — `/clientes`
+- Tabla de empresas: contacto directo, teléfono/email, número de oportunidades.
+- Panel de oportunidades en 3 etapas: Prospecto / Negociación / Ganada.
+- Alta de cliente (razón social, RFC, contacto, puesto, teléfono, email).
+- Historial de trabajos por cliente (OT, fecha, descripción, monto, estado).
+
+### Cotizaciones — `/cotizaciones`
+- Contadores por estado: Borrador / Enviada / Aceptada / Rechazada.
+- Tabla con filtros: folio, cliente, concepto, monto, fecha, estado.
+- Alta de cotización: cliente, contacto, descripción, cantidad, estimación
+  (horas diseño, horas maquinado, costo/hora), material necesario
+  (líneas dinámicas), apoyo requerido del cliente (grúa, montacargas,
+  extensiones, permisos) y notas.
+- Total estimado (cálculo aún ficticio).
+
+### Órdenes de Trabajo — `/ordenes`
+- Tablero **Kanban**: Pendiente → En Proceso → Control de Calidad → Terminado
+  (con vista Lista alternativa).
+- Tarjeta de OT: cliente, entrega, prioridad.
+- Alta/detalle de OT: cotización de origen, prioridad, fecha de entrega,
+  máquina asignada, técnico responsable, materiales asignados vs. stock y planos
+  (arrastre de PDF/DWG/STEP).
+- Registrar tiempos: técnico, inicio/fin, piezas buenas/rechazadas, material
+  consumido y observaciones.
+
+### Inventario — `/inventario`
+- Alertas de stock mínimo (comparando existencias contra mínimo por material).
+- Tabla con buscador y filtro por categoría: Aceros, Aluminios, Plásticos
+  ingeniería, Tornillería, Insertos de corte.
+- Alta de material: nombre, categoría, stock actual/mínimo, unidad, proveedor.
+
+## Qué NO incluye (hoy)
+
+- Persistencia real (todo se pierde al recargar).
+- Autenticación, usuarios y permisos.
+- Cálculo de cotización, folios automáticos, PDFs y envío de correo.
+- Descuento automático de inventario y vinculación cotización → OT.
+- Facturación/CFDI, nómina, contabilidad.
+- Multi-sucursal, multi-empresa, aplicación móvil nativa.
+- Reportes exportables (CSV/Excel/PDF) — ver `MEJORAS.md`.
+
+## Reglas del negocio detectadas en los wireframes
+
+- Las OT nacen de cotizaciones aceptadas (campo "Cotización origen").
+- El material se asigna a la OT y se descuenta del inventario al consumirse.
+- Una OT pasa por control de calidad antes de darse por terminada.
+- El stock mínimo genera alerta y aparece destacado en el dashboard/inventario.
+
+## Supuestos y dudas abiertas
+
+- ¿Cuántos usuarios y con qué roles usarán el sistema?
+- ¿Quién administra catálogos (máquinas, materiales, técnicos)?
+- ¿Moneda y redondeo de cotizaciones? (todo está en $ genéricos)

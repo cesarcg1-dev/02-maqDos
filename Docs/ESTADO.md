@@ -1,0 +1,35 @@
+# Docs/ESTADO.md
+
+Estado actual del proyecto. Actualizar al final de cada sesión de trabajo.
+
+**Última actualización:** 2026-11-05
+
+## Dónde va el trabajo
+
+Proyecto **en fase de wireframes**: estructura visual completa con datos
+ficticios, sin backend ni base de datos.
+
+## Hecho (2026-11-05)
+
+- Proyecto descomprimido en `C:\Users\lench\Desktop\MaqdosMex\taller-wireframes`.
+- Dependencias instaladas con npm (528 paquetes; Bun no está instalado).
+- Servidor de desarrollo verificado en http://localhost:8080/ (sin errores de consola).
+- Repositorio git inicializado; `.gitignore` creado (excluye `node_modules`, `.env`, `.vscode`).
+- Primer commit `abf3020` en rama `master` (76 archivos).
+- Documentación base creada: README, AGENTS, MEJORAS, CONTRIBUTING, CHANGELOG, Docs/*.
+
+## En curso
+
+- Nada en curso.
+
+## Pendiente (ver MEJORAS.md)
+
+- Decisiones: backend/base de datos, alojamiento, roles/autenticación, licencia, nombre definitivo.
+- Fundamentos P0: modelo de datos, layout responsivo, estados de carga/vacío/error.
+- Módulos P1: Clientes → Cotizaciones → OT → Inventario → Dashboard.
+
+## Notas
+
+- Para correr la app: `npm run dev` y abrir http://localhost:8080/ (Golive no sirve).
+- El servidor de desarrollo puede seguir corriendo en segundo plano; si el puerto
+  8080 está ocupado, ya hay uno activo.

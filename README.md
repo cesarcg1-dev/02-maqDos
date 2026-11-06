@@ -1,29 +1,64 @@
-# Welcome to your Lovable project
+# Taller — Sistema de Gestión
 
-This project was built with [Lovable](https://lovable.dev).
+Sistema de gestión para un **taller de maquinado**: clientes (CRM), cotizaciones,
+órdenes de trabajo (OT), inventario de materiales y un tablero de control (dashboard).
 
-## Build with Lovable
+> **Estado actual:** el proyecto contiene los **wireframes** (esqueleto visual con
+> datos ficticios). Todavía no hay backend, base de datos ni autenticación.
+> Ver [Docs/ESTADO.md](Docs/ESTADO.md) para el avance y [MEJORAS.md](MEJORAS.md)
+> para la hoja de ruta hacia el sistema real.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Requisitos
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Node.js 24+** y **npm 11+**
+- (Opcional) VS Code con la extensión de vista previa “Simple Browser” para abrir
+  la app dentro del editor.
 
-## Development
+> **No usar Golive / Live Server:** este proyecto necesita Vite para compilar
+> TypeScript y React. Live Server solo sirve archivos estáticos y la app no arranca.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Instalación
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
 ```
 
-## Built with
+## Comandos
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+| Comando            | Qué hace                                            |
+| ------------------ | --------------------------------------------------- |
+| `npm run dev`      | Servidor de desarrollo en **http://localhost:8080/** |
+| `npm run build`    | Build de producción                                  |
+| `npm run preview`  | Sirve el build de producción                          |
+| `npm run test`     | Pruebas (Vitest)                                     |
+| `npm run lint`     | ESLint                                               |
+| `npm run format`   | Prettier                                             |
+
+## Estructura
+
+```
+src/
+  routes/          Páginas (ruteo por archivo de TanStack Router)
+  components/
+    wf.tsx         Componentes de wireframe (Shell, Table, FormPanel...)
+    ui/            Componentes shadcn/ui (no editar salvo necesidad)
+  lib/             Utilidades y reporte de errores
+  hooks/           Hooks compartidos
+  test/            Pruebas
+Docs/              Documentación del proyecto (estado, bitácora, alcance...)
+```
+
+## Documentación
+
+- [Docs/ESTADO.md](Docs/ESTADO.md) — dónde va el trabajo hoy
+- [Docs/BITACORA.md](Docs/BITACORA.md) — registro de sesiones
+- [Docs/ALCANCE.md](Docs/ALCANCE.md) — qué incluye y qué no
+- [Docs/ARQUITECTURA.md](Docs/ARQUITECTURA.md) — cómo está hecho
+- [MEJORAS.md](MEJORAS.md) — pendientes y hoja de ruta
+- [CONTRIBUTING.md](CONTRIBUTING.md) — cómo trabajar en el repo
+- [AGENTS.md](AGENTS.md) — reglas para asistentes de IA
+
+## Stack
+
+React 19 · TypeScript (strict) · TanStack Start / Router / Query · Vite 8 ·
+Tailwind CSS 4 · shadcn/ui · Vitest · generado originalmente con Lovable
