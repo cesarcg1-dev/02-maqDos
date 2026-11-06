@@ -60,6 +60,9 @@ src/
 
 ## Rutas
 
+Inventario con ID por pantalla (`P-01`…`P-12`): ver
+[`Docs/PANTALLAS.md`](./PANTALLAS.md).
+
 Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
 `<modulo>.tsx` con la ruta y el `head`, y `<modulo>.lazy.tsx` con el componente.
 

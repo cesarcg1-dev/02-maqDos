@@ -33,6 +33,8 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   sesión local de demostración (sin contraseña).
 - `eslint.config.js` (config plana de ESLint 9): `npm run lint` ya funciona
   (0 errores; avisos de Fast Refresh en componentes shadcn/ui y `wf.tsx`).
+- `Docs/PANTALLAS.md`: inventario de las 12 pantallas con ID (`P-01`–`P-12`),
+  URL, archivos, estado y matriz de acceso por rol.
 - `Docs/PLAN.md`: plan de fases del proyecto.
 - Principios del proyecto documentados en `Docs/ARQUITECTURA.md`:
   **Modular · Lazy Load · Progresivo**.

@@ -2,6 +2,13 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-06 (tarde, 3) — Inventario de pantallas
+
+- Creado `Docs/PANTALLAS.md`: árbol de las 12 pantallas con ID (`P-01`–`P-12`),
+  URL, archivos, estado y matriz de acceso por rol; incluye las piezas de
+  sistema (`L-01`, `L-02`) y la regla para asignar IDs a pantallas nuevas.
+- Enlazado desde `Docs/ARQUITECTURA.md`, `Docs/ESTADO.md` y `CHANGELOG.md`.
+
 ## 2026-11-06 (tarde, 2) — Lint operativo
 
 - Creado `eslint.config.js` (config plana de ESLint 9) con reglas recomendadas

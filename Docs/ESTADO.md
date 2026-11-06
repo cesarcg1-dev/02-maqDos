@@ -35,6 +35,7 @@ ficticios, sin backend ni base de datos.
 - **Acceso por rol (simulado)**: `/entrar` con 5 usuarios; cada rol ve su
   dashboard y menú filtrado (dueño, operador, gerente, almacén y personal).
   Sin sesión redirige a `/entrar`. Autenticación real pendiente (fase 4).
+- Inventario de pantallas con IDs en `Docs/PANTALLAS.md` (`P-01` a `P-12`).
 
 ## En curso
 
