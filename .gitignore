@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Build / salida
+dist/
+dist-ssr/
+.output/
+.vercel/
+.netlify/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor (configuracion personal)
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+*.tsbuildinfo

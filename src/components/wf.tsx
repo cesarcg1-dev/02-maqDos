@@ -1,0 +1,118 @@
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+
+const nav = [
+  { to: "/", label: "Dashboard" },
+  { to: "/clientes", label: "Clientes (CRM)" },
+  { to: "/cotizaciones", label: "Cotizaciones" },
+  { to: "/ordenes", label: "Órdenes de Trabajo" },
+  { to: "/inventario", label: "Inventario" },
+] as const;
+
+export function Shell({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="flex min-h-screen bg-background font-mono text-foreground">
+      <aside className="w-56 shrink-0 border-r-2 border-dashed border-border p-4">
+        <div className="wf-box mb-6 p-3 text-center text-sm font-bold">[ LOGO TALLER ]</div>
+        <nav className="flex flex-col gap-2">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} className="wf-nav" activeProps={{ className: "wf-nav wf-nav-active" }} activeOptions={{ exact: true }}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      </aside>
+      <main className="flex-1 p-6">
+        <header className="mb-6 flex items-center justify-between border-b-2 border-dashed border-border pb-4">
+          <h1 className="text-2xl font-bold">{title}</h1>
+          <div className="flex gap-2">{actions}</div>
+        </header>
+        <div className="space-y-6">{children}</div>
+      </main>
+    </div>
+  );
+}
+
+export function Box({ title, children, className = "" }: { title?: string; children: ReactNode; className?: string }) {
+  return (
+    <section className={`wf-box p-4 ${className}`}>
+      {title && <h2 className="mb-3 text-sm font-bold uppercase tracking-wide">{title}</h2>}
+      {children}
+    </section>
+  );
+}
+
+export function Btn({ children, primary, onClick }: { children: ReactNode; primary?: boolean; onClick?: () => void }) {
+  return <button onClick={onClick} className={primary ? "wf-btn wf-btn-primary" : "wf-btn"}>{children}</button>;
+}
+
+export function Tag({ children }: { children: ReactNode }) {
+  return <span className="wf-tag">{children}</span>;
+}
+
+export function Table({ cols, rows }: { cols: string[]; rows: ReactNode[][] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead>
+          <tr>{cols.map((c) => <th key={c} className="border-b-2 border-border p-2">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-b border-dashed border-border">
+              {r.map((c, j) => <td key={j} className="p-2">{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function Field({ label, type = "text", options, area }: { label: string; type?: string; options?: string[]; area?: boolean }) {
+  return (
+    <label className="flex flex-col gap-1 text-xs">
+      <span className="font-bold">{label}</span>
+      {options ? (
+        <select className="wf-input">{options.map((o) => <option key={o}>{o}</option>)}</select>
+      ) : area ? (
+        <textarea className="wf-input h-20" placeholder="..." />
+      ) : (
+        <input type={type} className="wf-input" placeholder="________" />
+      )}
+    </label>
+  );
+}
+
+export function Upload({ label }: { label: string }) {
+  return (
+    <div className="flex flex-col gap-1 text-xs">
+      <span className="font-bold">{label}</span>
+      <div className="wf-placeholder flex h-20 items-center justify-center">[ Arrastrar archivos PDF / DWG / STEP ]</div>
+    </div>
+  );
+}
+
+export function useToggle() {
+  const [open, setOpen] = useState(false);
+  return { open, toggle: () => setOpen((o) => !o) };
+}
+
+export function FormPanel({ title, open, onClose, children }: { title: string; open: boolean; onClose: () => void; children: ReactNode }) {
+  if (!open) return null;
+  return (
+    <div className="wf-overlay fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="wf-box max-h-[90vh] w-full max-w-2xl overflow-auto bg-background p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-4 flex items-center justify-between border-b-2 border-dashed border-border pb-2">
+          <h2 className="text-lg font-bold">{title}</h2>
+          <button onClick={onClose} className="wf-btn">✕</button>
+        </div>
+        {children}
+        <div className="mt-6 flex justify-end gap-2">
+          <Btn onClick={onClose}>Cancelar</Btn>
+          <Btn primary onClick={onClose}>Guardar</Btn>
+        </div>
+      </div>
+    </div>
+  );
+}
