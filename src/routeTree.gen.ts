@@ -20,32 +20,32 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
 const ClientesRoute = ClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/clientes.lazy').then((d) => d.Route))
 const CotizacionesRoute = CotizacionesRouteImport.update({
   id: '/cotizaciones',
   path: '/cotizaciones',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/cotizaciones.lazy').then((d) => d.Route))
 const InventarioRoute = InventarioRouteImport.update({
   id: '/inventario',
   path: '/inventario',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/inventario.lazy').then((d) => d.Route))
 const MaquinariaRoute = MaquinariaRouteImport.update({
   id: '/maquinaria',
   path: '/maquinaria',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/maquinaria.lazy').then((d) => d.Route))
 const OrdenesRoute = OrdenesRouteImport.update({
   id: '/ordenes',
   path: '/ordenes',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/ordenes.lazy').then((d) => d.Route))
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute

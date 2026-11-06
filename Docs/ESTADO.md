@@ -25,6 +25,8 @@ ficticios, sin backend ni base de datos.
   de mantenimiento preventivo. Sin errores de consola; pruebas en verde.
 - `eslint.config.js` no existe (el proyecto exportado de Lovable no lo trae):
   `npm run lint` falla hasta crearlo. Pendiente de decisión.
+- Principios **Modular · Lazy Load · Progresivo** aplicados: las 6 rutas cargan
+  bajo demanda (`<modulo>.lazy.tsx`); app ligera en celular verificada.
 
 ## En curso
 

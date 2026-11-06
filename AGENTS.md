@@ -22,6 +22,11 @@ todavía**: todos los datos son ficticios y viven en los propios componentes.
 
 ## Reglas de código
 
+- **Modular, Lazy Load, Progresivo** (ver `Docs/ARQUITECTURA.md`): una ruta
+  nueva son **dos archivos** — `<modulo>.tsx` (ruta + `head`) y
+  `<modulo>.lazy.tsx` (componente, `createLazyFileRoute`). La app debe sentirse
+  ligera en celular: nada de dependencias pesadas importadas de forma
+  estática; si hacen falta, `import()` bajo demanda.
 - TypeScript estricto; alias `@/` apunta a `src/`.
 - **No editar `src/routeTree.gen.ts`** (se autogenera).
 - **No añadir plugins duplicados en `vite.config.ts`** (TanStack/Vite ya los incluye;

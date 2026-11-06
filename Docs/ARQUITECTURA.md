@@ -2,6 +2,26 @@
 
 Cómo está hecho el proyecto y por qué.
 
+## Principios del proyecto
+
+**Modular · Lazy Load · Progresivo** (regla del dueño, 2026-11-05):
+
+1. **Modular** — Cada pantalla vive en `src/routes/<modulo>.tsx` (definición de
+   ruta y metadatos `head`) y `src/routes/<modulo>.lazy.tsx` (componente). Lo
+   compartido va en `src/components/`, utilidades en `src/lib/`, hooks en
+   `src/hooks/`. Ningún módulo importa internals de otro; se comparte solo lo
+   que está en esas carpetas comunes.
+2. **Lazy Load** — Cada ruta carga su código **bajo demanda**: el router emite
+   `import()` dinámico hacia el `.lazy.tsx`. Regla: ruta nueva = crear **ambos**
+   archivos. No importar librerías pesadas (gráficas, PDF, Excel) de forma
+   estática; si se usan, cargarlas con `import()` al momento de necesitarlas.
+3. **Progresivo** — La app debe sentirse **ligera en celular**: un operador no
+   debe descargar toda la app para subir su formulario. Reglas prácticas: SSR
+   con la primera vista lista sin esperar a JS (ya lo hace TanStack Start),
+   Tailwind 4 (CSS mínimo), iconos SVG (lucide), imágenes optimizadas si se
+   agregan, cero dependencias pesadas sin justificar, y cada módulo funciona de
+   forma independiente.
+
 ## Visión general
 
 SPA con renderizado del lado del servidor (SSR) de TanStack Start. El ruteo es
@@ -40,7 +60,10 @@ src/
 
 ## Rutas
 
-| Archivo               | URL          | Módulo                |
+Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
+`<modulo>.tsx` con la ruta y el `head`, y `<modulo>.lazy.tsx` con el componente.
+
+| Archivo (ruta + .lazy) | URL          | Módulo                |
 | --------------------- | ------------ | --------------------- |
 | `routes/index.tsx`    | `/`          | Dashboard (Centro de Control) |
 | `routes/clientes.tsx` | `/clientes`  | Clientes (CRM)        |

@@ -2,6 +2,19 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-05 (noche) — Principios: Modular, Lazy Load, Progresivo
+
+- Definidos los principios del proyecto en `Docs/ARQUITECTURA.md` y `AGENTS.md`.
+- "Progresivo" según el dueño: la app debe ser ligera al abrirla en celular;
+  un operador no debe descargar toda la app para subir su formulario.
+- Las 6 rutas convertidas a **code splitting por ruta**: componente en
+  `<modulo>.lazy.tsx` (`createLazyFileRoute`), `head` en `<modulo>.tsx`.
+  `routeTree.gen.ts` emite `import()` dinámico (verificado).
+- Verificado en navegador: las 6 rutas abren sin errores de consola;
+  `npm run test` en verde.
+- Regla para rutas nuevas documentada: crear siempre el par `.tsx` + `.lazy.tsx`;
+  librerías pesadas solo con `import()` bajo demanda.
+
 ## 2026-11-05 (tarde) — Módulo Maquinaria y Activos
 
 - Nueva ruta `/maquinaria`: catálogo de equipos (filtro por tipo: tornos
