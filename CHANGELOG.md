@@ -11,6 +11,11 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   hoja de vida por máquina (solicitud ➡️ cotización ➡️ trabajo) y planes de
   mantenimiento preventivo. Estilo wireframe, datos ficticios.
 - Acceso "Maquinaria" en el menú lateral; botón `.wf-btn` sin salto de línea.
+- Pantalla **Producción** (`/produccion`): dashboard del piso con KPIs del día,
+  avance por OT (barra y semáforo), estado de máquinas ahora, eficiencia por
+  técnico, cola de trabajo y alertas de producción; "+ Reportar paro".
+  Estilo wireframe, datos ficticios.
+- Acceso "Producción" en el menú lateral.
 - `Docs/PLAN.md`: plan de fases del proyecto.
 - Principios del proyecto documentados en `Docs/ARQUITECTURA.md`:
   **Modular · Lazy Load · Progresivo**.
@@ -21,7 +26,9 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   metadatos. Cada pantalla se descarga bajo demanda (ligera en celular).
 
 ### Corregido
-- Ninguno.
+- Desbordamiento horizontal en ventanas angostas: `main` con `min-w-0` y
+  `flex-wrap` en el encabezado y las acciones.
+- `.wf-tag` con `white-space: nowrap` (las etiquetas ya no se parten).
 
 ## [0.1.0] — 2026-11-05
 

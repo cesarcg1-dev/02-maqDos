@@ -69,6 +69,7 @@ Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
 | `routes/clientes.tsx` | `/clientes`  | Clientes (CRM)        |
 | `routes/cotizaciones.tsx` | `/cotizaciones` | Cotizaciones       |
 | `routes/ordenes.tsx`  | `/ordenes`   | Órdenes de Trabajo    |
+| `routes/produccion.tsx` | `/produccion` | Producción (dashboard) |
 | `routes/inventario.tsx` | `/inventario` | Inventario           |
 | `routes/maquinaria.tsx` | `/maquinaria` | Maquinaria y Activos |
 | `routes/__root.tsx`   | (layout)     | Shell raíz, 404 y página de error |

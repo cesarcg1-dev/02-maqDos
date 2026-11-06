@@ -59,6 +59,15 @@ tablero de control.
   próxima fecha (con vencidas destacadas), frecuencia y responsable.
 - Alta de equipo y programar mantenimiento (formularios de relleno).
 
+### Producción — `/produccion`
+- KPIs del día: OT en proceso, piezas buenas/rechazadas, avance vs programa, paros de máquina.
+- Avance por OT: máquina, técnico, barra de progreso, entrega y semáforo.
+- Estado de máquinas en tiempo real (operando / parada / mantenimiento, minutos de paro).
+- Eficiencia por técnico: piezas buenas, rechazadas, horas y cumplimiento.
+- Cola de trabajo (próximas OT por entregar) y alertas de producción
+  (material faltante, planos sin liberar, retrabajos, atrasos).
+- Reporte de paro de máquina (formulario de relleno, sin guardar).
+
 ## Qué NO incluye (hoy)
 
 - Persistencia real (todo se pierde al recargar).

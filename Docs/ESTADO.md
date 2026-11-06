@@ -27,6 +27,8 @@ ficticios, sin backend ni base de datos.
   `npm run lint` falla hasta crearlo. Pendiente de decisión.
 - Principios **Modular · Lazy Load · Progresivo** aplicados: las 6 rutas cargan
   bajo demanda (`<modulo>.lazy.tsx`); app ligera en celular verificada.
+- **Módulo Producción** (`/produccion`): dashboard del piso — KPIs, avance por OT,
+  máquinas ahora, eficiencia por técnico, cola y alertas. Sin errores de consola.
 
 ## En curso
 

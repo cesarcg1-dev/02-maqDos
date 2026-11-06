@@ -6,6 +6,7 @@ const nav = [
   { to: "/clientes", label: "Clientes (CRM)" },
   { to: "/cotizaciones", label: "Cotizaciones" },
   { to: "/ordenes", label: "Órdenes de Trabajo" },
+  { to: "/produccion", label: "Producción" },
   { to: "/inventario", label: "Inventario" },
   { to: "/maquinaria", label: "Maquinaria" },
 ] as const;
@@ -23,10 +24,10 @@ export function Shell({ title, children, actions }: { title: string; children: R
           ))}
         </nav>
       </aside>
-      <main className="flex-1 p-6">
-        <header className="mb-6 flex items-center justify-between border-b-2 border-dashed border-border pb-4">
+      <main className="min-w-0 flex-1 p-6">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-border pb-4">
           <h1 className="text-2xl font-bold">{title}</h1>
-          <div className="flex gap-2">{actions}</div>
+          <div className="flex flex-wrap gap-2">{actions}</div>
         </header>
         <div className="space-y-6">{children}</div>
       </main>

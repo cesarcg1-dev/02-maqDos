@@ -15,6 +15,7 @@ import { Route as CotizacionesRouteImport } from './routes/cotizaciones'
 import { Route as InventarioRouteImport } from './routes/inventario'
 import { Route as MaquinariaRouteImport } from './routes/maquinaria'
 import { Route as OrdenesRouteImport } from './routes/ordenes'
+import { Route as ProduccionRouteImport } from './routes/produccion'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const OrdenesRoute = OrdenesRouteImport.update({
   path: '/ordenes',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/ordenes.lazy').then((d) => d.Route))
+const ProduccionRoute = ProduccionRouteImport.update({
+  id: '/produccion',
+  path: '/produccion',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/produccion.lazy').then((d) => d.Route))
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/inventario': typeof InventarioRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
+  '/produccion': typeof ProduccionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/inventario': typeof InventarioRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
+  '/produccion': typeof ProduccionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/inventario': typeof InventarioRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
+  '/produccion': typeof ProduccionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/inventario'
     | '/maquinaria'
     | '/ordenes'
+    | '/produccion'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/inventario'
     | '/maquinaria'
     | '/ordenes'
+    | '/produccion'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/inventario'
     | '/maquinaria'
     | '/ordenes'
+    | '/produccion'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   InventarioRoute: typeof InventarioRoute
   MaquinariaRoute: typeof MaquinariaRoute
   OrdenesRoute: typeof OrdenesRoute
+  ProduccionRoute: typeof ProduccionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdenesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/produccion': {
+      id: '/produccion'
+      path: '/produccion'
+      fullPath: '/produccion'
+      preLoaderRoute: typeof ProduccionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   InventarioRoute: InventarioRoute,
   MaquinariaRoute: MaquinariaRoute,
   OrdenesRoute: OrdenesRoute,
+  ProduccionRoute: ProduccionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

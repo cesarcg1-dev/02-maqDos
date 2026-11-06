@@ -2,6 +2,20 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-05 (noche, 2) — Pantalla Producción (dashboard)
+
+- Nueva ruta `/produccion` (par `produccion.tsx` + `produccion.lazy.tsx`):
+  KPIs del día, avance por OT con barra y semáforo, estado de máquinas ahora,
+  eficiencia por técnico, cola de trabajo y alertas de producción.
+- Menú lateral: "Producción" entre Órdenes e Inventario.
+- Accesos: registrar tiempos / nueva OT (a /ordenes) y "+ Reportar paro"
+  (formulario de relleno).
+- `styles.css`: `.wf-tag` ahora `white-space: nowrap` (las etiquetas ya no se
+  parten en dos líneas).
+- `wf.tsx`: `main` con `min-w-0` y encabezado/acciones con `flex-wrap` — la
+  página ya no se sale de la pantalla en ventanas angostas.
+- Verificado en navegador sin errores de consola; `npm run test` en verde.
+
 ## 2026-11-05 (noche) — Principios: Modular, Lazy Load, Progresivo
 
 - Definidos los principios del proyecto en `Docs/ARQUITECTURA.md` y `AGENTS.md`.

@@ -64,6 +64,13 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 - [ ] Planes de preventivo con calendario real y aviso de próximas/vencidas.
 - [ ] Vincular las alertas del dashboard con el estado real de las máquinas.
 
+### Producción
+- [ ] KPIs reales desde OT y registro de tiempos (piezas, rechazos, cumplimiento).
+- [ ] Avance por OT en tiempo real.
+- [ ] Reportar paro vinculado a máquina + OT; aviso automático a mantenimiento.
+- [ ] Eficiencia por técnico/máquina calculada, no capturada.
+- [ ] Alertas enlazadas con inventario (material faltante) y planos pendientes.
+
 ### Reportes y exportación
 - [ ] Exportar tablas a CSV / Excel.
 - [ ] Reporte de productividad por técnico y por máquina.
