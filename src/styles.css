@@ -154,7 +154,7 @@
 @layer components {
   .wf-box { border: 2px solid var(--border); border-radius: 4px; }
   .wf-placeholder { border: 2px dashed var(--border); background: var(--muted); border-radius: 4px; }
-  .wf-btn { border: 2px solid var(--border); padding: 0.35rem 0.75rem; font-size: 0.8rem; border-radius: 4px; background: var(--background); }
+  .wf-btn { border: 2px solid var(--border); padding: 0.35rem 0.75rem; font-size: 0.8rem; border-radius: 4px; background: var(--background); white-space: nowrap; }
   .wf-btn:hover { background: var(--muted); }
   .wf-btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
   .wf-btn-primary:hover { background: var(--foreground); }

@@ -47,6 +47,7 @@ src/
 | `routes/cotizaciones.tsx` | `/cotizaciones` | Cotizaciones       |
 | `routes/ordenes.tsx`  | `/ordenes`   | Órdenes de Trabajo    |
 | `routes/inventario.tsx` | `/inventario` | Inventario           |
+| `routes/maquinaria.tsx` | `/maquinaria` | Maquinaria y Activos |
 | `routes/__root.tsx`   | (layout)     | Shell raíz, 404 y página de error |
 
 ## Convenciones

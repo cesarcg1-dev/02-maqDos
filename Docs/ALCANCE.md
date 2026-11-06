@@ -49,6 +49,16 @@ tablero de control.
   ingeniería, Tornillería, Insertos de corte.
 - Alta de material: nombre, categoría, stock actual/mínimo, unidad, proveedor.
 
+### Maquinaria y Activos — `/maquinaria`
+- Catálogo de equipos convencionales y CNC, filtrable por tipo (tornos
+  convencionales, fresadoras, centros CNC, mandrinadoras, rectificadoras).
+- Aviso de equipos fuera de servicio (PARADA / MANTENIMIENTO).
+- **Hoja de vida por máquina**: línea de tiempo cronológica
+  Solicitud ➡️ Cotización ➡️ Trabajos de mantenimiento ejecutados.
+- **Planes de mantenimiento preventivo**: tareas programadas ordenadas por
+  próxima fecha (con vencidas destacadas), frecuencia y responsable.
+- Alta de equipo y programar mantenimiento (formularios de relleno).
+
 ## Qué NO incluye (hoy)
 
 - Persistencia real (todo se pierde al recargar).

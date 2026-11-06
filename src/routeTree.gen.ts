@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as CotizacionesRouteImport } from './routes/cotizaciones'
 import { Route as InventarioRouteImport } from './routes/inventario'
+import { Route as MaquinariaRouteImport } from './routes/maquinaria'
 import { Route as OrdenesRouteImport } from './routes/ordenes'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const InventarioRoute = InventarioRouteImport.update({
   path: '/inventario',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaquinariaRoute = MaquinariaRouteImport.update({
+  id: '/maquinaria',
+  path: '/maquinaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrdenesRoute = OrdenesRouteImport.update({
   id: '/ordenes',
   path: '/ordenes',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
   '/inventario': typeof InventarioRoute
+  '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
   '/inventario': typeof InventarioRoute
+  '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
 }
 export interface FileRoutesById {
@@ -61,19 +69,33 @@ export interface FileRoutesById {
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
   '/inventario': typeof InventarioRoute
+  '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/clientes' | '/cotizaciones' | '/inventario' | '/ordenes'
+  fullPaths:
+    | '/'
+    | '/clientes'
+    | '/cotizaciones'
+    | '/inventario'
+    | '/maquinaria'
+    | '/ordenes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/clientes' | '/cotizaciones' | '/inventario' | '/ordenes'
+  to:
+    | '/'
+    | '/clientes'
+    | '/cotizaciones'
+    | '/inventario'
+    | '/maquinaria'
+    | '/ordenes'
   id:
     | '__root__'
     | '/'
     | '/clientes'
     | '/cotizaciones'
     | '/inventario'
+    | '/maquinaria'
     | '/ordenes'
   fileRoutesById: FileRoutesById
 }
@@ -82,6 +104,7 @@ export interface RootRouteChildren {
   ClientesRoute: typeof ClientesRoute
   CotizacionesRoute: typeof CotizacionesRoute
   InventarioRoute: typeof InventarioRoute
+  MaquinariaRoute: typeof MaquinariaRoute
   OrdenesRoute: typeof OrdenesRoute
 }
 
@@ -115,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InventarioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maquinaria': {
+      id: '/maquinaria'
+      path: '/maquinaria'
+      fullPath: '/maquinaria'
+      preLoaderRoute: typeof MaquinariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ordenes': {
       id: '/ordenes'
       path: '/ordenes'
@@ -130,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClientesRoute: ClientesRoute,
   CotizacionesRoute: CotizacionesRoute,
   InventarioRoute: InventarioRoute,
+  MaquinariaRoute: MaquinariaRoute,
   OrdenesRoute: OrdenesRoute,
 }
 export const routeTree = rootRouteImport

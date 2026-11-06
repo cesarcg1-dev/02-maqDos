@@ -57,12 +57,20 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 - [ ] Proveedores y último costo de compra.
 - [ ] Reporte de valor de inventario.
 
+### Maquinaria y Activos
+- [ ] CRUD real de equipos (alta/baja/edición, historial de estado).
+- [ ] Hoja de vida vinculada: solicitudes de servicio → cotizaciones de
+      reparación → trabajos ejecutados, por máquina.
+- [ ] Planes de preventivo con calendario real y aviso de próximas/vencidas.
+- [ ] Vincular las alertas del dashboard con el estado real de las máquinas.
+
 ### Reportes y exportación
 - [ ] Exportar tablas a CSV / Excel.
 - [ ] Reporte de productividad por técnico y por máquina.
 
 ## P2 — Calidad y entrega
 
+- [ ] Crear `eslint.config.js` (el export de Lovable no la incluye; `npm run lint` falla).
 - [ ] Pruebas unitarias del cálculo de cotización y de los KPIs.
 - [ ] Ampliar `src/test/app-routing.test.tsx` a todas las rutas.
 - [ ] CI en GitHub Actions: `lint` + `test` + `build`.

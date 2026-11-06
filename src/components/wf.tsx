@@ -7,6 +7,7 @@ const nav = [
   { to: "/cotizaciones", label: "Cotizaciones" },
   { to: "/ordenes", label: "Órdenes de Trabajo" },
   { to: "/inventario", label: "Inventario" },
+  { to: "/maquinaria", label: "Maquinaria" },
 ] as const;
 
 export function Shell({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {

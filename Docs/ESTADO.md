@@ -20,6 +20,11 @@ ficticios, sin backend ni base de datos.
 - `Docs/PLAN.md` creado: hoja de ruta por fases (wireframe → pantallas conectadas
   → listado de datos y tablas → backend InsForge/Supabase → integración →
   diseño final → entrega). Estilos siguen en wireframe hasta conectar pantallas.
+- **Módulo Maquinaria y Activos** (`/maquinaria`): catálogo de equipos por tipo,
+  hoja de vida con línea de tiempo (solicitud ➡️ cotización ➡️ trabajo) y planes
+  de mantenimiento preventivo. Sin errores de consola; pruebas en verde.
+- `eslint.config.js` no existe (el proyecto exportado de Lovable no lo trae):
+  `npm run lint` falla hasta crearlo. Pendiente de decisión.
 
 ## En curso
 

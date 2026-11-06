@@ -80,7 +80,8 @@ autenticación funcionando.
 
 ## Posición actual
 
-**Fase 2 en curso.** Las 5 pantallas base existen y navegan, pero falta:
+**Fase 2 en curso.** Las 6 pantallas existen y navegan (Dashboard, Clientes,
+Cotizaciones, Órdenes, Inventario, Maquinaria), pero falta:
 inventario completo de pantallas, estados de cada una y verificación de todos
 los enlaces (ver `MEJORAS.md` y `Docs/ESTADO.md`).
 
