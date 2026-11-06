@@ -70,9 +70,26 @@ Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
 | `routes/cotizaciones.tsx` | `/cotizaciones` | Cotizaciones       |
 | `routes/ordenes.tsx`  | `/ordenes`   | Órdenes de Trabajo    |
 | `routes/produccion.tsx` | `/produccion` | Producción (dashboard) |
+| `routes/personal.tsx` | `/personal`   | Personal (RH)         |
+| `routes/entrar.tsx`   | `/entrar`     | Entrada (login simulado) |
+| `routes/dashboard.operador.tsx` | `/dashboard/operador` | Dashboard del operador |
+| `routes/dashboard.gerente.tsx` | `/dashboard/gerente` | Dashboard del gerente de producción |
+| `routes/dashboard.almacen.tsx` | `/dashboard/almacen` | Dashboard del almacén |
 | `routes/inventario.tsx` | `/inventario` | Inventario           |
 | `routes/maquinaria.tsx` | `/maquinaria` | Maquinaria y Activos |
 | `routes/__root.tsx`   | (layout)     | Shell raíz, 404 y página de error |
+
+## Sesión simulada y roles
+
+- `src/lib/session.ts`: catálogo de usuarios de demostración (`rol`, nombre,
+  puesto, dashboard de entrada) y lectura/escritura del rol en `localStorage`.
+- `src/hooks/use-sesion.ts`: expone la sesión a React y escucha cambios
+  (`taller:sesion` y `storage`).
+- `Shell` (`src/components/wf.tsx`) redirige a `/entrar` si no hay sesión y
+  filtra el menú lateral según `navPorRol`.
+- Es una capa **de demostración**: al conectar el backend (fase 4) se sustituye
+  por autenticación real y permisos en el servidor, conservando rutas y
+  dashboards.
 
 ## Convenciones
 

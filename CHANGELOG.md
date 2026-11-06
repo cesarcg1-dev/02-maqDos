@@ -16,12 +16,27 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   técnico, cola de trabajo y alertas de producción; "+ Reportar paro".
   Estilo wireframe, datos ficticios.
 - Acceso "Producción" en el menú lateral.
+- Pantalla **Personal** (`/personal`): dashboard de toda la plantilla con KPIs del
+  día, plantilla activa filtrable por área, asistencia, carga por técnico,
+  certificaciones con semáforo, vacaciones/incidencias y alertas; alta de
+  empleado, registro de entrada/salida e incidencias. Estilo wireframe.
+- Acceso "Personal" en el menú lateral, debajo de Producción.
+- **Entrada por usuario simulada** (`/entrar`): tarjetas para dueño, operador,
+  gerente de producción, almacén y personal (RH); la sesión se recuerda en el
+  navegador.
+- **Dashboards por rol**: operador (`/dashboard/operador`), gerente
+  (`/dashboard/gerente`) y almacén (`/dashboard/almacen`). El rol de personal
+  usa el panel de RH (`/personal`) y el dueño el centro de control (`/`).
+- Menú lateral filtrado por rol, botón "Cambiar usuario" y redirección a
+  `/entrar` cuando no hay sesión.
+- `src/lib/session.ts` y `src/hooks/use-sesion.ts`: catálogo de usuarios y
+  sesión local de demostración (sin contraseña).
 - `Docs/PLAN.md`: plan de fases del proyecto.
 - Principios del proyecto documentados en `Docs/ARQUITECTURA.md`:
   **Modular · Lazy Load · Progresivo**.
 
 ### Cambiado
-- **Code splitting por ruta**: el componente de las 6 rutas vive en
+- **Code splitting por ruta**: el componente de cada ruta vive en
   `<modulo>.lazy.tsx` (`createLazyFileRoute`); `<modulo>.tsx` conserva ruta y
   metadatos. Cada pantalla se descarga bajo demanda (ligera en celular).
 

@@ -1,23 +1,84 @@
-import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
 
-const nav = [
-  { to: "/", label: "Dashboard" },
-  { to: "/clientes", label: "Clientes (CRM)" },
-  { to: "/cotizaciones", label: "Cotizaciones" },
-  { to: "/ordenes", label: "Órdenes de Trabajo" },
-  { to: "/produccion", label: "Producción" },
-  { to: "/inventario", label: "Inventario" },
-  { to: "/maquinaria", label: "Maquinaria" },
-] as const;
+import { useSesion } from "@/hooks/use-sesion";
+import { cerrarSesion } from "@/lib/session";
+
+const navPorRol = {
+  dueno: [
+    { to: "/", label: "Dashboard" },
+    { to: "/clientes", label: "Clientes (CRM)" },
+    { to: "/cotizaciones", label: "Cotizaciones" },
+    { to: "/ordenes", label: "Órdenes de Trabajo" },
+    { to: "/produccion", label: "Producción" },
+    { to: "/personal", label: "Personal" },
+    { to: "/inventario", label: "Inventario" },
+    { to: "/maquinaria", label: "Maquinaria" },
+  ],
+  operador: [
+    { to: "/dashboard/operador", label: "Mi dashboard" },
+    { to: "/ordenes", label: "Órdenes de Trabajo" },
+    { to: "/inventario", label: "Inventario" },
+    { to: "/maquinaria", label: "Maquinaria" },
+  ],
+  gerente: [
+    { to: "/dashboard/gerente", label: "Mi dashboard" },
+    { to: "/produccion", label: "Producción" },
+    { to: "/ordenes", label: "Órdenes de Trabajo" },
+    { to: "/personal", label: "Personal" },
+    { to: "/inventario", label: "Inventario" },
+    { to: "/maquinaria", label: "Maquinaria" },
+  ],
+  almacen: [
+    { to: "/dashboard/almacen", label: "Mi dashboard" },
+    { to: "/inventario", label: "Inventario" },
+    { to: "/ordenes", label: "Órdenes de Trabajo" },
+  ],
+  personal: [
+    { to: "/personal", label: "Mi panel (RH)" },
+    { to: "/produccion", label: "Producción" },
+    { to: "/ordenes", label: "Órdenes de Trabajo" },
+    { to: "/maquinaria", label: "Maquinaria" },
+  ],
+} as const;
 
 export function Shell({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
+  const { rol, listo, usuario } = useSesion();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (listo && !rol) navigate({ to: "/entrar", replace: true });
+  }, [listo, rol, navigate]);
+
+  if (!listo || !rol || !usuario) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background font-mono text-foreground">
+        <div className="wf-box p-6 text-sm">Cargando sesión…</div>
+      </div>
+    );
+  }
+
+  const enlaces = navPorRol[rol];
+
   return (
     <div className="flex min-h-screen bg-background font-mono text-foreground">
       <aside className="w-56 shrink-0 border-r-2 border-dashed border-border p-4">
-        <div className="wf-box mb-6 p-3 text-center text-sm font-bold">[ LOGO TALLER ]</div>
+        <div className="wf-box mb-4 p-3 text-center text-sm font-bold">[ LOGO TALLER ]</div>
+        <div className="wf-box mb-4 p-2 text-xs">
+          <div className="font-bold">{usuario.nombre}</div>
+          <div className="mt-1 text-muted-foreground">{usuario.puesto}</div>
+          <button
+            onClick={() => {
+              cerrarSesion();
+              navigate({ to: "/entrar", replace: true });
+            }}
+            className="wf-btn mt-2 w-full"
+          >
+            Cambiar usuario
+          </button>
+        </div>
         <nav className="flex flex-col gap-2">
-          {nav.map((n) => (
+          {enlaces.map((n) => (
             <Link key={n.to} to={n.to} className="wf-nav" activeProps={{ className: "wf-nav wf-nav-active" }} activeOptions={{ exact: true }}>
               {n.label}
             </Link>

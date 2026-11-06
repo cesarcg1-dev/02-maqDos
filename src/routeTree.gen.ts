@@ -12,10 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as CotizacionesRouteImport } from './routes/cotizaciones'
+import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as InventarioRouteImport } from './routes/inventario'
 import { Route as MaquinariaRouteImport } from './routes/maquinaria'
 import { Route as OrdenesRouteImport } from './routes/ordenes'
+import { Route as PersonalRouteImport } from './routes/personal'
 import { Route as ProduccionRouteImport } from './routes/produccion'
+import { Route as DashboardAlmacenRouteImport } from './routes/dashboard.almacen'
+import { Route as DashboardGerenteRouteImport } from './routes/dashboard.gerente'
+import { Route as DashboardOperadorRouteImport } from './routes/dashboard.operador'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,6 +37,11 @@ const CotizacionesRoute = CotizacionesRouteImport.update({
   path: '/cotizaciones',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/cotizaciones.lazy').then((d) => d.Route))
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/entrar.lazy').then((d) => d.Route))
 const InventarioRoute = InventarioRouteImport.update({
   id: '/inventario',
   path: '/inventario',
@@ -47,39 +57,80 @@ const OrdenesRoute = OrdenesRouteImport.update({
   path: '/ordenes',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/ordenes.lazy').then((d) => d.Route))
+const PersonalRoute = PersonalRouteImport.update({
+  id: '/personal',
+  path: '/personal',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/personal.lazy').then((d) => d.Route))
 const ProduccionRoute = ProduccionRouteImport.update({
   id: '/produccion',
   path: '/produccion',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/produccion.lazy').then((d) => d.Route))
+const DashboardAlmacenRoute = DashboardAlmacenRouteImport.update({
+  id: '/dashboard/almacen',
+  path: '/dashboard/almacen',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/dashboard.almacen.lazy').then((d) => d.Route),
+)
+const DashboardGerenteRoute = DashboardGerenteRouteImport.update({
+  id: '/dashboard/gerente',
+  path: '/dashboard/gerente',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/dashboard.gerente.lazy').then((d) => d.Route),
+)
+const DashboardOperadorRoute = DashboardOperadorRouteImport.update({
+  id: '/dashboard/operador',
+  path: '/dashboard/operador',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/dashboard.operador.lazy').then((d) => d.Route),
+)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
+  '/entrar': typeof EntrarRoute
   '/inventario': typeof InventarioRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
+  '/personal': typeof PersonalRoute
   '/produccion': typeof ProduccionRoute
+  '/dashboard/almacen': typeof DashboardAlmacenRoute
+  '/dashboard/gerente': typeof DashboardGerenteRoute
+  '/dashboard/operador': typeof DashboardOperadorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
+  '/entrar': typeof EntrarRoute
   '/inventario': typeof InventarioRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
+  '/personal': typeof PersonalRoute
   '/produccion': typeof ProduccionRoute
+  '/dashboard/almacen': typeof DashboardAlmacenRoute
+  '/dashboard/gerente': typeof DashboardGerenteRoute
+  '/dashboard/operador': typeof DashboardOperadorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
+  '/entrar': typeof EntrarRoute
   '/inventario': typeof InventarioRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
+  '/personal': typeof PersonalRoute
   '/produccion': typeof ProduccionRoute
+  '/dashboard/almacen': typeof DashboardAlmacenRoute
+  '/dashboard/gerente': typeof DashboardGerenteRoute
+  '/dashboard/operador': typeof DashboardOperadorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,38 +138,58 @@ export interface FileRouteTypes {
     | '/'
     | '/clientes'
     | '/cotizaciones'
+    | '/entrar'
     | '/inventario'
     | '/maquinaria'
     | '/ordenes'
+    | '/personal'
     | '/produccion'
+    | '/dashboard/almacen'
+    | '/dashboard/gerente'
+    | '/dashboard/operador'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/clientes'
     | '/cotizaciones'
+    | '/entrar'
     | '/inventario'
     | '/maquinaria'
     | '/ordenes'
+    | '/personal'
     | '/produccion'
+    | '/dashboard/almacen'
+    | '/dashboard/gerente'
+    | '/dashboard/operador'
   id:
     | '__root__'
     | '/'
     | '/clientes'
     | '/cotizaciones'
+    | '/entrar'
     | '/inventario'
     | '/maquinaria'
     | '/ordenes'
+    | '/personal'
     | '/produccion'
+    | '/dashboard/almacen'
+    | '/dashboard/gerente'
+    | '/dashboard/operador'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ClientesRoute: typeof ClientesRoute
   CotizacionesRoute: typeof CotizacionesRoute
+  EntrarRoute: typeof EntrarRoute
   InventarioRoute: typeof InventarioRoute
   MaquinariaRoute: typeof MaquinariaRoute
   OrdenesRoute: typeof OrdenesRoute
+  PersonalRoute: typeof PersonalRoute
   ProduccionRoute: typeof ProduccionRoute
+  DashboardAlmacenRoute: typeof DashboardAlmacenRoute
+  DashboardGerenteRoute: typeof DashboardGerenteRoute
+  DashboardOperadorRoute: typeof DashboardOperadorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -144,6 +215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CotizacionesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/inventario': {
       id: '/inventario'
       path: '/inventario'
@@ -165,11 +243,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdenesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/personal': {
+      id: '/personal'
+      path: '/personal'
+      fullPath: '/personal'
+      preLoaderRoute: typeof PersonalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produccion': {
       id: '/produccion'
       path: '/produccion'
       fullPath: '/produccion'
       preLoaderRoute: typeof ProduccionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/almacen': {
+      id: '/dashboard/almacen'
+      path: '/dashboard/almacen'
+      fullPath: '/dashboard/almacen'
+      preLoaderRoute: typeof DashboardAlmacenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/gerente': {
+      id: '/dashboard/gerente'
+      path: '/dashboard/gerente'
+      fullPath: '/dashboard/gerente'
+      preLoaderRoute: typeof DashboardGerenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/operador': {
+      id: '/dashboard/operador'
+      path: '/dashboard/operador'
+      fullPath: '/dashboard/operador'
+      preLoaderRoute: typeof DashboardOperadorRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -179,10 +285,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ClientesRoute: ClientesRoute,
   CotizacionesRoute: CotizacionesRoute,
+  EntrarRoute: EntrarRoute,
   InventarioRoute: InventarioRoute,
   MaquinariaRoute: MaquinariaRoute,
   OrdenesRoute: OrdenesRoute,
+  PersonalRoute: PersonalRoute,
   ProduccionRoute: ProduccionRoute,
+  DashboardAlmacenRoute: DashboardAlmacenRoute,
+  DashboardGerenteRoute: DashboardGerenteRoute,
+  DashboardOperadorRoute: DashboardOperadorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

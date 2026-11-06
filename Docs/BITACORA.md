@@ -2,6 +2,38 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-06 (tarde) — Entrada por usuario y dashboards por rol
+
+- Pantalla `/entrar` (par `entrar.tsx` + `entrar.lazy.tsx`): tarjetas para
+  dueño, operador, gerente de producción, almacén y personal (RH). Demo sin
+  contraseña; el rol se guarda en `localStorage`.
+- Nuevos dashboards por rol, con el patrón Modular + Lazy Load:
+  - `/dashboard/operador`: mi OT, tareas del día, piezas, asistencia y avisos.
+  - `/dashboard/gerente`: entregas comprometidas, indicadores de planta,
+    máquinas, carga del personal y alertas.
+  - `/dashboard/almacen`: stock crítico, solicitudes por OT, movimientos,
+    material reservado y órdenes de compra.
+- `src/lib/session.ts` y `src/hooks/use-sesion.ts`: catálogo de usuarios y
+  sesión local.
+- `Shell`: menú filtrado por rol, usuario actual, botón "Cambiar usuario" y
+  redirección a `/entrar` sin sesión.
+- Verificado en navegador: los 5 roles entran a su dashboard, sin errores de
+  consola ni desbordamiento; `npm run test` y `npm run build` en verde.
+
+## 2026-11-06 — Pantalla Personal (dashboard)
+
+- Nueva ruta `/personal` (par `personal.tsx` + `personal.lazy.tsx`): KPIs del día,
+  plantilla activa de todo el taller filtrable por área, asistencia del día,
+  carga y horas por técnico, capacitación/certificaciones con semáforo,
+  vacaciones/permisos/incidencias y alertas de personal.
+- Acciones: alta de empleado, registro de entrada/salida y registro de
+  incidencia (formularios de relleno).
+- Menú lateral: "Personal" entre Producción e Inventario.
+- Verificado en navegador sin errores de consola ni desbordamiento horizontal;
+  `npm run test` en verde.
+- Servidor de desarrollo relanzado en `http://localhost:8080/` (8080 y 8081
+  estaban ocupados por procesos viejos; se cerraron).
+
 ## 2026-11-05 (noche, 2) — Pantalla Producción (dashboard)
 
 - Nueva ruta `/produccion` (par `produccion.tsx` + `produccion.lazy.tsx`):

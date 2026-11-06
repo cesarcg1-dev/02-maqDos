@@ -71,6 +71,22 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 - [ ] Eficiencia por técnico/máquina calculada, no capturada.
 - [ ] Alertas enlazadas con inventario (material faltante) y planos pendientes.
 
+### Personal
+- [ ] CRUD real de empleados (alta/baja/edición, expediente y antigüedad).
+- [ ] Checador real de entrada/salida; cálculo automático de retardos y horas extra.
+- [ ] Asistencia del mes calculada desde los registros, no capturada.
+- [ ] Certificaciones con aviso automático 30 días antes de vencer.
+- [ ] Vacaciones: saldo de días por empleado y flujo de aprobación.
+- [ ] Incidencias vinculadas a nómina y a la carga de trabajo de Producción.
+- [ ] Evaluación de fin de período de prueba.
+
+### Acceso por rol
+- [ ] Sustituir la sesión simulada (`localStorage`) por autenticación real con
+      contraseña y usuarios en base de datos.
+- [ ] Permisos por ruta en el servidor, no solo menú filtrado en el cliente.
+- [ ] Bitácora de accesos y cierre de sesión por inactividad.
+- [ ] Permisos finos por módulo (ver / editar / eliminar) según el puesto.
+
 ### Reportes y exportación
 - [ ] Exportar tablas a CSV / Excel.
 - [ ] Reporte de productividad por técnico y por máquina.

@@ -68,6 +68,36 @@ tablero de control.
   (material faltante, planos sin liberar, retrabajos, atrasos).
 - Reporte de paro de máquina (formulario de relleno, sin guardar).
 
+### Personal — `/personal`
+- KPIs del día: personal presente, horas trabajadas, asistencia del mes e incidencias.
+- Aviso de personal fuera de turno (falta, vacaciones, incapacidad).
+- **Plantilla activa de todo el taller** (producción, mantenimiento, almacén,
+  calidad, diseño, administración, compras y ventas), filtrable por área.
+- Asistencia del día: entrada/salida, retardos y horas extra.
+- Carga y horas por técnico: OT asignadas, horas registradas vs. meta y ocupación.
+- Capacitación y certificaciones con semáforo (vigente / por vencer / vencida).
+- Vacaciones, permisos e incidencias (período, días y estado).
+- Alertas de personal (certificación vencida, falta sin justificar, exceso de
+  horas extra, fin de período de prueba).
+- Alta de empleado, registro de entrada/salida y registro de incidencia
+  (formularios de relleno, sin guardar).
+
+### Acceso por usuario y dashboards por rol — `/entrar` y `/dashboard/*`
+- Pantalla de **entrada simulada** (`/entrar`): tarjetas para dueño, operador,
+  gerente de producción, almacén y personal (RH). La elección se guarda en el
+  navegador (`localStorage`); todavía no hay contraseña ni backend.
+- Cada rol entra directo a su dashboard y ve un **menú filtrado** a sus módulos:
+  - **Dueño** → `/` (Centro de Control): todos los módulos.
+  - **Operador** → `/dashboard/operador`: mi OT, tareas del día, piezas
+    registradas, mi asistencia y avisos.
+  - **Gerente de producción** → `/dashboard/gerente`: entregas comprometidas,
+    indicadores de planta, máquinas, carga del personal y alertas.
+  - **Almacén** → `/dashboard/almacen`: stock crítico, solicitudes de material
+    por OT, movimientos, material reservado y órdenes de compra.
+  - **Personal (RH)** → `/personal`: panel de toda la plantilla.
+- Sin sesión, cualquier pantalla redirige a `/entrar`; el botón "Cambiar
+  usuario" cierra la sesión simulada.
+
 ## Qué NO incluye (hoy)
 
 - Persistencia real (todo se pierde al recargar).

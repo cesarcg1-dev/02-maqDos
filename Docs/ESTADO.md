@@ -25,10 +25,16 @@ ficticios, sin backend ni base de datos.
   de mantenimiento preventivo. Sin errores de consola; pruebas en verde.
 - `eslint.config.js` no existe (el proyecto exportado de Lovable no lo trae):
   `npm run lint` falla hasta crearlo. Pendiente de decisión.
-- Principios **Modular · Lazy Load · Progresivo** aplicados: las 6 rutas cargan
+- Principios **Modular · Lazy Load · Progresivo** aplicados: todas las rutas cargan
   bajo demanda (`<modulo>.lazy.tsx`); app ligera en celular verificada.
 - **Módulo Producción** (`/produccion`): dashboard del piso — KPIs, avance por OT,
   máquinas ahora, eficiencia por técnico, cola y alertas. Sin errores de consola.
+- **Módulo Personal** (`/personal`): dashboard de toda la plantilla — KPIs,
+  asistencia del día, carga por técnico, certificaciones, vacaciones/incidencias
+  y alertas. Sin errores de consola.
+- **Acceso por rol (simulado)**: `/entrar` con 5 usuarios; cada rol ve su
+  dashboard y menú filtrado (dueño, operador, gerente, almacén y personal).
+  Sin sesión redirige a `/entrar`. Autenticación real pendiente (fase 4).
 
 ## En curso
 
