@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { useSesion } from "@/hooks/use-sesion";
@@ -46,9 +46,28 @@ const navPorRol = {
   ],
 } as const;
 
+const PANTALLAS: Record<string, { id: string; nombre: string }> = {
+  "/entrar": { id: "P-01", nombre: "Entrada / login" },
+  "/": { id: "P-02", nombre: "Centro de Control (Dueño)" },
+  "/dashboard/operador": { id: "P-03", nombre: "Dashboard del Operador" },
+  "/dashboard/gerente": { id: "P-04", nombre: "Dashboard del Gerente" },
+  "/dashboard/almacen": { id: "P-05", nombre: "Dashboard del Almacén" },
+  "/personal": { id: "P-06", nombre: "Personal (RH)" },
+  "/clientes": { id: "P-07", nombre: "Clientes y Contactos" },
+  "/cotizaciones": { id: "P-08", nombre: "Cotizaciones" },
+  "/ordenes": { id: "P-09", nombre: "Órdenes de Trabajo" },
+  "/produccion": { id: "P-10", nombre: "Producción" },
+  "/inventario": { id: "P-11", nombre: "Inventario y Materiales" },
+  "/maquinaria": { id: "P-12", nombre: "Maquinaria y Activos" },
+  "/avance": { id: "P-13", nombre: "Avance de la OT" },
+  "/captura": { id: "P-14", nombre: "Capturar piezas" },
+};
+
 export function Shell({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
   const { rol, listo, usuario } = useSesion();
   const navigate = useNavigate();
+  const location = useLocation();
+  const pantalla = PANTALLAS[location.pathname];
 
   useEffect(() => {
     if (listo && !rol) navigate({ to: "/entrar", replace: true });
@@ -95,6 +114,11 @@ export function Shell({ title, children, actions }: { title: string; children: R
           <div className="flex flex-wrap gap-2">{actions}</div>
         </header>
         <div className="space-y-6">{children}</div>
+        {pantalla && (
+          <footer className="mt-8 border-t-2 border-dashed border-border pt-3 text-center text-[11px] text-muted-foreground">
+            {pantalla.id} · {pantalla.nombre} · {location.pathname}
+          </footer>
+        )}
       </main>
     </div>
   );

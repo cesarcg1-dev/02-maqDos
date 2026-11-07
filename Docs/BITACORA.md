@@ -1,3 +1,10 @@
+## 2026-11-07 (3) — Modulo Clientes conectado
+
+- `src/lib/db.ts`: helpers select/insert/update contra la REST de InsForge.
+- `src/hooks/use-clientes.ts`: carga clientes + contacto principal.
+- `/clientes`: listado real desde la base, alta de cliente y contacto.
+- Lint y build OK.
+
 ## 2026-11-07 (2) — Autenticacion real
 
 - 5 usuarios creados en InsForge Auth (cesarcg1@gmail.com, ope@prueba.com,
