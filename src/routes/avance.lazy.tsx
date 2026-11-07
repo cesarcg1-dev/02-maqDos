@@ -1,9 +1,8 @@
-import { createLazyFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { Box, Shell, Tag } from "@/components/wf";
 import { useAvance } from "@/hooks/use-avance";
-import { DIAS, HOY, ORDENES_AVANCE, esFuturo, resumirOrden } from "@/lib/avance";
+import { DIAS, HOY, ORDENES_AVANCE, esFuturo, ordenPorOt, resumirOrden } from "@/lib/avance";
 
 export const Route = createLazyFileRoute("/avance")({
   component: Avance,
@@ -29,7 +28,9 @@ function Celda({ cantidad, fecha }: { cantidad: number | undefined; fecha: strin
 
 function Avance() {
   const { capturas, listo } = useAvance();
-  const [ot, setOt] = useState(ORDENES_AVANCE[0]?.ot ?? "");
+  const navigate = useNavigate();
+  const { ot: otUrl } = Route.useSearch();
+  const ot = ordenPorOt(otUrl) ? otUrl : (ORDENES_AVANCE[0]?.ot ?? "");
   const resumen = resumirOrden(capturas, ot);
 
   if (!listo) {
@@ -87,7 +88,11 @@ function Avance() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <label className="flex flex-col gap-1 text-xs">
             <span className="font-bold">Orden de trabajo</span>
-            <select className="wf-input min-w-64" value={ot} onChange={(e) => setOt(e.target.value)}>
+            <select
+              className="wf-input min-w-64"
+              value={ot}
+              onChange={(e) => navigate({ to: "/avance", search: { ot: e.target.value } })}
+            >
               {ORDENES_AVANCE.map((o) => (
                 <option key={o.ot} value={o.ot}>
                   {o.ot} · {o.cliente} · {o.pieza}
@@ -154,7 +159,7 @@ function Avance() {
       </Box>
 
       <Box title="Captura diaria por proceso">
-        <div className="hidden md:block">
+        <div className="hidden sm:block">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-xs">
               <thead>
@@ -210,7 +215,7 @@ function Avance() {
           </div>
         </div>
 
-        <div className="grid gap-3 md:hidden">
+        <div className="grid gap-3 sm:hidden">
           {resumen.procesos.map((p) => (
             <div key={p.proceso} className="wf-box p-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">

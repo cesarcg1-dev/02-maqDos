@@ -41,8 +41,11 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   rechazadas, horas y nota; la captura actualiza el avance y su dashboard.
 - `src/lib/avance.ts` + `src/hooks/use-avance.ts`: ruta de fabricación, capturas
   en `localStorage` (`taller.avance`) y cálculo de avance por proceso.
-- Enlaces: Producción → "Ver avance"; menú con "Avance de OT" (dueño, operador,
-  gerente) y "Capturar piezas" (operador).
+- Enlaces: Producción → "Ver detalle" con `/avance?ot=…` (abre esa OT); menú con
+  "Avance de OT" (dueño, operador, gerente) y "Capturar piezas" (operador).
+- Producción muestra las fechas de **inicio** y **entrega** por OT.
+- **OT-1039** con ruta y capturas de ejemplo (10 / 25 = 40 %); semilla
+  versionada (`taller.avance.version = 2`).
 - `Docs/PLAN.md`: plan de fases del proyecto.
 - Principios del proyecto documentados en `Docs/ARQUITECTURA.md`:
   **Modular · Lazy Load · Progresivo**.

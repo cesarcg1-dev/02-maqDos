@@ -21,6 +21,8 @@ export type OrdenAvance = {
   cliente: string;
   pieza: string;
   piezas: number;
+  /** Fecha de inicio, DD/MM. */
+  inicio: string;
   entrega: string;
   operaciones: Operacion[];
 };
@@ -46,6 +48,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     cliente: "Aceros del Norte",
     pieza: "Flecha Ø50",
     piezas: 500,
+    inicio: "01/11",
     entrega: "07/11",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
@@ -56,10 +59,24 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     ],
   },
   {
+    ot: "OT-1039",
+    cliente: "Minera Sol",
+    pieza: "Buje bronce",
+    piezas: 25,
+    inicio: "28/10",
+    entrega: "05/11",
+    operaciones: [
+      { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
+      { proceso: "Torno", operador: "C. Vega", maquina: "Torno paralelo" },
+      { proceso: "Acabado", operador: "María López", maquina: "Rectificadora J&S" },
+    ],
+  },
+  {
     ot: "OT-1043",
     cliente: "Plásticos MX",
     pieza: "Guía Turcite B",
     piezas: 120,
+    inicio: "02/11",
     entrega: "08/11",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
@@ -72,6 +89,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     cliente: "Minera Sol",
     pieza: "Placa de apoyo",
     piezas: 40,
+    inicio: "03/11",
     entrega: "10/11",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
@@ -84,6 +102,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     cliente: "Automotriz Bajío",
     pieza: "Flecha secundaria",
     piezas: 60,
+    inicio: "04/11",
     entrega: "12/11",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
@@ -144,9 +163,16 @@ const SEMILLA: { proceso: Proceso; operador: string; cantidades: number[] }[] = 
 
 const HORAS_DIA = ["08:40", "10:15", "12:30", "14:10", "16:20"];
 
+const SEMILLA_1039: { proceso: Proceso; operador: string; cantidades: number[] }[] = [
+  { proceso: "Corte", operador: "Carlos Mendoza", cantidades: [6, 4, 4] },
+  { proceso: "Torno", operador: "C. Vega", cantidades: [5, 3, 3] },
+  { proceso: "Acabado", operador: "María López", cantidades: [4, 3, 3] },
+];
+
 function crearSemilla(): Captura[] {
   const dias = DIAS.slice(0, 5);
-  return SEMILLA.flatMap((fila) =>
+
+  const ot1042: Captura[] = SEMILLA.flatMap((fila) =>
     fila.cantidades.map((buenas, i) => ({
       id: `demo-${fila.proceso}-${i}`,
       ot: "OT-1042",
@@ -160,18 +186,45 @@ function crearSemilla(): Captura[] {
       nota: "",
     })),
   );
+
+  const ot1039: Captura[] = SEMILLA_1039.flatMap((fila) =>
+    fila.cantidades.map((buenas, i) => ({
+      id: `demo-1039-${fila.proceso}-${i}`,
+      ot: "OT-1039",
+      proceso: fila.proceso,
+      operador: fila.operador,
+      fecha: dias[i]?.iso ?? HOY,
+      hora: HORAS_DIA[i] ?? "08:00",
+      buenas,
+      rechazadas: 0,
+      horas: 8,
+      nota: "",
+    })),
+  );
+
+  return [...ot1042, ...ot1039];
 }
 
 const CLAVE = "taller.avance";
+const CLAVE_VERSION = "taller.avance.version";
+/** Sube cuando cambian los datos de ejemplo; fuerza a resembrar la demo. */
+const VERSION_DATOS = 2;
 
 function escribir(capturas: Captura[]) {
   window.localStorage.setItem(CLAVE, JSON.stringify(capturas));
+  window.localStorage.setItem(CLAVE_VERSION, String(VERSION_DATOS));
   window.dispatchEvent(new Event("taller:avance"));
 }
 
-/** Lee las capturas guardadas; la primera vez siembra los datos de la demo. */
+/** Lee las capturas guardadas; siembra los datos de la demo cuando hace falta. */
 export function leerCapturas(): Captura[] {
   if (typeof window === "undefined") return crearSemilla();
+
+  if (window.localStorage.getItem(CLAVE_VERSION) !== String(VERSION_DATOS)) {
+    const semilla = crearSemilla();
+    escribir(semilla);
+    return semilla;
+  }
 
   try {
     const crudo = window.localStorage.getItem(CLAVE);

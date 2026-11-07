@@ -16,11 +16,20 @@ Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
   `localStorage` (`taller.avance`).
 - `src/hooks/use-avance.ts`: estado compartido y eventos `taller:avance` /
   `storage`, para que las tres pantallas se actualicen sin recargar.
-- Enlaces: Producción → "Ver avance"; menú con "Avance de OT" (dueño, operador,
+- Enlaces: Producción → "Ver detalle"; menú con "Avance de OT" (dueño, operador,
   gerente) y "Capturar piezas" (operador). El dashboard del operador ahora
   muestra el registro real de la OT y su botón abre `/captura`.
+- Producción muestra **fecha de inicio** y **fecha de entrega** por OT; el enlace
+  "Ver detalle" abre esa orden en P-13 con `/avance?ot=…`. El selector de P-13
+  cambia la OT y actualiza la URL.
+- **OT-1039** agregada a la ruta de fabricación con capturas de ejemplo
+  (10 / 25 = 40 %), para que su detalle desde Producción cuadre con la tabla.
+- Semilla versionada (`taller.avance.version = 2`): al cambiar los ejemplos, la
+  demo vieja se reemplaza sola.
+- La tabla proceso × día se muestra desde 640 px; debajo, tarjetas por proceso.
 - Verificado: captura → avance (310 → 315 / 500), persistencia tras recargar,
-  vista de tarjetas en 735 px sin desbordamiento, sin errores de consola.
+  Producción → "Ver detalle" de OT-1039 (10 / 25 = 40 %), selector a OT-1045
+  (0 / 40), tabla visible a 735 px sin desbordamiento, sin errores de consola.
 - `npx tsc --noEmit`, `npm run test`, `npm run lint` (0 errores) y
   `npm run build` en verde. Chunks de 2.0–2.3 KB gzip por pantalla.
 

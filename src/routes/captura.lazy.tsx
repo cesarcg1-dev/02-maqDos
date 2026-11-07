@@ -101,7 +101,7 @@ function Captura() {
           >
             Reiniciar demo
           </button>
-          <Link to="/avance" className="wf-btn wf-btn-primary inline-flex items-center">
+          <Link to="/avance" search={{ ot }} className="wf-btn wf-btn-primary inline-flex items-center">
             Ver avance de la OT
           </Link>
         </>
@@ -257,7 +257,7 @@ function Captura() {
             <li>La captura se suma al proceso y actualiza el avance de la orden.</li>
             <li>
               El gerente y el dueño ven el resultado en{" "}
-              <Link to="/avance" className="underline">
+              <Link to="/avance" search={{ ot }} className="underline">
                 Avance de la OT
               </Link>
               .

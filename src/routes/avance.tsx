@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/avance")({
+  validateSearch: (search: Record<string, unknown>): { ot: string } => ({
+    ot: typeof search["ot"] === "string" ? search["ot"] : "",
+  }),
   head: () => ({
     meta: [
       { title: "Avance de la OT · Sistema de Gestión del Taller" },

@@ -6,11 +6,11 @@ export const Route = createLazyFileRoute("/produccion")({
 });
 
 const avances = [
-  { ot: "OT-1042", cliente: "Aceros del Norte", pieza: "Flecha Ø50", maquina: "OKK MC-112", tecnico: "M. Ríos", avance: 65, entrega: "07/11", semaforo: "🟡 En tiempo" },
-  { ot: "OT-1043", cliente: "Plásticos MX", pieza: "Guía Turcite B", maquina: "Rectificadora J&S", tecnico: "L. Torres", avance: 90, entrega: "08/11", semaforo: "🟢 A tiempo" },
-  { ot: "OT-1039", cliente: "Minera Sol", pieza: "Buje bronce", maquina: "Torno paralelo", tecnico: "C. Vega", avance: 40, entrega: "05/11", semaforo: "🔴 ATRASADA" },
-  { ot: "OT-1045", cliente: "Minera Sol", pieza: "Placa de apoyo", maquina: "Mandrinadora TOS", tecnico: "P. Lara", avance: 55, entrega: "10/11", semaforo: "🟢 A tiempo" },
-  { ot: "OT-1047", cliente: "Automotriz Bajío", pieza: "Flecha secundaria", maquina: "OKK MC-112", tecnico: "M. Ríos", avance: 20, entrega: "12/11", semaforo: "🟢 A tiempo" },
+  { ot: "OT-1042", cliente: "Aceros del Norte", pieza: "Flecha Ø50", maquina: "OKK MC-112", tecnico: "M. Ríos", avance: 65, inicio: "01/11", entrega: "07/11", semaforo: "🟡 En tiempo" },
+  { ot: "OT-1043", cliente: "Plásticos MX", pieza: "Guía Turcite B", maquina: "Rectificadora J&S", tecnico: "L. Torres", avance: 90, inicio: "02/11", entrega: "08/11", semaforo: "🟢 A tiempo" },
+  { ot: "OT-1039", cliente: "Minera Sol", pieza: "Buje bronce", maquina: "Torno paralelo", tecnico: "C. Vega", avance: 40, inicio: "28/10", entrega: "05/11", semaforo: "🔴 ATRASADA" },
+  { ot: "OT-1045", cliente: "Minera Sol", pieza: "Placa de apoyo", maquina: "Mandrinadora TOS", tecnico: "P. Lara", avance: 55, inicio: "03/11", entrega: "10/11", semaforo: "🟢 A tiempo" },
+  { ot: "OT-1047", cliente: "Automotriz Bajío", pieza: "Flecha secundaria", maquina: "OKK MC-112", tecnico: "M. Ríos", avance: 20, inicio: "04/11", entrega: "12/11", semaforo: "🟢 A tiempo" },
 ];
 
 const maquinasAhora = [
@@ -81,9 +81,10 @@ function Produccion() {
 
       <Box title="Avance por OT">
         <Table
-          cols={["OT", "Cliente", "Pieza", "Máquina", "Técnico", "Avance", "Entrega", "Estado", "Detalle"]}
+          cols={["OT", "Inicio", "Cliente", "Pieza", "Máquina", "Técnico", "Avance", "Entrega", "Estado", "Detalle"]}
           rows={avances.map((a) => [
             a.ot,
+            a.inicio,
             a.cliente,
             a.pieza,
             a.maquina,
@@ -91,7 +92,7 @@ function Produccion() {
             <span key="b" className="flex items-center gap-2"><AvanceBar pct={a.avance} />{a.avance}%</span>,
             a.entrega,
             <Tag key="e">{a.semaforo}</Tag>,
-            <Link key="v" to="/avance" className="wf-btn inline-flex items-center">Ver avance</Link>,
+            <Link key="v" to="/avance" search={{ ot: a.ot }} className="wf-btn inline-flex items-center">Ver detalle</Link>,
           ])}
         />
       </Box>
