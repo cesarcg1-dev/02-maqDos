@@ -6,19 +6,36 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 
 ## Decisiones pendientes (bloquean varios P0)
 
-- [ ] **Backend / base de datos**: Supabase, PocketBase, API propia u otro.
+- [x] **Backend de prueba: InsForge.** Proyecto `taller-maqdos` creado
+      (us-east, plan gratis) y verificado por CLI y REST. Base vacía.
+- [ ] **Backend definitivo para producción**: se decide tras escribir las
+      migraciones y probar respaldos en InsForge.
 - [ ] **Alojamiento**: Vercel, Netlify, VPS propio o instalación local en el taller.
 - [ ] **Nombre definitivo del producto** (hoy el `package.json` dice `tanstack_start_ts`).
 - [ ] **Autenticación y roles**: ¿quién usa el sistema y con qué permisos?
       (oficina / producción / calidad / solo el dueño)
 - [ ] **Licencia** del repositorio.
 
+## Pantallas pendientes (Fase 2)
+
+- [ ] **Perfil del usuario**: datos de la cuenta, puesto y cambio de contraseña.
+- [ ] **Usuarios y permisos**: alta de usuarios, asignación de rol y módulos permitidos.
+- [ ] **Configuración del taller**: datos generales, tarifas, procesos y unidades.
+- [ ] **Catálogos maestros**: altas/ediciones de máquinas, técnicos, materiales y proveedores.
+- [ ] **Calidad**: inspecciones y checklist por OT (hoy solo se menciona en el detalle).
+- [ ] **Proveedores y compras**: órdenes de compra y recepción de material.
+- [ ] **Reportes**: productividad, entregas, inventario y costos (con exportación).
+- [ ] **Ayuda / manual de uso** dentro de la aplicación.
+- [ ] **Página "sin permiso" (403)**, además del 404 y la página de error actuales.
+
 ## P0 — Fundamentos
 
-- [ ] Modelo de datos: clientes, contactos, oportunidades, cotizaciones, líneas de
-      cotización, órdenes de trabajo, movimientos de tiempo y material, materiales,
-      máquinas, técnicos, proveedores.
+- [x] Modelo de datos: documentado en `Docs/MODELO-DATOS.md` (28 tablas, ER,
+      reglas, RLS, orden de migraciones). Falta aprobarlo y escribir el SQL.
+- [ ] Escribir y aplicar las migraciones `0001`…`0011` en InsForge.
 - [ ] Variables de entorno y `.env.example` (sin secretos en el repo).
+      Hoy `.env.local` trae `NEXT_PUBLIC_*`; en Vite deben ser `VITE_*`.
+- [ ] Autenticación real y políticas RLS por rol.
 - [ ] Layout real responsivo: sidebar colapsable en móvil.
 - [ ] Estados de **carga, vacío y error** en cada pantalla.
 - [ ] Catálogos maestros: máquinas y técnicos reales del taller.

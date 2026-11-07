@@ -6,6 +6,14 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Añadido
+- **`Docs/MODELO-DATOS.md`**: modelo de datos completo para PostgreSQL (26
+  tablas, diagrama ER, reglas de negocio, permisos por rol, orden de migraciones,
+  índices, mapa pantalla → tablas y semilla de la demo).
+- Proyecto **InsForge** `taller-maqdos` creado y verificado (SQL por CLI y lectura
+  REST con la llave pública). Base de datos vacía, lista para las migraciones.
+- `.insforge/` agregado a `.gitignore` (contiene una llave privada).
+
+### Añadido (pantallas)
 - **Órdenes de Trabajo** (`/ordenes`, P-09) con datos reales: listado (OT,
   cliente, pieza, inicio, entrega, piezas, avance y estado) y Kanban por etapa,
   con buscador y filtro; cada fila abre su detalle en `/avance?ot=…`.

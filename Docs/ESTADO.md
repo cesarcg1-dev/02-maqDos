@@ -2,12 +2,27 @@
 
 Estado actual del proyecto. Actualizar al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-11-05
+**Última actualización:** 2026-11-06
 
 ## Dónde va el trabajo
 
-Proyecto **en fase de wireframes**: estructura visual completa con datos
-ficticios, sin backend ni base de datos.
+Proyecto en **Fase 3 (modelo de datos)**. Las 14 pantallas existen y navegan con
+datos ficticios; el modelo de datos ya está documentado y el backend de prueba
+(InsForge) está creado y vacío.
+
+## Hecho (2026-11-06)
+
+- **Backend InsForge probado.** Proyecto `taller-maqdos` (organización Personal,
+  región `us-east`, plan gratis). Se validó: SQL desde el CLI, insertar y leer
+  filas, y lectura desde el frontend con la llave pública (`anon`) vía REST.
+  La tabla de prueba se borró. Base de datos vacía.
+- `.insforge/` agregado a `.gitignore` (guarda una llave y no debe subirse).
+- **`Docs/MODELO-DATOS.md` creado:** 28 tablas en 8 bloques, diagrama ER,
+  reglas de negocio, permisos por rol (RLS), orden de migraciones, índices,
+  mapa pantalla → tablas y semilla de la demo.
+- Pendientes del modelo anotados en la sección 17 del documento (folios
+  automáticos, IVA, horarios de turno, sucursales, retrabajos, archivos y
+  borrado de capturas).
 
 ## Hecho (2026-11-05)
 
@@ -50,9 +65,12 @@ ficticios, sin backend ni base de datos.
 
 ## Pendiente (ver MEJORAS.md)
 
-- Decisiones: backend/base de datos, alojamiento, roles/autenticación, licencia, nombre definitivo.
-- Fundamentos P0: modelo de datos, layout responsivo, estados de carga/vacío/error.
-- Módulos P1: Clientes → Cotizaciones → OT → Inventario → Dashboard.
+- Responder las 8 dudas de `Docs/MODELO-DATOS.md` §17 (folios automáticos, IVA,
+  horarios de turno, sucursales, retrabajos, archivos, borrado de capturas).
+- Escribir las migraciones `0001`…`0011` y aplicarlas en InsForge.
+- Autenticación real con los 5 roles y políticas RLS.
+- Conectar módulos a la base (empezando por Clientes y luego OT/Avance/Captura).
+- Fundamentos P0: layout responsivo, estados de carga/vacío/error.
 
 ## Notas
 

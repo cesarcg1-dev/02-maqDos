@@ -2,6 +2,24 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-06 (noche, 3) — Backend de prueba y modelo de datos
+
+- Se probó **InsForge** como backend (decisión del dueño: probar antes de
+  comprometerse). Proyecto `taller-maqdos` creado en la organización Personal,
+  región `us-east`, plan gratis.
+- Pruebas hechas y aprobadas: `create table` por CLI, `insert`, `select`, y
+  lectura desde el frontend con la llave pública `anon` por REST. Al final se
+  borró la tabla de prueba; la base quedó vacía.
+- `.insforge/` agregado a `.gitignore` porque `project.json` guarda una llave
+  privada.
+- **`Docs/MODELO-DATOS.md`** escrito: convenciones, diagrama ER, 28 tablas en
+  8 bloques (acceso, catálogos, comercial, producción, almacén, personal,
+  mantenimiento, soporte), reglas de negocio (avance por proceso, cambio de
+  estado de la OT, stock por movimientos), matriz de permisos por rol, orden de
+  11 migraciones, índices, mapa pantalla → tablas y semilla de la demo.
+- Se documentaron 8 dudas abiertas antes de escribir SQL (sección 17).
+- No se creó ninguna tabla de negocio todavía.
+
 ## 2026-11-06 (noche, 2) — Listado real de órdenes de trabajo
 
 - Pantalla **P-09 Órdenes de Trabajo** (`/ordenes`) conectada a los datos reales:

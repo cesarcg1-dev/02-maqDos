@@ -45,6 +45,10 @@ Con las pantallas y sus enlaces listos:
 **Criterio de salida:** modelo de datos documentado y aprobado; cada pantalla
 tiene su tabla de datos definida.
 
+> **Estado 2026-11-06:** pasos 1–3 hechos en `Docs/MODELO-DATOS.md`. Falta que
+> el dueño responda las 8 dudas de la sección 17 (folios, IVA, turnos,
+> sucursales, retrabajos, archivos, borrado de capturas) y apruebe el modelo.
+
 ### Fase 4 — Backend (decisión pendiente: InsForge o Supabase)
 1. **Decisión previa: InsForge vs Supabase** (ver "Decisiones pendientes").
 2. Crear proyecto/base de datos, tablas según el modelo de la Fase 3.
@@ -80,19 +84,23 @@ autenticación funcionando.
 
 ## Posición actual
 
-**Fase 2 en curso.** Los 8 módulos existen y navegan (Dashboard, Clientes,
-Cotizaciones, Órdenes, Producción, Personal, Inventario, Maquinaria), además de
-la entrada simulada `/entrar`, los dashboards por rol (operador, gerente,
-almacén) y el flujo de avance (`/avance` y `/captura`, este último ya con
-capturas reales en el navegador). Falta: inventario completo de pantallas,
-estados de cada una y verificación de todos los enlaces (ver `MEJORAS.md` y
-`Docs/ESTADO.md`).
+**Fase 3 en curso.** Las 14 pantallas existen y navegan; el flujo de avance
+(`/avance` y `/captura`) y el listado de OT usan datos reales en el navegador
+(`localStorage`). El **modelo de datos está documentado** en
+`Docs/MODELO-DATOS.md` y el backend de prueba **InsForge** ya está creado y
+verificado (vacío). Falta: responder las dudas del modelo y aprobarlo para
+escribir las migraciones.
 
 ## Decisiones pendientes
 
-- [ ] **Backend: InsForge o Supabase.** Supabase: Postgres + Auth + Storage +
-      RLS, bien soportado en JS/TS. InsForge: **aún no evaluado** — hay que
-      investigar qué ofrece antes de decidir. No se toma esta decisión aquí.
+- [x] **Backend para la prueba: InsForge.** Investigado el 2026-11-06 (Postgres
+      15, auth, storage S3, RLS, funciones, MCP/CLI, Apache-2.0). Se creó el
+      proyecto `taller-maqdos` y se validó SQL + REST con la llave pública.
+      Supabase sigue como alternativa si InsForge no cumple (respaldos
+      automáticos y comunidad más grandes); ambos son Postgres, el SQL del
+      modelo sirve para los dos.
+- [ ] **Backend definitivo para producción.** Se decide después de escribir las
+      migraciones y probar respaldos en InsForge.
 - [ ] Alojamiento / despliegue.
 - [ ] Roles y autenticación.
 - [ ] Nombre definitivo del producto y licencia.
