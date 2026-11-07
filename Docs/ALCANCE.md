@@ -34,9 +34,13 @@ tablero de control.
 - Total estimado (cálculo aún ficticio).
 
 ### Órdenes de Trabajo — `/ordenes`
-- Tablero **Kanban**: Pendiente → En Proceso → Control de Calidad → Terminado
+- **Listado real** de OT: cliente, pieza, fechas de inicio y entrega, piezas,
+  avance calculado con las capturas, estado y enlace "Ver detalle".
+- Buscador por OT/cliente/pieza y filtro por estado; indicadores de OT abiertas,
+  en piso, en calidad y terminadas.
+- Tablero **Kanban**: Pendiente → En proceso → Calidad → Terminado
   (con vista Lista alternativa).
-- Tarjeta de OT: cliente, entrega, prioridad.
+- Tarjeta de OT: cliente, pieza, entrega, avance y enlace a su detalle.
 - Alta/detalle de OT: cotización de origen, prioridad, fecha de entrega,
   máquina asignada, técnico responsable, materiales asignados vs. stock y planos
   (arrastre de PDF/DWG/STEP).

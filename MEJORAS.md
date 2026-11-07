@@ -82,6 +82,8 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 
 ### Avance y captura
 - [ ] Guardar capturas en base de datos (hoy viven en `localStorage`).
+- [ ] Hacer que **Producción** (`/produccion`) tome el avance real de cada OT en
+      vez de los porcentajes fijos de la maqueta.
 - [ ] Ruta de fabricación editable por OT (procesos, máquina y operador).
 - [ ] El operador solo puede capturar en sus procesos y en la fecha de hoy.
 - [ ] Validar que las piezas no excedan lo planeado y que el flujo entre

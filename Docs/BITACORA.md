@@ -2,6 +2,28 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-06 (noche, 2) — Listado real de órdenes de trabajo
+
+- Pantalla **P-09 Órdenes de Trabajo** (`/ordenes`) conectada a los datos reales:
+  - **Lista** con OT, cliente, pieza, inicio, entrega, piezas, avance calculado,
+    estado y "Ver detalle".
+  - **Kanban** por estado (Pendiente, En proceso, Calidad, Terminado) con avance
+    y enlace a la OT.
+  - Buscador por OT/cliente/pieza y filtro por estado; KPIs de OT abiertas,
+    en piso, en calidad y terminadas.
+- Cada "Ver detalle" abre `/avance?ot=…` con esa orden.
+- Se agregaron al detalle las OT que solo existían en el Kanban:
+  - **OT-1040** (Aceros del Norte, 200 piezas, terminada, 100 %).
+  - **OT-1050** (Automotriz Bajío, herramental, 10 piezas, pendiente).
+  - **OT-1051** (Plásticos MX, guía Turcite de reposición, 120 piezas, pendiente).
+- **OT-1043** con capturas de ejemplo: 108 / 120 = 90 % (etapa Calidad).
+- La OT-1039 pasa de "Terminado" a "En proceso": su avance real es 40 %.
+- `estado` agregado a `OrdenAvance`; semilla en versión 3 para resembrar la demo.
+- Verificado en navegador: 8 OT, filtro Pendiente (2), búsqueda "1043" (1),
+  Kanban con 4 columnas, "Ver detalle" de OT-1050 abre 0 / 10; sin errores.
+- `npx tsc --noEmit`, `npm run test`, `npm run lint` (0 errores) y
+  `npm run build` en verde.
+
 ## 2026-11-06 (noche) — Avance de la OT y captura de piezas
 
 - Pantalla **P-13 Avance de la OT** (`/avance`): tabla proceso × día de dos

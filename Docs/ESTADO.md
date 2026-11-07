@@ -39,6 +39,9 @@ ficticios, sin backend ni base de datos.
   capturadas, totales, avance 310/500 y vista de tarjetas en celular.
 - **Captura de piezas** (`/captura`, P-14): formulario del operador que alimenta
   el avance; ambas pantallas comparten datos en `localStorage`.
+- **Órdenes de Trabajo** (`/ordenes`, P-09): listado real y Kanban por etapa,
+  con avance calculado desde las capturas, buscador, filtro y "Ver detalle"
+  hacia `/avance?ot=…`.
 - Inventario de pantallas con IDs en `Docs/PANTALLAS.md` (`P-01` a `P-14`).
 
 ## En curso

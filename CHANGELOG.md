@@ -6,6 +6,11 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Añadido
+- **Órdenes de Trabajo** (`/ordenes`, P-09) con datos reales: listado (OT,
+  cliente, pieza, inicio, entrega, piezas, avance y estado) y Kanban por etapa,
+  con buscador y filtro; cada fila abre su detalle en `/avance?ot=…`.
+- OT-1040, OT-1050 y OT-1051 agregadas al detalle; OT-1043 con capturas de
+  ejemplo (90 %); semilla de avance en versión 3.
 - Módulo **Maquinaria y Activos** (`/maquinaria`): catálogo de equipos
   convencionales y CNC con filtro por tipo, aviso de equipos fuera de servicio,
   hoja de vida por máquina (solicitud ➡️ cotización ➡️ trabajo) y planes de

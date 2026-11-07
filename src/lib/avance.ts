@@ -24,8 +24,13 @@ export type OrdenAvance = {
   /** Fecha de inicio, DD/MM. */
   inicio: string;
   entrega: string;
+  /** Etapa actual dentro del taller. */
+  estado: EstadoOt;
   operaciones: Operacion[];
 };
+
+export const ESTADOS_OT = ["Pendiente", "En proceso", "Calidad", "Terminado"] as const;
+export type EstadoOt = (typeof ESTADOS_OT)[number];
 
 export type Captura = {
   id: string;
@@ -50,6 +55,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     piezas: 500,
     inicio: "01/11",
     entrega: "07/11",
+    estado: "En proceso",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
       { proceso: "Torno", operador: "Luis Ramírez", maquina: "Torno Mazak QT-200" },
@@ -65,6 +71,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     piezas: 25,
     inicio: "28/10",
     entrega: "05/11",
+    estado: "En proceso",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
       { proceso: "Torno", operador: "C. Vega", maquina: "Torno paralelo" },
@@ -78,6 +85,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     piezas: 120,
     inicio: "02/11",
     entrega: "08/11",
+    estado: "Calidad",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
       { proceso: "Fresa", operador: "Ana Torres", maquina: "OKK MC-112" },
@@ -91,6 +99,7 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     piezas: 40,
     inicio: "03/11",
     entrega: "10/11",
+    estado: "En proceso",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
       { proceso: "Torno", operador: "Luis Ramírez", maquina: "Torno Mazak QT-200" },
@@ -104,9 +113,53 @@ export const ORDENES_AVANCE: OrdenAvance[] = [
     piezas: 60,
     inicio: "04/11",
     entrega: "12/11",
+    estado: "En proceso",
     operaciones: [
       { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
       { proceso: "Fresa", operador: "Ana Torres", maquina: "OKK MC-112" },
+    ],
+  },
+  {
+    ot: "OT-1040",
+    cliente: "Aceros del Norte",
+    pieza: "Placa de aluminio",
+    piezas: 200,
+    inicio: "02/11",
+    entrega: "06/11",
+    estado: "Terminado",
+    operaciones: [
+      { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
+      { proceso: "Torno", operador: "Luis Ramírez", maquina: "Torno Mazak QT-200" },
+      { proceso: "Fresa", operador: "Ana Torres", maquina: "OKK MC-112" },
+      { proceso: "Acabado", operador: "María López", maquina: "Rectificadora J&S" },
+    ],
+  },
+  {
+    ot: "OT-1050",
+    cliente: "Automotriz Bajío",
+    pieza: "Herramental estampado",
+    piezas: 10,
+    inicio: "05/11",
+    entrega: "14/11",
+    estado: "Pendiente",
+    operaciones: [
+      { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
+      { proceso: "Fresa", operador: "Ana Torres", maquina: "OKK MC-112" },
+      { proceso: "Acabado", operador: "María López", maquina: "Rectificadora J&S" },
+    ],
+  },
+  {
+    ot: "OT-1051",
+    cliente: "Plásticos MX",
+    pieza: "Guía Turcite B (repos.)",
+    piezas: 120,
+    inicio: "06/11",
+    entrega: "16/11",
+    estado: "Pendiente",
+    operaciones: [
+      { proceso: "Corte", operador: "Carlos Mendoza", maquina: "Sierra de cinta" },
+      { proceso: "Fresa", operador: "Ana Torres", maquina: "OKK MC-112" },
+      { proceso: "Acabado", operador: "María López", maquina: "Rectificadora J&S" },
     ],
   },
 ];
@@ -169,46 +222,56 @@ const SEMILLA_1039: { proceso: Proceso; operador: string; cantidades: number[] }
   { proceso: "Acabado", operador: "María López", cantidades: [4, 3, 3] },
 ];
 
+const SEMILLA_1043: { proceso: Proceso; operador: string; cantidades: number[] }[] = [
+  { proceso: "Corte", operador: "Carlos Mendoza", cantidades: [36, 36, 36] },
+  { proceso: "Fresa", operador: "Ana Torres", cantidades: [36, 36, 36] },
+  { proceso: "Acabado", operador: "María López", cantidades: [36, 36, 36] },
+];
+
+const SEMILLA_1040: { proceso: Proceso; operador: string; cantidades: number[] }[] = [
+  { proceso: "Corte", operador: "Carlos Mendoza", cantidades: [50, 50, 50, 50] },
+  { proceso: "Torno", operador: "Luis Ramírez", cantidades: [50, 50, 50, 50] },
+  { proceso: "Fresa", operador: "Ana Torres", cantidades: [50, 50, 50, 50] },
+  { proceso: "Acabado", operador: "María López", cantidades: [50, 50, 50, 50] },
+];
+
+function sembrar(
+  filas: { proceso: Proceso; operador: string; cantidades: number[] }[],
+  ot: string,
+  dias: { iso: string }[],
+  conRechazos = false,
+): Captura[] {
+  return filas.flatMap((fila) =>
+    fila.cantidades.map((buenas, i) => ({
+      id: `demo-${ot}-${fila.proceso}-${i}`,
+      ot,
+      proceso: fila.proceso,
+      operador: fila.operador,
+      fecha: dias[i]?.iso ?? HOY,
+      hora: HORAS_DIA[i] ?? "08:00",
+      buenas,
+      rechazadas: conRechazos && (i + fila.proceso.length) % 3 === 0 ? 1 : 0,
+      horas: 8,
+      nota: "",
+    })),
+  );
+}
+
 function crearSemilla(): Captura[] {
   const dias = DIAS.slice(0, 5);
 
-  const ot1042: Captura[] = SEMILLA.flatMap((fila) =>
-    fila.cantidades.map((buenas, i) => ({
-      id: `demo-${fila.proceso}-${i}`,
-      ot: "OT-1042",
-      proceso: fila.proceso,
-      operador: fila.operador,
-      fecha: dias[i]?.iso ?? HOY,
-      hora: HORAS_DIA[i] ?? "08:00",
-      buenas,
-      rechazadas: (i + fila.proceso.length) % 3 === 0 ? 1 : 0,
-      horas: 8,
-      nota: "",
-    })),
-  );
-
-  const ot1039: Captura[] = SEMILLA_1039.flatMap((fila) =>
-    fila.cantidades.map((buenas, i) => ({
-      id: `demo-1039-${fila.proceso}-${i}`,
-      ot: "OT-1039",
-      proceso: fila.proceso,
-      operador: fila.operador,
-      fecha: dias[i]?.iso ?? HOY,
-      hora: HORAS_DIA[i] ?? "08:00",
-      buenas,
-      rechazadas: 0,
-      horas: 8,
-      nota: "",
-    })),
-  );
-
-  return [...ot1042, ...ot1039];
+  return [
+    ...sembrar(SEMILLA, "OT-1042", dias, true),
+    ...sembrar(SEMILLA_1039, "OT-1039", dias),
+    ...sembrar(SEMILLA_1043, "OT-1043", dias),
+    ...sembrar(SEMILLA_1040, "OT-1040", dias),
+  ];
 }
 
 const CLAVE = "taller.avance";
 const CLAVE_VERSION = "taller.avance.version";
 /** Sube cuando cambian los datos de ejemplo; fuerza a resembrar la demo. */
-const VERSION_DATOS = 2;
+const VERSION_DATOS = 3;
 
 function escribir(capturas: Captura[]) {
   window.localStorage.setItem(CLAVE, JSON.stringify(capturas));

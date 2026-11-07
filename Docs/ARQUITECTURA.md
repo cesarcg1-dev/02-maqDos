@@ -105,8 +105,8 @@ Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
   siembran datos de ejemplo que cuadran con la pantalla de referencia
   (310 / 500 piezas terminadas en la OT-1042).
 - `src/hooks/use-avance.ts`: expone las capturas a React y escucha
-  `taller:avance` y `storage`, así que `/captura`, `/avance` y el dashboard del
-  operador se actualizan sin recargar.
+  `taller:avance` y `storage`, así que `/captura`, `/avance`, `/ordenes` y el
+  dashboard del operador se actualizan sin recargar.
 - **Avance total** = piezas del proceso más atrasado ÷ piezas de la orden. Una
   pieza cuenta como terminada solo si pasó por toda la ruta.
 - Al conectar el backend, `leerCapturas`/`guardarCaptura` se cambian por
