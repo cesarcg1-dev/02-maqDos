@@ -1,3 +1,12 @@
+## 2026-11-07 (5) — Fix alta de cliente y auth con SDK
+
+- Auth y acceso a datos migrados a `@insforge/sdk` (refresh automatico via
+  cookie httpOnly); evita el 401 al recargar.
+- `FormPanel` gana prop `hideFooter`; `/clientes` usa boton submit real dentro
+  del formulario (antes el "Guardar" solo cerraba el panel).
+- Verificado end-to-end: alta de cliente, listado actualizado y persistente
+  tras recargar.
+
 ## 2026-11-07 (4) — Pie de pagina en todas las pantallas
 
 - `Shell` (`src/components/wf.tsx`) renderiza al final un pie con el ID y la

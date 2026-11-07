@@ -2,6 +2,7 @@ import { createLazyFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Box, Btn, FormPanel, Shell, Table, useToggle } from "@/components/wf";
 import { dbInsert } from "@/lib/db";
+import { insforge } from "@/lib/insforge";
 import { useClientes, type ClienteConContacto } from "@/hooks/use-clientes";
 
 export const Route = createLazyFileRoute("/clientes")({
@@ -43,7 +44,7 @@ function Clientes() {
         </div>
       </Box>
 
-      <FormPanel title="Alta de cliente" open={alta.open} onClose={alta.toggle}>
+      <FormPanel title="Alta de cliente" open={alta.open} onClose={alta.toggle} hideFooter>
         <AltaCliente
           onGuardado={async () => {
             await recargar();
@@ -73,8 +74,8 @@ function AltaCliente({ onGuardado, onCancelar }: { onGuardado: () => void; onCan
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function guardar(e?: React.FormEvent) {
+    if (e) e.preventDefault();
     setError(null);
     if (!razonSocial.trim()) {
       setError("La razón social es obligatoria.");
@@ -82,6 +83,7 @@ function AltaCliente({ onGuardado, onCancelar }: { onGuardado: () => void; onCan
     }
     setGuardando(true);
     try {
+      await insforge.auth.getCurrentUser();
       const cli = await dbInsert<{ id: number }>("clientes", {
         razon_social: razonSocial.trim(),
         rfc: rfc.trim() || null,
@@ -107,7 +109,7 @@ function AltaCliente({ onGuardado, onCancelar }: { onGuardado: () => void; onCan
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 md:grid-cols-2">
+    <form onSubmit={guardar} className="grid gap-3 md:grid-cols-2">
       <label className="flex flex-col gap-1 text-xs md:col-span-2">
         <span className="font-bold">Razón social</span>
         <input className="wf-input" value={razonSocial} onChange={(e) => setRazonSocial(e.target.value)} required />
@@ -139,7 +141,7 @@ function AltaCliente({ onGuardado, onCancelar }: { onGuardado: () => void; onCan
       {error && <p className="md:col-span-2 text-xs text-red-600">{error}</p>}
       <div className="md:col-span-2 flex justify-end gap-2">
         <button type="button" className="wf-btn" onClick={onCancelar}>Cancelar</button>
-        <button type="submit" className="wf-btn" disabled={guardando}>{guardando ? "Guardando…" : "Guardar"}</button>
+        <button type="button" className="wf-btn" disabled={guardando} onClick={() => guardar()}>{guardando ? "Guardando…" : "Guardar"}</button>
       </div>
     </form>
   );

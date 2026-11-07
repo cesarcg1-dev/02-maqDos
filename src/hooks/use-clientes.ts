@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { dbSelect } from "@/lib/db";
+import { insforge } from "@/lib/insforge";
 
 export type Cliente = {
   id: number;
@@ -32,10 +32,20 @@ export function useClientes() {
     setCargando(true);
     setError(null);
     try {
-      const clientes = await dbSelect<Cliente>("clientes", "select=*&order=razon_social.asc");
-      const contactos = await dbSelect<Contacto>("contactos", "select=*&principal=eq.true");
-      const porCliente = new Map(contactos.map((c) => [c.cliente_id, c]));
-      setData(clientes.map((c) => ({ ...c, contacto: porCliente.get(c.id) ?? null })));
+      // Refresca la sesión (cookie httpOnly) antes de consultar.
+      await insforge.auth.getCurrentUser();
+      const { data: clientes, error: e1 } = await insforge.database
+        .from("clientes")
+        .select("*")
+        .order("razon_social", { ascending: true });
+      if (e1) throw new Error(e1.message);
+      const { data: contactos, error: e2 } = await insforge.database
+        .from("contactos")
+        .select("*")
+        .eq("principal", true);
+      if (e2) throw new Error(e2.message);
+      const porCliente = new Map((contactos ?? []).map((c: Contacto) => [c.cliente_id, c]));
+      setData((clientes ?? []).map((c: Cliente) => ({ ...c, contacto: porCliente.get(c.id) ?? null })));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error al cargar clientes");
     } finally {

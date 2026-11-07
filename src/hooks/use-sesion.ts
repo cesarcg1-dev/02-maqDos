@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { insforge } from "@/lib/insforge";
 import { leerSesion, usuarioDe, type Rol } from "@/lib/session";
 
 /**
@@ -11,6 +12,9 @@ export function useSesion() {
   const [listo, setListo] = useState(false);
 
   useEffect(() => {
+    // Refresca la sesión del SDK (cookie httpOnly) al arrancar.
+    insforge.auth.getCurrentUser().catch(() => {});
+
     const sincronizar = () => {
       setRol(leerSesion());
       setListo(true);

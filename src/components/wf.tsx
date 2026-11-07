@@ -189,7 +189,7 @@ export function useToggle() {
   return { open, toggle: () => setOpen((o) => !o) };
 }
 
-export function FormPanel({ title, open, onClose, children }: { title: string; open: boolean; onClose: () => void; children: ReactNode }) {
+export function FormPanel({ title, open, onClose, children, hideFooter = false }: { title: string; open: boolean; onClose: () => void; children: ReactNode; hideFooter?: boolean }) {
   if (!open) return null;
   return (
     <div className="wf-overlay fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
@@ -199,10 +199,12 @@ export function FormPanel({ title, open, onClose, children }: { title: string; o
           <button onClick={onClose} className="wf-btn">✕</button>
         </div>
         {children}
-        <div className="mt-6 flex justify-end gap-2">
-          <Btn onClick={onClose}>Cancelar</Btn>
-          <Btn primary onClick={onClose}>Guardar</Btn>
-        </div>
+        {!hideFooter && (
+          <div className="mt-6 flex justify-end gap-2">
+            <Btn onClick={onClose}>Cancelar</Btn>
+            <Btn primary onClick={onClose}>Guardar</Btn>
+          </div>
+        )}
       </div>
     </div>
   );
