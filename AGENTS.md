@@ -32,6 +32,9 @@ todavía**: todos los datos son ficticios y viven en los propios componentes.
   (ver `Docs/ARQUITECTURA.md` → "Identificación de pantallas"). Una ruta nueva
   se registra en ambos lugares y en la tabla `PANTALLAS` de
   `src/components/wf.tsx` para que el pie aparezca automáticamente.
+- **Sub-pantallas (formularios y modales):** se numeran `P-XX.y` (ej.
+  `P-07.1`) y se muestran en el pie del `FormPanel` pasando `id="P-07.1 · Alta
+  de cliente"`. Se registran en `Docs/PANTALLAS.md` → "Sub-pantallas".
 - TypeScript estricto; alias `@/` apunta a `src/`.
 - **No editar `src/routeTree.gen.ts`** (se autogenera).
 - **No añadir plugins duplicados en `vite.config.ts`** (TanStack/Vite ya los incluye;

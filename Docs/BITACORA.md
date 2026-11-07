@@ -1,3 +1,9 @@
+## 2026-11-07 (6) — Sub-IDs para formularios (P-XX.y)
+
+- `FormPanel` gana prop `id`; muestra el sub-ID en su pie (ej. "P-07.1 · Alta de cliente").
+- `/clientes` pasa `id="P-07.1 · Alta de cliente"` al modal de alta.
+- Convencion documentada en PANTALLAS.md, ARQUITECTURA.md y AGENTS.md.
+
 ## 2026-11-07 (5) — Fix alta de cliente y auth con SDK
 
 - Auth y acceso a datos migrados a `@insforge/sdk` (refresh automatico via

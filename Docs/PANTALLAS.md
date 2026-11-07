@@ -6,6 +6,8 @@ Inventario de pantallas del sistema, con un ID fijo por pantalla.
 ## Cómo leer los IDs
 
 - **`P-xx`** — pantalla con ruta propia.
+- **`P-xx.y`** — sub-pantalla o formulario emergente dentro de `P-xx`
+  (modal, alta, detalle, confirmación). Se numera en el orden en que se creó.
 - **`L-xx`** — pieza de layout o sistema (no es una pantalla).
 - Cada pantalla se compone de **dos archivos**: `<ruta>.tsx` (ruta y metadatos
   `head`) y `<ruta>.lazy.tsx` (componente, carga bajo demanda).
@@ -80,6 +82,12 @@ Sistema de Gestión del Taller
 | P-12 | Maquinaria y Activos            | `/maquinaria`          | `maquinaria.tsx` + `maquinaria.lazy.tsx` | Wireframe, datos ficticios |
 | P-13 | Avance de la OT                 | `/avance`              | `avance.tsx` + `avance.lazy.tsx`      | Demo funcional (localStorage) |
 | P-14 | Capturar piezas (operador)      | `/captura`             | `captura.tsx` + `captura.lazy.tsx`    | Demo funcional (localStorage) |
+
+## Sub-pantallas (formularios y modales)
+
+| ID     | Pantalla padre | Descripción                          | Dónde aparece                          |
+| ------ | -------------- | ------------------------------------ | -------------------------------------- |
+| P-07.1 | P-07 Clientes  | Alta de cliente y contacto principal | Modal al pulsar "+ Nuevo cliente" en `/clientes` |
 
 ## Acceso por rol (menú lateral)
 

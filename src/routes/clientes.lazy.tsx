@@ -44,7 +44,7 @@ function Clientes() {
         </div>
       </Box>
 
-      <FormPanel title="Alta de cliente" open={alta.open} onClose={alta.toggle} hideFooter>
+      <FormPanel title="Alta de cliente" open={alta.open} onClose={alta.toggle} hideFooter id="P-07.1 · Alta de cliente">
         <AltaCliente
           onGuardado={async () => {
             await recargar();

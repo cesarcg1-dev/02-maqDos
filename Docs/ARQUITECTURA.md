@@ -124,9 +124,12 @@ pantalla se está viendo. Ejemplo:
   partir de la ruta actual (`useLocation`) y de la tabla `PANTALLAS` definida
   en ese mismo archivo.
 - `/entrar` (P-01) lo incluye a mano porque no usa `Shell`.
+- **Sub-pantallas (formularios y modales)** dentro de una pantalla se numeran
+  como `P-XX.y` (ej. `P-07.1` = Alta de cliente). Se muestran en el pie del
+  `FormPanel` pasando la prop `id="P-07.1 · Alta de cliente"`.
 - **Toda pantalla nueva debe:**
   1. Registrarse en `Docs/PANTALLAS.md` con un ID (`P-XX`), título, URL y
-     archivos.
+     archivos (y `P-XX.y` para sus formularios).
   2. Agregarse a la tabla `PANTALLAS` de `src/components/wf.tsx` para que el
      pie aparezca automáticamente.
 - No se borra ni se oculta el pie: es parte del wireframe hasta el diseño final.
