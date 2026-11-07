@@ -9,6 +9,10 @@ Inventario de pantallas del sistema, con un ID fijo por pantalla.
 - **`L-xx`** — pieza de layout o sistema (no es una pantalla).
 - Cada pantalla se compone de **dos archivos**: `<ruta>.tsx` (ruta y metadatos
   `head`) y `<ruta>.lazy.tsx` (componente, carga bajo demanda).
+- **Pie de página:** toda pantalla muestra al final su ID y su ruta
+  (`P-07 · Clientes y Contactos · /clientes`), renderizado por `Shell`
+  (`src/components/wf.tsx`). Al agregar una pantalla nueva, registra el ID aquí
+  y en la tabla `PANTALLAS` de `wf.tsx`.
 
 ## Árbol actual
 

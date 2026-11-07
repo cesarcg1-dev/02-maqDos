@@ -1,3 +1,11 @@
+## 2026-11-07 (4) — Pie de pagina en todas las pantallas
+
+- `Shell` (`src/components/wf.tsx`) renderiza al final un pie con el ID y la
+  ruta de la pantalla actual, usando la tabla `PANTALLAS` y `useLocation`.
+- `/entrar` (P-01) lo incluye a mano.
+- Documentado en AGENTS.md, ARQUITECTURA.md y PANTALLAS.md para que las
+  nuevas pantallas registren su ID y lo muestren automaticamente.
+
 ## 2026-11-07 (3) — Modulo Clientes conectado
 
 - `src/lib/db.ts`: helpers select/insert/update contra la REST de InsForge.

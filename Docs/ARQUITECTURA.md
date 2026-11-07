@@ -112,6 +112,25 @@ Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
 - Al conectar el backend, `leerCapturas`/`guardarCaptura` se cambian por
   llamadas al servidor; las pantallas no cambian.
 
+## Identificación de pantallas (pie de página)
+
+Cada pantalla del sistema lleva un **pie de página** (como en Word) con su
+número de ID y su ruta, para que al revisar la app se sepa exactamente qué
+pantalla se está viendo. Ejemplo:
+
+> **P-07 · Clientes y Contactos · /clientes**
+
+- El pie se renderiza automáticamente en `Shell` (`src/components/wf.tsx`) a
+  partir de la ruta actual (`useLocation`) y de la tabla `PANTALLAS` definida
+  en ese mismo archivo.
+- `/entrar` (P-01) lo incluye a mano porque no usa `Shell`.
+- **Toda pantalla nueva debe:**
+  1. Registrarse en `Docs/PANTALLAS.md` con un ID (`P-XX`), título, URL y
+     archivos.
+  2. Agregarse a la tabla `PANTALLAS` de `src/components/wf.tsx` para que el
+     pie aparezca automáticamente.
+- No se borra ni se oculta el pie: es parte del wireframe hasta el diseño final.
+
 ## Convenciones
 
 - Alias `@/` → `src/`.
