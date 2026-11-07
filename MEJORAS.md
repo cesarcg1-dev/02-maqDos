@@ -80,6 +80,16 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 - [ ] Incidencias vinculadas a nómina y a la carga de trabajo de Producción.
 - [ ] Evaluación de fin de período de prueba.
 
+### Avance y captura
+- [ ] Guardar capturas en base de datos (hoy viven en `localStorage`).
+- [ ] Ruta de fabricación editable por OT (procesos, máquina y operador).
+- [ ] El operador solo puede capturar en sus procesos y en la fecha de hoy.
+- [ ] Validar que las piezas no excedan lo planeado y que el flujo entre
+      procesos sea consecuente (no se puede fresar más de lo cortado).
+- [ ] Aprobar o corregir capturas desde el panel del gerente (bitácora de cambios).
+- [ ] Conectar los tiempos capturados con nómina y con el costo real de la OT.
+- [ ] Exportar el avance de la OT a PDF/Excel para el cliente.
+
 ### Acceso por rol
 - [ ] Sustituir la sesión simulada (`localStorage`) por autenticación real con
       contraseña y usuarios en base de datos.

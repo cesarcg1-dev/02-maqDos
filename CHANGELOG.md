@@ -33,8 +33,16 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
   sesión local de demostración (sin contraseña).
 - `eslint.config.js` (config plana de ESLint 9): `npm run lint` ya funciona
   (0 errores; avisos de Fast Refresh en componentes shadcn/ui y `wf.tsx`).
-- `Docs/PANTALLAS.md`: inventario de las 12 pantallas con ID (`P-01`–`P-12`),
+- `Docs/PANTALLAS.md`: inventario de las pantallas con ID (`P-01`–`P-14`),
   URL, archivos, estado y matriz de acceso por rol.
+- **Avance de la OT** (`/avance`, P-13): tabla proceso × día, totales, avance
+  total (310 / 500 en la OT-1042), leyenda y tarjetas en celular.
+- **Captura de piezas** (`/captura`, P-14): el operador registra piezas buenas,
+  rechazadas, horas y nota; la captura actualiza el avance y su dashboard.
+- `src/lib/avance.ts` + `src/hooks/use-avance.ts`: ruta de fabricación, capturas
+  en `localStorage` (`taller.avance`) y cálculo de avance por proceso.
+- Enlaces: Producción → "Ver avance"; menú con "Avance de OT" (dueño, operador,
+  gerente) y "Capturar piezas" (operador).
 - `Docs/PLAN.md`: plan de fases del proyecto.
 - Principios del proyecto documentados en `Docs/ARQUITECTURA.md`:
   **Modular · Lazy Load · Progresivo**.

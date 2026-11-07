@@ -2,6 +2,28 @@
 
 Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
 
+## 2026-11-06 (noche) — Avance de la OT y captura de piezas
+
+- Pantalla **P-13 Avance de la OT** (`/avance`): tabla proceso × día de dos
+  semanas hábiles, operador y máquina por fila, piezas por celda (`·` en espera,
+  `—` no aplica aún), totales por proceso y por día, avance total
+  (310 / 500) y tarjetas en celular.
+- Pantalla **P-14 Capturar piezas** (`/captura`): el operador registra OT,
+  proceso, fecha, piezas buenas, rechazadas, horas y nota; ve el avance por
+  proceso y las últimas capturas, con borrar y "Reiniciar demo".
+- `src/lib/avance.ts`: ruta de fabricación por OT, calendario, capturas y
+  cálculo de avance (manda el proceso más atrasado). Persistencia en
+  `localStorage` (`taller.avance`).
+- `src/hooks/use-avance.ts`: estado compartido y eventos `taller:avance` /
+  `storage`, para que las tres pantallas se actualicen sin recargar.
+- Enlaces: Producción → "Ver avance"; menú con "Avance de OT" (dueño, operador,
+  gerente) y "Capturar piezas" (operador). El dashboard del operador ahora
+  muestra el registro real de la OT y su botón abre `/captura`.
+- Verificado: captura → avance (310 → 315 / 500), persistencia tras recargar,
+  vista de tarjetas en 735 px sin desbordamiento, sin errores de consola.
+- `npx tsc --noEmit`, `npm run test`, `npm run lint` (0 errores) y
+  `npm run build` en verde. Chunks de 2.0–2.3 KB gzip por pantalla.
+
 ## 2026-11-06 (tarde, 3) — Inventario de pantallas
 
 - Creado `Docs/PANTALLAS.md`: árbol de las 12 pantallas con ID (`P-01`–`P-12`),

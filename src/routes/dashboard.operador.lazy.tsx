@@ -1,6 +1,8 @@
 import { createLazyFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Box, Btn, Field, FormPanel, Shell, Table, Tag, useToggle } from "@/components/wf";
+import { useAvance } from "@/hooks/use-avance";
+import { HOY } from "@/lib/avance";
 
 export const Route = createLazyFileRoute("/dashboard/operador")({
   component: DashboardOperador,
@@ -14,12 +16,6 @@ const tareas = [
   "Reportar cierre y limpiar área",
 ];
 
-const registros = [
-  ["08:40", "4", "0", "Acero 4140 Ø2\"", "Primera pieza OK"],
-  ["10:15", "6", "1", "Acero 4140 Ø2\"", "Rechazo por medida"],
-  ["12:30", "5", "0", "Acero 4140 Ø2\"", "Sin novedad"],
-];
-
 const avisos = [
   { nivel: "🟡", texto: "Usar lentes y guantes para el desbaste de la flecha Ø50." },
   { nivel: "🔴", texto: "CNC Haas VF-2 fuera de servicio: no programar trabajo ahí." },
@@ -27,27 +23,36 @@ const avisos = [
 ];
 
 function DashboardOperador() {
-  const piezas = useToggle();
   const paro = useToggle();
   const [hechas, setHechas] = useState([true, true, true, false, false]);
   const completadas = hechas.filter(Boolean).length;
+
+  const { capturas } = useAvance();
+  const deHoy = capturas
+    .filter((c) => c.ot === "OT-1042" && c.fecha === HOY)
+    .sort((a, b) => a.hora.localeCompare(b.hora));
+  const buenasHoy = deHoy.reduce((total, c) => total + c.buenas, 0);
+  const rechazadasHoy = deHoy.reduce((total, c) => total + c.rechazadas, 0);
+  const horasHoy = deHoy.reduce((total, c) => total + c.horas, 0);
 
   return (
     <Shell
       title="Mi dashboard"
       actions={
         <>
-          <Btn onClick={piezas.toggle}>+ Registrar piezas</Btn>
-          <Btn primary onClick={paro.toggle}>+ Reportar paro</Btn>
+          <Link to="/captura" className="wf-btn wf-btn-primary inline-flex items-center">
+            + Registrar piezas
+          </Link>
+          <Btn onClick={paro.toggle}>+ Reportar paro</Btn>
         </>
       }
     >
       <div className="grid gap-4 md:grid-cols-4">
         {[
           ["Mi OT de hoy", "1"],
-          ["Piezas buenas hoy", "128"],
-          ["Rechazadas hoy", "2"],
-          ["Horas registradas", "6.5 h"],
+          ["Piezas buenas hoy", String(buenasHoy)],
+          ["Rechazadas hoy", String(rechazadasHoy)],
+          ["Horas de la OT hoy", `${horasHoy} h`],
         ].map(([l, v]) => (
           <Box key={l}>
             <div className="text-xs uppercase">{l}</div>
@@ -108,11 +113,23 @@ function DashboardOperador() {
         </ul>
       </Box>
 
-      <Box title="Mi registro de piezas (hoy)">
-        <Table
-          cols={["Hora", "Buenas", "Rechazadas", "Material", "Nota"]}
-          rows={registros.map((r) => [r[0], r[1], r[2], r[3], r[4]])}
-        />
+      <Box title="Registro de piezas de la OT (hoy)">
+        {deHoy.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Todavía no hay capturas de hoy. Usa «+ Registrar piezas».
+          </p>
+        ) : (
+          <Table
+            cols={["Hora", "Proceso", "Buenas", "Rechazadas", "Nota"]}
+            rows={deHoy.map((c) => [
+              c.hora,
+              c.proceso,
+              String(c.buenas),
+              String(c.rechazadas),
+              c.nota || "—",
+            ])}
+          />
+        )}
       </Box>
 
       <div className="grid gap-4 lg:grid-cols-5">
@@ -144,20 +161,6 @@ function DashboardOperador() {
           </ul>
         </Box>
       </div>
-
-      <FormPanel title="Registrar piezas" open={piezas.open} onClose={piezas.toggle}>
-        <div className="grid gap-3 md:grid-cols-2">
-          <Field label="Orden de trabajo" options={["OT-1042"]} />
-          <Field label="Máquina" options={["OKK MC-112"]} />
-          <Field label="Piezas buenas" type="number" />
-          <Field label="Piezas rechazadas" type="number" />
-          <Field label="Horas trabajadas" type="number" />
-          <Field label="Material consumido" />
-        </div>
-        <div className="mt-3">
-          <Field label="Observaciones" area />
-        </div>
-      </FormPanel>
 
       <FormPanel title="Reportar paro de máquina" open={paro.open} onClose={paro.toggle}>
         <div className="grid gap-3 md:grid-cols-2">

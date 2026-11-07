@@ -60,7 +60,7 @@ src/
 
 ## Rutas
 
-Inventario con ID por pantalla (`P-01`…`P-12`): ver
+Inventario con ID por pantalla (`P-01`…`P-14`): ver
 [`Docs/PANTALLAS.md`](./PANTALLAS.md).
 
 Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
@@ -80,6 +80,8 @@ Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
 | `routes/dashboard.almacen.tsx` | `/dashboard/almacen` | Dashboard del almacén |
 | `routes/inventario.tsx` | `/inventario` | Inventario           |
 | `routes/maquinaria.tsx` | `/maquinaria` | Maquinaria y Activos |
+| `routes/avance.tsx`   | `/avance`    | Avance de la OT (proceso × día) |
+| `routes/captura.tsx`  | `/captura`   | Captura diaria del operador |
 | `routes/__root.tsx`   | (layout)     | Shell raíz, 404 y página de error |
 
 ## Sesión simulada y roles
@@ -93,6 +95,22 @@ Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
 - Es una capa **de demostración**: al conectar el backend (fase 4) se sustituye
   por autenticación real y permisos en el servidor, conservando rutas y
   dashboards.
+
+## Avance y captura de piezas (datos de la demo)
+
+- `src/lib/avance.ts`: ruta de fabricación por OT (`ORDENES_AVANCE`), calendario
+  de dos semanas hábiles (`DIAS`), capturas diarias (`Captura`) y cálculos
+  (`resumirOrden`: piezas por proceso y por día, avance total).
+- Las capturas se guardan en `localStorage` (`taller.avance`); la primera vez se
+  siembran datos de ejemplo que cuadran con la pantalla de referencia
+  (310 / 500 piezas terminadas en la OT-1042).
+- `src/hooks/use-avance.ts`: expone las capturas a React y escucha
+  `taller:avance` y `storage`, así que `/captura`, `/avance` y el dashboard del
+  operador se actualizan sin recargar.
+- **Avance total** = piezas del proceso más atrasado ÷ piezas de la orden. Una
+  pieza cuenta como terminada solo si pasó por toda la ruta.
+- Al conectar el backend, `leerCapturas`/`guardarCaptura` se cambian por
+  llamadas al servidor; las pantallas no cambian.
 
 ## Convenciones
 

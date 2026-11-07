@@ -11,12 +11,15 @@ const navPorRol = {
     { to: "/cotizaciones", label: "Cotizaciones" },
     { to: "/ordenes", label: "Órdenes de Trabajo" },
     { to: "/produccion", label: "Producción" },
+    { to: "/avance", label: "Avance de OT" },
     { to: "/personal", label: "Personal" },
     { to: "/inventario", label: "Inventario" },
     { to: "/maquinaria", label: "Maquinaria" },
   ],
   operador: [
     { to: "/dashboard/operador", label: "Mi dashboard" },
+    { to: "/captura", label: "Capturar piezas" },
+    { to: "/avance", label: "Avance de OT" },
     { to: "/ordenes", label: "Órdenes de Trabajo" },
     { to: "/inventario", label: "Inventario" },
     { to: "/maquinaria", label: "Maquinaria" },
@@ -24,6 +27,7 @@ const navPorRol = {
   gerente: [
     { to: "/dashboard/gerente", label: "Mi dashboard" },
     { to: "/produccion", label: "Producción" },
+    { to: "/avance", label: "Avance de OT" },
     { to: "/ordenes", label: "Órdenes de Trabajo" },
     { to: "/personal", label: "Personal" },
     { to: "/inventario", label: "Inventario" },

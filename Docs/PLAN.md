@@ -82,9 +82,11 @@ autenticación funcionando.
 
 **Fase 2 en curso.** Los 8 módulos existen y navegan (Dashboard, Clientes,
 Cotizaciones, Órdenes, Producción, Personal, Inventario, Maquinaria), además de
-la entrada simulada `/entrar` y los dashboards por rol (operador, gerente,
-almacén). Falta: inventario completo de pantallas, estados de cada una y
-verificación de todos los enlaces (ver `MEJORAS.md` y `Docs/ESTADO.md`).
+la entrada simulada `/entrar`, los dashboards por rol (operador, gerente,
+almacén) y el flujo de avance (`/avance` y `/captura`, este último ya con
+capturas reales en el navegador). Falta: inventario completo de pantallas,
+estados de cada una y verificación de todos los enlaces (ver `MEJORAS.md` y
+`Docs/ESTADO.md`).
 
 ## Decisiones pendientes
 

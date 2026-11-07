@@ -98,6 +98,26 @@ tablero de control.
 - Sin sesión, cualquier pantalla redirige a `/entrar`; el botón "Cambiar
   usuario" cierra la sesión simulada.
 
+### Avance de la OT — `/avance`
+- Avance de una orden **proceso por proceso** (corte, torno, fresa, taladro,
+  acabado) y **día por día**, en formato de tabla tipo Gantt.
+- Cada fila muestra proceso, máquina y operador; cada celda, las piezas hechas
+  ese día (`·` = en espera, `—` = no aplica aún).
+- Avance total = piezas que pasaron por toda la ruta ÷ piezas de la orden;
+  barra de progreso y leyenda.
+- Selector de OT, totales por proceso y por día, y vista de tarjetas en celular.
+- Se llega desde Producción ("Ver avance") y desde el menú (dueño, operador y
+  gerente).
+
+### Captura de piezas — `/captura`
+- Formulario del operador: OT, proceso, fecha, piezas buenas, rechazadas, horas
+  y nota. El operador asignado se toma de la ruta de la orden.
+- Al guardar, la captura actualiza el avance de la OT y el dashboard del
+  operador.
+- Muestra el avance por proceso de la orden y las últimas 10 capturas, con
+  opción de borrar y de restaurar los datos de la demo.
+- Sin backend: las capturas se guardan en el navegador (`localStorage`).
+
 ## Qué NO incluye (hoy)
 
 - Persistencia real (todo se pierde al recargar).

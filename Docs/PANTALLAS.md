@@ -48,7 +48,9 @@ Sistema de Gestión del Taller
 │   ├── P-09 · Órdenes de Trabajo          /ordenes
 │   ├── P-10 · Producción                  /produccion
 │   ├── P-11 · Inventario                  /inventario
-│   └── P-12 · Maquinaria y Activos        /maquinaria
+│   ├── P-12 · Maquinaria y Activos        /maquinaria
+│   ├── P-13 · Avance de la OT             /avance
+│   └── P-14 · Capturar piezas (operador)  /captura
 │
 └── SISTEMA (no son pantallas)
     ├── L-01 · Layout raíz, 404 y error    src/routes/__root.tsx
@@ -72,6 +74,8 @@ Sistema de Gestión del Taller
 | P-10 | Producción                      | `/produccion`          | `produccion.tsx` + `produccion.lazy.tsx` | Wireframe, datos ficticios |
 | P-11 | Inventario                      | `/inventario`          | `inventario.tsx` + `inventario.lazy.tsx` | Wireframe, datos ficticios |
 | P-12 | Maquinaria y Activos            | `/maquinaria`          | `maquinaria.tsx` + `maquinaria.lazy.tsx` | Wireframe, datos ficticios |
+| P-13 | Avance de la OT                 | `/avance`              | `avance.tsx` + `avance.lazy.tsx`      | Demo funcional (localStorage) |
+| P-14 | Capturar piezas (operador)      | `/captura`             | `captura.tsx` + `captura.lazy.tsx`    | Demo funcional (localStorage) |
 
 ## Acceso por rol (menú lateral)
 
@@ -89,6 +93,8 @@ Sistema de Gestión del Taller
 | P-10 | Producción            | ✓     |          | ✓       |         | ✓             |
 | P-11 | Inventario            | ✓     | ✓        | ✓       | ✓       |               |
 | P-12 | Maquinaria            | ✓     | ✓        | ✓       |         | ✓             |
+| P-13 | Avance de la OT       | ✓     | ✓        | ✓       |         |               |
+| P-14 | Capturar piezas       |       | ✓        |         |         |               |
 
 P-01 es la única pantalla accesible **sin sesión**; el resto redirige a `/entrar`.
 
@@ -101,6 +107,10 @@ P-01 es la única pantalla accesible **sin sesión**; el resto redirige a `/entr
   contraseña ni backend.
 - El bloqueo por **URL directa** no existe aún: el filtro es solo del menú. Los
   permisos reales en el servidor están en `MEJORAS.md` (sección "Acceso por rol").
+- **P-13 y P-14 comparten datos reales de la demo**: las capturas del operador se
+  guardan en `localStorage` (`taller.avance`) desde `src/lib/avance.ts` y se
+  exponen con `src/hooks/use-avance.ts`. Al capturar piezas, el avance de la OT
+  se recalcula solo. Se reinician con el botón "Reiniciar demo" de `/captura`.
 - `src/routeTree.gen.ts` se autogenera al correr el servidor de desarrollo; no
   se edita a mano.
 

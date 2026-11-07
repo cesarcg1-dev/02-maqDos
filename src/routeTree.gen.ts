@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AvanceRouteImport } from './routes/avance'
+import { Route as CapturaRouteImport } from './routes/captura'
 import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as CotizacionesRouteImport } from './routes/cotizaciones'
 import { Route as EntrarRouteImport } from './routes/entrar'
@@ -27,6 +29,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
+const AvanceRoute = AvanceRouteImport.update({
+  id: '/avance',
+  path: '/avance',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/avance.lazy').then((d) => d.Route))
+const CapturaRoute = CapturaRouteImport.update({
+  id: '/captura',
+  path: '/captura',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/captura.lazy').then((d) => d.Route))
 const ClientesRoute = ClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
@@ -91,6 +103,8 @@ const DashboardOperadorRoute = DashboardOperadorRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/avance': typeof AvanceRoute
+  '/captura': typeof CapturaRoute
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
   '/entrar': typeof EntrarRoute
@@ -105,6 +119,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/avance': typeof AvanceRoute
+  '/captura': typeof CapturaRoute
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
   '/entrar': typeof EntrarRoute
@@ -120,6 +136,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/avance': typeof AvanceRoute
+  '/captura': typeof CapturaRoute
   '/clientes': typeof ClientesRoute
   '/cotizaciones': typeof CotizacionesRoute
   '/entrar': typeof EntrarRoute
@@ -136,6 +154,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/avance'
+    | '/captura'
     | '/clientes'
     | '/cotizaciones'
     | '/entrar'
@@ -150,6 +170,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/avance'
+    | '/captura'
     | '/clientes'
     | '/cotizaciones'
     | '/entrar'
@@ -164,6 +186,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/avance'
+    | '/captura'
     | '/clientes'
     | '/cotizaciones'
     | '/entrar'
@@ -179,6 +203,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvanceRoute: typeof AvanceRoute
+  CapturaRoute: typeof CapturaRoute
   ClientesRoute: typeof ClientesRoute
   CotizacionesRoute: typeof CotizacionesRoute
   EntrarRoute: typeof EntrarRoute
@@ -199,6 +225,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avance': {
+      id: '/avance'
+      path: '/avance'
+      fullPath: '/avance'
+      preLoaderRoute: typeof AvanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/captura': {
+      id: '/captura'
+      path: '/captura'
+      fullPath: '/captura'
+      preLoaderRoute: typeof CapturaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clientes': {
@@ -283,6 +323,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvanceRoute: AvanceRoute,
+  CapturaRoute: CapturaRoute,
   ClientesRoute: ClientesRoute,
   CotizacionesRoute: CotizacionesRoute,
   EntrarRoute: EntrarRoute,

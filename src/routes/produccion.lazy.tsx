@@ -81,7 +81,7 @@ function Produccion() {
 
       <Box title="Avance por OT">
         <Table
-          cols={["OT", "Cliente", "Pieza", "Máquina", "Técnico", "Avance", "Entrega", "Estado"]}
+          cols={["OT", "Cliente", "Pieza", "Máquina", "Técnico", "Avance", "Entrega", "Estado", "Detalle"]}
           rows={avances.map((a) => [
             a.ot,
             a.cliente,
@@ -91,6 +91,7 @@ function Produccion() {
             <span key="b" className="flex items-center gap-2"><AvanceBar pct={a.avance} />{a.avance}%</span>,
             a.entrega,
             <Tag key="e">{a.semaforo}</Tag>,
+            <Link key="v" to="/avance" className="wf-btn inline-flex items-center">Ver avance</Link>,
           ])}
         />
       </Box>
