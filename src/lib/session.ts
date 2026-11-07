@@ -71,6 +71,13 @@ export function guardarSesion(rol: Rol) {
 export function cerrarSesion() {
   window.localStorage.removeItem(CLAVE);
   window.dispatchEvent(new Event("taller:sesion"));
+  // Limpia también la sesión real (token) si existe.
+  try {
+    // Import dinámico para no acoplar el módulo de demo con el de auth.
+    import("@/lib/auth").then((m) => m.cerrarSesion()).catch(() => {});
+  } catch {
+    /* noop */
+  }
 }
 
 export function usuarioDe(rol: Rol | null): Usuario | null {

@@ -72,7 +72,9 @@ datos ficticios; el modelo de datos ya está documentado y el backend de prueba
 
 ## Pendiente (ver MEJORAS.md)
 
-- Autenticacion real con los 5 roles (alta de usuarios en `usuarios`).
+- Autenticacion real: 5 usuarios creados en InsForge Auth + filas en `usuarios`
+  (dueño, operador, gerente, RH, almacén). Login real en `/entrar`.
+- Siguiente: conectar módulos a la base (empezando por Clientes).
 - Conectar modulos a la base (empezando por Clientes y luego OT/Avance/Captura).
 - Fundamentos P0: layout responsivo, estados de carga/vacio/error.
 - Diseno final (fase 6) y pruebas E2E.

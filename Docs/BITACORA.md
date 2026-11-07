@@ -1,3 +1,15 @@
+## 2026-11-07 (2) — Autenticacion real
+
+- 5 usuarios creados en InsForge Auth (cesarcg1@gmail.com, ope@prueba.com,
+  pro@prueba.com, rh@preueba.com, alm@prueba.com) con contrasena de prueba.
+- Filas espejo en `public.usuarios` con rol y empleado_id.
+- `src/lib/auth.ts`: login real contra `/api/auth/sessions`, token en
+  localStorage, lectura de rol desde `usuarios`.
+- `/entrar` ahora es formulario de login real (email/contraseña).
+- `session.cerrarSesion` limpia también el token.
+- `.env.local` con prefijo `VITE_*` además del `NEXT_PUBLIC_*`.
+- Verificado end-to-end: login + lectura de `usuarios` con el token.
+
 ## 2026-11-07 — Migraciones aplicadas en InsForge
 
 - 12 migraciones escritas en `migrations/` y aplicadas con `insforge db migrations up`:
