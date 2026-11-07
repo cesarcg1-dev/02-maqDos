@@ -75,7 +75,7 @@ Sistema de Gestión del Taller
 | P-05 | Dashboard del Almacén           | `/dashboard/almacen`   | `dashboard.almacen.tsx` + `.lazy.tsx`  | Wireframe, datos ficticios |
 | P-06 | Personal (RH)                   | `/personal`            | `personal.tsx` + `personal.lazy.tsx`  | Wireframe, datos ficticios |
 | P-07 | Clientes (CRM)                  | `/clientes`            | `clientes.tsx` + `clientes.lazy.tsx`  | Wireframe, datos ficticios |
-| P-08 | Cotizaciones                    | `/cotizaciones`        | `cotizaciones.tsx` + `.lazy.tsx`      | Wireframe, datos ficticios |
+| P-08 | Cotizaciones                    | `/cotizaciones`        | `cotizaciones.tsx` + `.lazy.tsx`      | Conectada a la base (listado + alta) |
 | P-09 | Órdenes de Trabajo              | `/ordenes`             | `ordenes.tsx` + `ordenes.lazy.tsx`    | Demo funcional (listado real + Kanban) |
 | P-10 | Producción                      | `/produccion`          | `produccion.tsx` + `produccion.lazy.tsx` | Wireframe, datos ficticios |
 | P-11 | Inventario                      | `/inventario`          | `inventario.tsx` + `inventario.lazy.tsx` | Wireframe, datos ficticios |
@@ -88,6 +88,7 @@ Sistema de Gestión del Taller
 | ID     | Pantalla padre | Descripción                          | Dónde aparece                          |
 | ------ | -------------- | ------------------------------------ | -------------------------------------- |
 | P-07.1 | P-07 Clientes  | Alta de cliente y contacto principal | Modal al pulsar "+ Nuevo cliente" en `/clientes` |
+| P-08.1 | P-08 Cotizaciones | Nueva cotización (formulario) | Modal al pulsar "+ Nueva cotización" en `/cotizaciones` |
 
 ## Acceso por rol (menú lateral)
 

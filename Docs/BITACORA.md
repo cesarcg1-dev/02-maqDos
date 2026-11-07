@@ -1,3 +1,10 @@
+## 2026-11-07 (7) — Modulo Cotizaciones conectado
+
+- `src/hooks/use-cotizaciones.ts`: carga cotizaciones + clientes (join client-side).
+- `/cotizaciones`: listado real con filtro por estado, alta de cotizacion (P-08.1)
+  con calculo de subtotal/IVA/total.
+- Verificado end-to-end: alta + persistencia tras recargar.
+
 ## 2026-11-07 (6) — Sub-IDs para formularios (P-XX.y)
 
 - `FormPanel` gana prop `id`; muestra el sub-ID en su pie (ej. "P-07.1 · Alta de cliente").
