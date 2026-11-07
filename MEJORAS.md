@@ -31,8 +31,9 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 ## P0 — Fundamentos
 
 - [x] Modelo de datos: documentado en `Docs/MODELO-DATOS.md` (28 tablas, ER,
-      reglas, RLS, orden de migraciones). Falta aprobarlo y escribir el SQL.
-- [ ] Escribir y aplicar las migraciones `0001`…`0011` en InsForge.
+      reglas, RLS, orden de migraciones).
+- [x] Migraciones aplicadas en InsForge: 12 archivos en `migrations/`. Base con
+      28 tablas, 3 vistas y triggers. Semilla cargada.
 - [ ] Variables de entorno y `.env.example` (sin secretos en el repo).
       Hoy `.env.local` trae `NEXT_PUBLIC_*`; en Vite deben ser `VITE_*`.
 - [ ] Autenticación real y políticas RLS por rol.

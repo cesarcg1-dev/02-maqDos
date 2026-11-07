@@ -1,6 +1,13 @@
-# Docs/BITACORA.md
+## 2026-11-07 — Migraciones aplicadas en InsForge
 
-Registro de trabajo, sesión por sesión. Entrada más nueva arriba.
+- 12 migraciones escritas en `migrations/` y aplicadas con `insforge db migrations up`:
+  funciones, catalogos, usuarios, comercial, produccion, almacen, personal,
+  mantenimiento, soporte, reglas, rls, semilla.
+- Base de datos con 28 tablas, 3 vistas (`v_avance_orden`, `v_stock_critico`,
+  `v_entregas_semana`) y triggers de stock, estado de OT y mascaras.
+- Semilla cargada: 4 clientes, 8 materiales, 7 maquinas, 16 empleados, 8 OT con
+  su ruta de operaciones y 5 capturas de ejemplo (OT-1042).
+- 8 decisiones del modelo cerradas (seccion 17 de MODELO-DATOS.md).
 
 ## 2026-11-06 (noche, 3) — Backend de prueba y modelo de datos
 

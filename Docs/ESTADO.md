@@ -20,9 +20,16 @@ datos ficticios; el modelo de datos ya está documentado y el backend de prueba
 - **`Docs/MODELO-DATOS.md` creado:** 28 tablas en 8 bloques, diagrama ER,
   reglas de negocio, permisos por rol (RLS), orden de migraciones, índices,
   mapa pantalla → tablas y semilla de la demo.
-- Pendientes del modelo anotados en la sección 17 del documento (folios
-  automáticos, IVA, horarios de turno, sucursales, retrabajos, archivos y
-  borrado de capturas).
+- **Migraciones aplicadas en InsForge** (`migrations/`): 12 archivos
+  (`funciones`, `catalogos`, `usuarios`, `comercial`, `produccion`, `almacen`,
+  `personal`, `mantenimiento`, `soporte`, `reglas`, `rls`, `semilla`). Base de
+  datos con 28 tablas + vistas `v_avance_orden`, `v_stock_critico`,
+  `v_entregas_semana` + triggers de stock, estado y máscaras.
+- Semilla cargada: 4 clientes, 8 materiales, 7 máquinas, 16 empleados, 8 OT con
+  su ruta de operaciones y 5 capturas de ejemplo.
+- **8 decisiones cerradas** (sección 17 del modelo): ID + máscara, IVA
+  desglosado, horas solo H:MM, una sucursal, retrabajos en calidad,
+  vencimiento de certificaciones, archivos 1 MB/2 por OT, sin borrado.
 
 ## Hecho (2026-11-05)
 
@@ -61,19 +68,11 @@ datos ficticios; el modelo de datos ya está documentado y el backend de prueba
 
 ## En curso
 
-- Nada en curso.
+- Nada en curso (modelo y migraciones listos; base de datos con datos de ejemplo).
 
 ## Pendiente (ver MEJORAS.md)
 
-- Responder las 8 dudas de `Docs/MODELO-DATOS.md` §17 (folios automáticos, IVA,
-  horarios de turno, sucursales, retrabajos, archivos, borrado de capturas).
-- Escribir las migraciones `0001`…`0011` y aplicarlas en InsForge.
-- Autenticación real con los 5 roles y políticas RLS.
-- Conectar módulos a la base (empezando por Clientes y luego OT/Avance/Captura).
-- Fundamentos P0: layout responsivo, estados de carga/vacío/error.
-
-## Notas
-
-- Para correr la app: `npm run dev` y abrir http://localhost:8080/ (Golive no sirve).
-- El servidor de desarrollo puede seguir corriendo en segundo plano; si el puerto
-  8080 está ocupado, ya hay uno activo.
+- Autenticacion real con los 5 roles (alta de usuarios en `usuarios`).
+- Conectar modulos a la base (empezando por Clientes y luego OT/Avance/Captura).
+- Fundamentos P0: layout responsivo, estados de carga/vacio/error.
+- Diseno final (fase 6) y pruebas E2E.

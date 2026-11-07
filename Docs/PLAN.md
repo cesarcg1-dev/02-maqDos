@@ -84,12 +84,12 @@ autenticación funcionando.
 
 ## Posición actual
 
-**Fase 3 en curso.** Las 14 pantallas existen y navegan; el flujo de avance
+**Fase 3 cerrada.** Las 14 pantallas existen y navegan; el flujo de avance
 (`/avance` y `/captura`) y el listado de OT usan datos reales en el navegador
 (`localStorage`). El **modelo de datos está documentado** en
-`Docs/MODELO-DATOS.md` y el backend de prueba **InsForge** ya está creado y
-verificado (vacío). Falta: responder las dudas del modelo y aprobarlo para
-escribir las migraciones.
+`Docs/MODELO-DATOS.md` y las **12 migraciones ya están aplicadas en InsForge**
+(tablas, vistas, triggers y semilla). Siguiente: Fase 4 (autenticación real y
+conexión de módulos).
 
 ## Decisiones pendientes
 

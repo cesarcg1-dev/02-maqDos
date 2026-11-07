@@ -17,22 +17,49 @@ pendiente** al final.
 
 | Tema | Regla |
 | --- | --- |
-| Nombres de tabla | Plural, en español, minúsculas: `clientes`, `ordenes`. |
-| Nombres de columna | Singular, `snake_case`: `fecha_entrega`, `stock_minimo`. |
-| Llave primaria | `id uuid` con `default gen_random_uuid()`. |
-| Llave foránea | `<tabla_singular>_id`: `cliente_id`, `orden_id`. |
+| Llave primaria | `id bigint generated always as identity primary key` (automático, 1, 2, 3…). |
+| Máscara visible | `mascara text unique not null`, generada por trigger. Es el código que ve la gente: `OT-26-001`. |
+| Llave foránea | `<tabla_singular>_id` de tipo `bigint`: `cliente_id`, `orden_id`. |
 | Fechas sin hora | `date` (inicio, entrega, vencimientos). |
 | Fechas con hora | `timestamptz` (creado_en, inicio de paro). |
+| Horas del día | `time(0)` — **solo hora y minuto**, sin segundos. |
 | Dinero | `numeric(12,2)`; moneda **MXN** en `configuracion`. |
 | Cantidades | `numeric(12,3)` para permitir 2.5 m o 0.5 kg. |
 | Estados | `text` + `check (...)` en lugar de `enum` de Postgres, para poder agregar valores con un `alter` simple. |
-| Borrado | **No se borra**: se marca `activo boolean default true`. Las OT usan `estado = 'cancelada'`. |
+| Borrado | **No se borra** nada: `activo boolean default true` en catálogos y `estado` en documentos. Las capturas se corrigen, no se eliminan. |
 | Auditoría | `creado_en`, `actualizado_en`, `creado_por` en las tablas que capturan datos. |
 | Textos largos | `text` (Postgres no necesita `varchar`). |
 
-**Por qué UUID y no números consecutivos:** el folio visible (`OT-1042`,
-`COT-221`) es un dato de negocio, no la llave. Así se puede corregir un folio sin
-romper relaciones, y no se puede adivinar un ID ajeno desde el navegador.
+### 1.1 Formato de las máscaras
+
+Dos columnas por tabla: `id` (número interno, nunca se muestra) y `mascara` (el
+código que se imprime y se dicta por teléfono).
+
+| Tabla | Prefijo | Formato | Ejemplo |
+| --- | --- | --- | --- |
+| `usuarios` | USR | `USR-0001` | USR-0007 |
+| `clientes` | CLI | `CLI-0001` | CLI-0032 |
+| `empleados` | EMP | `EMP-0001` | EMP-0016 |
+| `proveedores` | PRO | `PRO-0001` | PRO-0004 |
+| `materiales` | MAT | `MAT-0001` | MAT-0008 |
+| `maquinas` | MAQ | `MAQ-0001` | MAQ-0007 |
+| `cotizaciones` | COT | `COT-AA-001` | COT-26-221 |
+| `ordenes` | OT | `OT-AA-001` | OT-26-042 |
+| `ordenes_compra` | OC | `OC-AA-001` | OC-26-003 |
+
+- `AA` = dos dígitos del año en que se creó el registro.
+- Los documentos (cotización, OT, compra) llevan año; los catálogos no.
+- El consecutivo sale del `id` con ceros a la izquierda (`lpad(id, 3, '0')` y
+  `lpad(id, 4, '0')`). Si pasa de 999 o 9999, crece solo.
+- La numeración **no se reinicia** cada año: el año indica cuándo se dio de alta,
+  el número sigue siendo único.
+- Las tablas hijas (`capturas`, líneas, movimientos, checadas…) **solo llevan
+  `id`**, porque nadie las cita por código.
+
+**Por qué `id` + `mascara` y no una sola columna:** el `id` nunca cambia y sirve
+para las relaciones; la máscara se puede corregir o reimprimir sin romper nada.
+Los IDs numéricos son adivinables desde el navegador, pero las políticas RLS de
+la sección 12 impiden leer lo que no corresponde.
 
 ---
 
@@ -99,14 +126,19 @@ puede haber un empleado sin cuenta y una cuenta de servicio sin empleado.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | Debe coincidir con el id de `auth.users` de InsForge. |
+| `id` | bigint PK | no | Número interno. |
+| `mascara` | text unique | no | `USR-0001`. |
+| `auth_id` | uuid unique | no | Id del usuario en la autenticación de InsForge (`auth.uid()`). |
 | `email` | text unique | no | Correo de acceso. |
 | `nombre` | text | no | Nombre para mostrar en el menú. |
 | `puesto` | text | sí | Texto libre que ve el usuario. |
 | `rol` | text | no | `dueno` · `gerente` · `operador` · `almacen` · `rh` |
-| `empleado_id` | uuid → `empleados` | sí | Vínculo con la nómina (lo usan las capturas). |
+| `empleado_id` | bigint → `empleados` | sí | Vínculo con la nómina (lo usan las capturas). |
 | `activo` | boolean | no | `true` por defecto. |
 | `creado_en` | timestamptz | no | `now()`. |
+
+> Es la única tabla que guarda un UUID: el de la autenticación. Las políticas RLS
+> hacen `usuarios.auth_id = auth.uid()` para saber quién es quién.
 
 ---
 
@@ -119,7 +151,8 @@ técnico.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `EMP-0001`. |
 | `nombre` | text | no | Nombre completo. |
 | `puesto` | text | sí | Técnico CNC, tornero, almacenista… |
 | `area` | text | no | `produccion` · `mantenimiento` · `almacen` · `calidad` · `diseno` · `administracion` · `compras` · `ventas` |
@@ -139,7 +172,8 @@ técnico.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `CLI-0001`. |
 | `razon_social` | text | no | Nombre fiscal o comercial. |
 | `rfc` | text | sí | Se captura en el alta. |
 | `notas` | text | sí | |
@@ -150,8 +184,8 @@ técnico.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `cliente_id` | uuid → `clientes` | no | `on delete restrict`. |
+| `id` | bigint PK | no | |
+| `cliente_id` | bigint → `clientes` | no | `on delete restrict`. |
 | `nombre` | text | no | |
 | `puesto` | text | sí | |
 | `telefono` | text | sí | |
@@ -166,7 +200,8 @@ Regla: **un solo contacto principal por cliente** (índice único parcial
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `PRO-0001`. |
 | `nombre` | text | no | Aceros MX, Ferretería Central, HORME… |
 | `contacto` | text | sí | |
 | `telefono` | text | sí | |
@@ -180,13 +215,14 @@ Origen: P-11 Inventario y P-05 Almacén.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `MAT-0001`. |
 | `nombre` | text | no | `Acero 4140 Ø2"`, `Inserto CBN`… |
 | `categoria` | text | no | `aceros` · `aluminios` · `plasticos` · `tornilleria` · `insertos` |
 | `unidad` | text | no | `m` · `kg` · `pz` |
 | `stock_actual` | numeric(12,3) | no | `0` por defecto. **Lo mueve un trigger**, nadie lo edita a mano. |
 | `stock_minimo` | numeric(12,3) | no | `0` por defecto. Alerta si `stock_actual < stock_minimo`. |
-| `proveedor_id` | uuid → `proveedores` | sí | Proveedor habitual. |
+| `proveedor_id` | bigint → `proveedores` | sí | Proveedor habitual. |
 | `activo` | boolean | no | |
 | `creado_en` / `actualizado_en` | timestamptz | no | |
 
@@ -200,7 +236,8 @@ Origen: P-12 Maquinaria y catálogo de Producción.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `MAQ-0001`. |
 | `nombre` | text | no | `CNC Haas VF-2`, `Torno Mazak QT-200`… |
 | `tipo` | text | no | `tornos_convencionales` · `fresadoras` · `centros_cnc` · `mandrinadoras` · `rectificadoras` · `otra` |
 | `anio` | integer | sí | Año de fabricación. |
@@ -208,7 +245,7 @@ Origen: P-12 Maquinaria y catálogo de Producción.
 | `estado` | text | no | `operativa` · `parada` · `mantenimiento` |
 | `nota_estado` | text | sí | "Alarma de eje Z desde 08:30". |
 | `horas_actuales` | numeric(10,1) | no | Horómetro; base de los preventivos. |
-| `proveedor_servicio_id` | uuid → `proveedores` | sí | Taller externo. |
+| `proveedor_servicio_id` | bigint → `proveedores` | sí | Taller externo. |
 | `activo` | boolean | no | |
 
 ---
@@ -221,25 +258,25 @@ Columnas Prospecto / Negociación / Ganada de P-07.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `cliente_id` | uuid → `clientes` | no | |
+| `id` | bigint PK | no | |
+| `cliente_id` | bigint → `clientes` | no | |
 | `titulo` | text | no | |
 | `descripcion` | text | sí | |
 | `monto_estimado` | numeric(12,2) | sí | |
 | `etapa` | text | no | `prospecto` · `negociacion` · `ganada` · `perdida` |
 | `fecha_cierre` | date | sí | |
 | `notas` | text | sí | |
-| `creado_por` | uuid → `usuarios` | sí | |
+| `creado_por` | bigint → `usuarios` | sí | |
 | `creado_en` / `actualizado_en` | timestamptz | no | |
 
 ### `cotizaciones`
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `folio` | text unique | no | `COT-221`. |
-| `cliente_id` | uuid → `clientes` | no | |
-| `contacto_id` | uuid → `contactos` | sí | |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `COT-26-001`. |
+| `cliente_id` | bigint → `clientes` | no | |
+| `contacto_id` | bigint → `contactos` | sí | |
 | `descripcion` | text | no | Concepto del trabajo. |
 | `cantidad` | integer | no | Piezas cotizadas. `1` por defecto. |
 | `horas_diseno` | numeric(8,2) | no | `0`. |
@@ -249,16 +286,23 @@ Columnas Prospecto / Negociación / Ganada de P-07.
 | `notas_apoyo` | text | sí | |
 | `estado` | text | no | `borrador` · `enviada` · `aceptada` · `rechazada` |
 | `fecha` | date | no | `current_date`. |
-| `total` | numeric(12,2) | sí | Ver fórmula abajo. |
-| `creado_por` | uuid → `usuarios` | sí | |
+| `subtotal` | numeric(12,2) | no | Mano de obra + materiales. |
+| `iva` | numeric(12,2) | no | 16 % del subtotal. |
+| `total` | numeric(12,2) | no | Subtotal + IVA. |
+| `creado_por` | bigint → `usuarios` | sí | |
 | `creado_en` / `actualizado_en` | timestamptz | no | |
 
-**Fórmula del total** (la calcula el servidor al guardar, no el navegador):
+**Fórmula** (la calcula el servidor al guardar, no el navegador):
 
 ```
-total = (horas_diseno + horas_maquinado) × costo_hora
-      + suma(cotizacion_materiales.cantidad × costo_unitario)
+subtotal = (horas_diseno + horas_maquinado) × costo_hora
+         + suma(cotizacion_materiales.cantidad × costo_unitario)
+iva      = round(subtotal × 0.16, 2)
+total    = subtotal + iva
 ```
+
+IVA al **16 %** (México). Si algún día cambia la tasa, se guarda en
+`configuracion.iva_porcentaje` y se usa ese valor.
 
 ### `cotizacion_materiales`
 
@@ -266,9 +310,9 @@ Líneas dinámicas del alta de cotización.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `cotizacion_id` | uuid → `cotizaciones` | no | `on delete cascade`. |
-| `material_id` | uuid → `materiales` | sí | Nulo si aún no está en catálogo. |
+| `id` | bigint PK | no | |
+| `cotizacion_id` | bigint → `cotizaciones` | no | `on delete cascade`. |
+| `material_id` | bigint → `materiales` | sí | Nulo si aún no está en catálogo. |
 | `descripcion` | text | sí | Texto libre cuando no hay `material_id`. |
 | `cantidad` | numeric(12,3) | no | |
 | `unidad` | text | no | `m` · `kg` · `pz` |
@@ -286,10 +330,10 @@ Es la OT. Alimenta P-09, P-10 y P-13.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `folio` | text unique | no | `OT-1042`. |
-| `cliente_id` | uuid → `clientes` | no | |
-| `cotizacion_id` | uuid → `cotizaciones` | sí | "Cotización origen". |
+| `id` | bigint PK | no | |
+| `mascara` | text unique | no | `OT-26-042`. |
+| `cliente_id` | bigint → `clientes` | no | |
+| `cotizacion_id` | bigint → `cotizaciones` | sí | "Cotización origen". |
 | `pieza` | text | no | Nombre corto de la pieza. |
 | `descripcion` | text | sí | Detalle del trabajo. |
 | `cantidad_piezas` | integer | no | `> 0`. |
@@ -297,9 +341,9 @@ Es la OT. Alimenta P-09, P-10 y P-13.
 | `fecha_entrega` | date | no | |
 | `prioridad` | text | no | `baja` · `media` · `alta` · `urgente` |
 | `estado` | text | no | `pendiente` · `en_proceso` · `calidad` · `terminado` · `cancelada` |
-| `tecnico_responsable_id` | uuid → `empleados` | sí | |
+| `tecnico_responsable_id` | bigint → `empleados` | sí | |
 | `notas` | text | sí | |
-| `creado_por` | uuid → `usuarios` | sí | |
+| `creado_por` | bigint → `usuarios` | sí | |
 | `creado_en` / `actualizado_en` | timestamptz | no | |
 
 Regla: `fecha_entrega >= fecha_inicio` (cuando `fecha_inicio` no es nulo).
@@ -315,12 +359,12 @@ P-13.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `orden_id` | uuid → `ordenes` | no | `on delete cascade`. |
+| `id` | bigint PK | no | |
+| `orden_id` | bigint → `ordenes` | no | `on delete cascade`. |
 | `proceso` | text | no | `corte` · `torno` · `fresa` · `taladro` · `acabado` |
 | `secuencia` | integer | no | 1, 2, 3… Orden real dentro de la ruta. |
-| `maquina_id` | uuid → `maquinas` | sí | |
-| `empleado_id` | uuid → `empleados` | sí | Operador asignado. |
+| `maquina_id` | bigint → `maquinas` | sí | |
+| `empleado_id` | bigint → `empleados` | sí | Operador asignado. |
 | `notas` | text | sí | |
 
 Restricciones: `unique (orden_id, proceso)` y `unique (orden_id, secuencia)`.
@@ -335,23 +379,32 @@ Lo que llena el operador en P-14. Cada fila es un día de trabajo de un proceso.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `orden_id` | uuid → `ordenes` | no | |
-| `operacion_id` | uuid → `orden_operaciones` | no | De aquí salen proceso y máquina. |
-| `empleado_id` | uuid → `empleados` | no | Quien captura. |
+| `id` | bigint PK | no | |
+| `orden_id` | bigint → `ordenes` | no | |
+| `operacion_id` | bigint → `orden_operaciones` | no | De aquí salen proceso y máquina. |
+| `empleado_id` | bigint → `empleados` | no | Quien captura. |
 | `fecha` | date | no | Día trabajado. |
-| `hora` | time | sí | Hora de captura. |
+| `hora` | time(0) | sí | Hora de captura (sin segundos). |
 | `buenas` | integer | no | `>= 0`. |
 | `rechazadas` | integer | no | `>= 0`. |
 | `horas` | numeric(5,2) | no | Horas trabajadas. |
 | `nota` | text | sí | |
-| `creado_por` | uuid → `usuarios` | sí | |
+| `estado` | text | no | `vigente` · `corregida` · `anulada`. `vigente` por defecto. |
+| `corrige_a_id` | bigint → `capturas` | sí | Si esta fila reemplaza a otra, apunta a la original. |
+| `motivo_correccion` | text | sí | Obligatorio cuando `corrige_a_id` no es nulo. |
+| `creado_por` | bigint → `usuarios` | sí | |
 | `creado_en` | timestamptz | no | |
 
 Índices: `(orden_id, fecha)` y `(empleado_id, fecha)`.
 
-Regla: `operacion_id` debe pertenecer a `orden_id` (se valida con trigger o con
-una llave foránea compuesta `(orden_id, operacion_id)`).
+Reglas:
+
+- `operacion_id` debe pertenecer a `orden_id` (llave foránea compuesta
+  `(orden_id, operacion_id)`).
+- **No se borra una captura.** Para corregirla: la original pasa a
+  `estado = 'corregida'` y se inserta una fila nueva con `corrige_a_id` y el
+  motivo. El avance solo suma las filas `vigente`.
+- Queda el rastro: quién capturó, quién corrigió y por qué.
 
 ### `paros_maquina`
 
@@ -359,13 +412,13 @@ una llave foránea compuesta `(orden_id, operacion_id)`).
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `maquina_id` | uuid → `maquinas` | no | |
-| `orden_id` | uuid → `ordenes` | sí | OT afectada. |
+| `id` | bigint PK | no | |
+| `maquina_id` | bigint → `maquinas` | no | |
+| `orden_id` | bigint → `ordenes` | sí | OT afectada. |
 | `motivo` | text | no | |
 | `inicio` | timestamptz | no | |
 | `fin` | timestamptz | sí | Nulo mientras sigue parada. |
-| `reportado_por` | uuid → `usuarios` | sí | |
+| `reportado_por` | bigint → `usuarios` | sí | |
 | `creado_en` | timestamptz | no | |
 
 Los **minutos de paro** no se guardan: se calculan con `fin - inicio`.
@@ -376,10 +429,10 @@ Etapa "Calidad" de la OT (P-09 y P-10).
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `orden_id` | uuid → `ordenes` | no | |
+| `id` | bigint PK | no | |
+| `orden_id` | bigint → `ordenes` | no | |
 | `fecha` | date | no | |
-| `inspector_id` | uuid → `empleados` | sí | |
+| `inspector_id` | bigint → `empleados` | sí | |
 | `piezas_inspeccionadas` | integer | no | |
 | `piezas_rechazadas` | integer | no | |
 | `resultado` | text | no | `aprobada` · `rechazada` · `con_retrabajo` |
@@ -404,9 +457,19 @@ avance %               = redondear(piezas terminadas / ordenes.cantidad_piezas �
 
 ```sql
 create view v_avance_orden as
+with por_operacion as (
+  select oo.orden_id,
+         oo.id                                    as operacion_id,
+         coalesce(sum(c.buenas), 0)               as buenas
+  from orden_operaciones oo
+  left join capturas c
+         on c.operacion_id = oo.id
+        and c.estado = 'vigente'          -- las corregidas no cuentan
+  group by oo.orden_id, oo.id
+)
 select
   o.id                                   as orden_id,
-  o.folio,
+  o.mascara,
   o.cantidad_piezas,
   coalesce(min(p.buenas), 0)             as piezas_terminadas,
   case when o.cantidad_piezas > 0
@@ -414,17 +477,12 @@ select
                   / o.cantidad_piezas * 100)
        else 0 end                        as avance_pct
 from ordenes o
-left join (
-  select c.orden_id, c.operacion_id, sum(c.buenas) as buenas
-  from capturas c
-  group by c.orden_id, c.operacion_id
-) p on p.orden_id = o.id
-group by o.id;
+left join por_operacion p on p.orden_id = o.id
+group by o.id, o.mascara, o.cantidad_piezas;
 ```
 
-> Ojo: el `min` debe considerar **todas** las operaciones de la ruta, no solo las
-> que tienen capturas. La consulta final usa `orden_operaciones` como base y
-> `coalesce(..., 0)` para las que van en cero.
+El `with` arranca de `orden_operaciones` (no de `capturas`), así los procesos sin
+capturas aparecen en cero y el `min` es el correcto.
 
 ### 7.2 Cambio de estado de la OT
 
@@ -445,6 +503,11 @@ group by o.id;
 - `stock_actual < stock_minimo` genera la alerta de P-11 y del dashboard.
 - Una OT no puede marcarse `terminado` sin inspección `aprobada`.
 - No se puede capturar contra una OT `cancelada` ni `terminado`.
+- **Retrabajo:** no genera una OT nueva. Se marca en `calidad_inspecciones` con
+  `resultado = 'con_retrabajo'` y las piezas rechazadas se vuelven a capturar
+  contra la misma operación.
+- **Nada se borra:** capturas, movimientos y checadas se corrigen dejando
+  rastro (ver `capturas.estado` y `corrige_a_id`).
 
 ---
 
@@ -456,13 +519,13 @@ group by o.id;
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `orden_id` | uuid → `ordenes` | no | |
-| `material_id` | uuid → `materiales` | no | |
+| `id` | bigint PK | no | |
+| `orden_id` | bigint → `ordenes` | no | |
+| `material_id` | bigint → `materiales` | no | |
 | `cantidad` | numeric(12,3) | no | |
 | `unidad` | text | no | |
 | `estado` | text | no | `por_autorizar` · `por_surtir` · `surtido` · `sin_stock` · `cancelada` |
-| `solicitado_por` | uuid → `empleados` | sí | |
+| `solicitado_por` | bigint → `empleados` | sí | |
 | `creado_en` | timestamptz | no | |
 | `atendido_en` | timestamptz | sí | |
 
@@ -472,9 +535,9 @@ group by o.id;
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `orden_id` | uuid → `ordenes` | no | |
-| `material_id` | uuid → `materiales` | no | |
+| `id` | bigint PK | no | |
+| `orden_id` | bigint → `ordenes` | no | |
+| `material_id` | bigint → `materiales` | no | |
 | `cantidad` | numeric(12,3) | no | |
 | `desde` | date | no | |
 | `hasta` | date | sí | |
@@ -486,16 +549,16 @@ Entradas y salidas del almacén. **Única fuente del stock.**
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `material_id` | uuid → `materiales` | no | |
+| `id` | bigint PK | no | |
+| `material_id` | bigint → `materiales` | no | |
 | `tipo` | text | no | `entrada` · `salida` · `ajuste` |
 | `cantidad` | numeric(12,3) | no | Siempre positiva; el `tipo` define el signo. |
-| `orden_id` | uuid → `ordenes` | sí | Destino, si es salida a producción. |
-| `proveedor_id` | uuid → `proveedores` | sí | Origen, si es entrada. |
+| `orden_id` | bigint → `ordenes` | sí | Destino, si es salida a producción. |
+| `proveedor_id` | bigint → `proveedores` | sí | Origen, si es entrada. |
 | `referencia` | text | sí | Remisión, factura o folio de compra. |
-| `quien_retira_id` | uuid → `empleados` | sí | |
+| `quien_retira_id` | bigint → `empleados` | sí | |
 | `nota` | text | sí | |
-| `creado_por` | uuid → `usuarios` | sí | |
+| `creado_por` | bigint → `usuarios` | sí | |
 | `creado_en` | timestamptz | no | |
 
 Trigger `after insert`:
@@ -510,22 +573,22 @@ ajuste  → stock_actual = cantidad          (fija el valor)
 
 | `ordenes_compra` | Tipo | Descripción |
 | --- | --- | --- |
-| `id` | uuid PK | |
-| `folio` | text unique | `OC-0001`. |
-| `proveedor_id` | uuid → `proveedores` | |
+| `id` | bigint PK | |
+| `mascara` | text unique | `OC-26-001`. |
+| `proveedor_id` | bigint → `proveedores` | |
 | `fecha_requerida` | date | Cuándo se necesita. |
 | `fecha_llegada_estimada` | date | |
 | `prioridad` | text | `normal` · `urgente` |
 | `estado` | text | `por_aprobar` · `confirmada` · `en_transito` · `recibida` · `cancelada` |
 | `justificacion` | text | |
-| `creado_por` | uuid → `usuarios` | |
+| `creado_por` | bigint → `usuarios` | |
 | `creado_en` / `recibida_en` | timestamptz | |
 
 | `compra_lineas` | Tipo | Descripción |
 | --- | --- | --- |
-| `id` | uuid PK | |
-| `compra_id` | uuid → `ordenes_compra` | `on delete cascade`. |
-| `material_id` | uuid → `materiales` | |
+| `id` | bigint PK | |
+| `compra_id` | bigint → `ordenes_compra` | `on delete cascade`. |
+| `material_id` | bigint → `materiales` | |
 | `cantidad` | numeric(12,3) | |
 | `unidad` | text | |
 | `costo_unitario` | numeric(12,2) | |
@@ -542,12 +605,12 @@ Al marcar la compra como `recibida` se crea sola la `entrada` de inventario.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `empleado_id` | uuid → `empleados` | no | |
+| `id` | bigint PK | no | |
+| `empleado_id` | bigint → `empleados` | no | |
 | `fecha` | date | no | |
 | `tipo` | text | no | `entrada` · `salida_comida` · `regreso_comida` · `salida` |
-| `hora` | time | no | |
-| `registrado_por` | uuid → `usuarios` | sí | Supervisor, administración o tablet. |
+| `hora` | time(0) | no | |
+| `registrado_por` | bigint → `usuarios` | sí | Supervisor, administración o tablet. |
 | `nota` | text | sí | |
 | `creado_en` | timestamptz | no | |
 
@@ -558,14 +621,14 @@ calculan contra el horario del turno; **no se guardan**.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `empleado_id` | uuid → `empleados` | no | |
+| `id` | bigint PK | no | |
+| `empleado_id` | bigint → `empleados` | no | |
 | `tipo` | text | no | `falta` · `retardo` · `permiso` · `vacaciones` · `incapacidad` · `accidente` |
 | `fecha_inicio` | date | no | |
 | `fecha_fin` | date | sí | |
 | `dias` | numeric(4,1) | sí | Se calcula si no viene. |
 | `requiere_comprobante` | boolean | no | |
-| `autoriza_id` | uuid → `usuarios` | sí | |
+| `autoriza_id` | bigint → `usuarios` | sí | |
 | `estado` | text | no | `pendiente` · `aprobada` · `rechazada` · `registrada` |
 | `notas` | text | sí | |
 | `creado_en` | timestamptz | no | |
@@ -574,16 +637,16 @@ calculan contra el horario del turno; **no se guardan**.
 
 | `certificaciones` | Tipo | Descripción |
 | --- | --- | --- |
-| `id` | uuid PK | |
+| `id` | bigint PK | |
 | `nombre` | text | "Programación CNC Haas". |
 | `descripcion` | text | |
 | `vigencia_meses` | integer | Para calcular el vencimiento. |
 
 | `empleado_certificaciones` | Tipo | Descripción |
 | --- | --- | --- |
-| `id` | uuid PK | |
-| `empleado_id` | uuid → `empleados` | |
-| `certificacion_id` | uuid → `certificaciones` | |
+| `id` | bigint PK | |
+| `empleado_id` | bigint → `empleados` | |
+| `certificacion_id` | bigint → `certificaciones` | |
 | `fecha_obtencion` | date | |
 | `fecha_vencimiento` | date | |
 | `notas` | text | |
@@ -599,30 +662,30 @@ fecha, no se guarda.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `maquina_id` | uuid → `maquinas` | no | |
+| `id` | bigint PK | no | |
+| `maquina_id` | bigint → `maquinas` | no | |
 | `tipo` | text | no | `solicitud` · `cotizacion` · `trabajo` |
 | `fecha` | date | no | |
 | `detalle` | text | no | |
 | `horas` | numeric(6,2) | sí | Horas de trabajo. |
 | `costo` | numeric(12,2) | sí | |
-| `proveedor_id` | uuid → `proveedores` | sí | Taller externo. |
+| `proveedor_id` | bigint → `proveedores` | sí | Taller externo. |
 | `estado` | text | sí | Atendida, en proceso, pendiente… |
-| `creado_por` | uuid → `usuarios` | sí | |
+| `creado_por` | bigint → `usuarios` | sí | |
 | `creado_en` | timestamptz | no | |
 
 ### `mantenimiento_planes`
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
-| `maquina_id` | uuid → `maquinas` | no | |
+| `id` | bigint PK | no | |
+| `maquina_id` | bigint → `maquinas` | no | |
 | `tarea` | text | no | |
 | `frecuencia` | text | no | `unica` · `semanal` · `mensual` · `trimestral` · `semestral` · `anual` · `cada_horas` |
 | `cada_horas` | integer | sí | 600, 2000… solo si la frecuencia es `cada_horas`. |
 | `proxima_fecha` | date | no | |
 | `responsable_tipo` | text | no | `interno` · `externo` · `proveedor` |
-| `responsable_proveedor_id` | uuid → `proveedores` | sí | |
+| `responsable_proveedor_id` | bigint → `proveedores` | sí | |
 | `estado` | text | no | `pendiente` · `en_proceso` · `completado` · `vencida` |
 
 `vencida` se calcula: `proxima_fecha < current_date and estado = 'pendiente'`.
@@ -637,15 +700,23 @@ Planos (PDF/DWG/STEP) que se adjuntan a una OT o cotización.
 
 | Columna | Tipo | Nulo | Descripción |
 | --- | --- | --- | --- |
-| `id` | uuid PK | no | |
+| `id` | bigint PK | no | |
 | `entidad` | text | no | `orden` · `cotizacion` · `maquina` · `cliente` |
-| `entidad_id` | uuid | no | Sin FK: referencia polimórfica. |
+| `entidad_id` | bigint | no | Sin FK: referencia polimórfica. |
 | `nombre` | text | no | Nombre original del archivo. |
 | `ruta` | text | no | Llave dentro del bucket de Storage. |
 | `mime` | text | no | |
-| `tamano_bytes` | bigint | sí | |
-| `subido_por` | uuid → `usuarios` | sí | |
+| `tamano_bytes` | bigint | no | `check (tamano_bytes <= 1048576)` → **máximo 1 MB**. |
+| `subido_por` | bigint → `usuarios` | sí | |
 | `creado_en` | timestamptz | no | |
+
+Límites (decididos por el dueño el 2026-11-06):
+
+- **1 MB por archivo** (`check` en la tabla y validación en la pantalla antes de
+  subir).
+- **2 archivos por OT** como máximo. Lo valida un trigger `before insert` que
+  cuenta los archivos vivos de esa OT.
+- Formatos permitidos: PDF, DWG, DXF, STEP. `mime` se valida contra la lista.
 
 > La referencia polimórfica no puede tener llave foránea. Es el precio de tener
 > una sola tabla de archivos. La alternativa (una tabla por entidad) se descartó
@@ -657,15 +728,25 @@ Una sola fila con los datos del taller.
 
 | Columna | Tipo | Descripción |
 | --- | --- | --- |
-| `id` | uuid PK | Fila única. |
+| `id` | bigint PK | Fila única. |
 | `nombre_taller` | text | |
 | `rfc` | text | |
 | `direccion` | text | |
 | `telefono` | text | |
 | `email` | text | |
 | `moneda` | text | `MXN` por defecto. |
+| `iva_porcentaje` | numeric(5,2) | `16.00` por defecto. |
 | `costo_hora_default` | numeric(10,2) | Para cotizar. |
+| `turno_a_entrada` | time(0) | `07:00`. |
+| `turno_a_salida` | time(0) | `15:00`. |
+| `turno_b_entrada` | time(0) | `15:00`. |
+| `turno_b_salida` | time(0) | `23:00`. |
+| `hora_limite_retardo_min` | integer | Minutos de tolerancia; `10` por defecto. |
 | `actualizado_en` | timestamptz | |
+
+Los horarios de turno se guardan como **hora y minuto** (`time(0)`), igual que
+las checadas. Así se calculan retardos y horas extra sin depender de valores
+escritos en el código.
 
 ---
 
@@ -707,20 +788,34 @@ anterior.
 
 | # | Archivo | Contenido |
 | --- | --- | --- |
-| 1 | `0001_catalogos.sql` | `configuracion`, `proveedores`, `clientes`, `contactos`, `materiales`, `maquinas`, `empleados` |
-| 2 | `0002_usuarios.sql` | `usuarios` (después de `empleados`) |
-| 3 | `0003_comercial.sql` | `oportunidades`, `cotizaciones`, `cotizacion_materiales` |
-| 4 | `0004_produccion.sql` | `ordenes`, `orden_operaciones`, `capturas`, `paros_maquina`, `calidad_inspecciones` |
-| 5 | `0005_almacen.sql` | `solicitudes_material`, `reservas_material`, `movimientos_inventario`, `ordenes_compra`, `compra_lineas` |
-| 6 | `0006_personal.sql` | `checadas`, `incidencias`, `certificaciones`, `empleado_certificaciones` |
-| 7 | `0007_mantenimiento.sql` | `mantenimiento_eventos`, `mantenimiento_planes` |
-| 8 | `0008_soporte.sql` | `archivos` |
-| 9 | `0009_reglas.sql` | triggers de stock y estado, vistas `v_avance_orden`, `v_stock_critico`, `v_entregas_semana` |
-| 10 | `0010_rls.sql` | políticas de la sección 12 |
-| 11 | `0011_semilla.sql` | datos de ejemplo (sección 15) |
+| 1 | `0001_funciones.sql` | `generar_mascara(prefijo, id, con_anio)`, trigger de máscara reutilizable y `set_actualizado_en()` |
+| 2 | `0002_catalogos.sql` | `configuracion`, `proveedores`, `clientes`, `contactos`, `materiales`, `maquinas`, `empleados` (+ triggers de máscara) |
+| 3 | `0003_usuarios.sql` | `usuarios` (después de `empleados`) |
+| 4 | `0004_comercial.sql` | `oportunidades`, `cotizaciones`, `cotizacion_materiales` |
+| 5 | `0005_produccion.sql` | `ordenes`, `orden_operaciones`, `capturas`, `paros_maquina`, `calidad_inspecciones` |
+| 6 | `0006_almacen.sql` | `solicitudes_material`, `reservas_material`, `movimientos_inventario`, `ordenes_compra`, `compra_lineas` |
+| 7 | `0007_personal.sql` | `checadas`, `incidencias`, `certificaciones`, `empleado_certificaciones` |
+| 8 | `0008_mantenimiento.sql` | `mantenimiento_eventos`, `mantenimiento_planes` |
+| 9 | `0009_soporte.sql` | `archivos` (+ límite de 2 por OT) |
+| 10 | `0010_reglas.sql` | triggers de stock y estado, vistas `v_avance_orden`, `v_stock_critico`, `v_entregas_semana` |
+| 11 | `0011_rls.sql` | políticas de la sección 12 |
+| 12 | `0012_semilla.sql` | datos de ejemplo (sección 16) |
 
 Si algo sale mal en una migración ya aplicada, se corrige con una **migración
-nueva** (`0012_...`), nunca editando la anterior.
+nueva** (`0013_...`), nunca editando la anterior.
+
+**Cómo se genera la máscara** (trigger `before insert`): el `id` ya está asignado
+cuando corre el trigger, así que la función recibe el id y arma el texto.
+
+```sql
+create or replace function generar_mascara(p_prefijo text, p_id bigint, p_con_anio boolean)
+returns text language sql stable as $$
+  select case when p_con_anio
+    then p_prefijo || '-' || to_char(current_date, 'YY') || '-' || lpad(p_id::text, 3, '0')
+    else p_prefijo || '-' || lpad(p_id::text, 4, '0')
+  end
+$$;
+```
 
 ---
 
@@ -781,29 +876,30 @@ las tablas se cargan tal cual para que la demo no cambie:
 - **Proveedores:** Aceros MX, Ferretería Central, Taller externo HORME.
 
 Los folios de cotización (COT-215…222) y de compra se pueden inventar para la
-semilla; no cambian ninguna pantalla.
+semilla; no cambian ninguna pantalla. Las máscaras se generan solas: en la
+semilla basta con insertar el `id` y dejar que el trigger escriba la máscara.
 
 ---
 
-## 17. Pendientes y dudas (no inventar)
+## 17. Decisiones cerradas (2026-11-06)
 
-Estas decisiones **no** están en el código ni en los documentos y hay que
-confirmarlas antes de escribir la migración:
+El dueño del taller respondió las 8 dudas que bloqueaban el SQL:
 
-1. **Folios automáticos:** hoy son texto. ¿Se generan solos en la base
-   (`OT-1052` consecutivo) o los escribe el usuario?
-2. **Moneda e impuestos:** se asume MXN. ¿Las cotizaciones llevan IVA
-   desglosado o el total ya lo incluye?
-3. **Horario y turnos:** los retardos y horas extra necesitan la hora oficial de
-   entrada por turno. Hoy solo existe "A (07:00 – 15:00)" en un `<option>`.
-4. **Un solo taller:** se asume una sola sucursal. Si hay más, casi todas las
-   tablas necesitan `sucursal_id`.
-5. **Retrabajos:** P-10 menciona "Retrabajo OT-0981". Hoy se puede modelar como
-   una `calidad_inspeccion` con resultado `con_retrabajo`. ¿Basta o se necesita
-   una OT nueva de retrabajo?
-6. **Vigencia de certificaciones:** se guarda `fecha_vencimiento` calculada de
-   `vigencia_meses`, pero no está claro si un curso vence igual para todos.
-7. **Archivos:** ¿peso máximo por plano y cuántos por OT? Define el límite del
-   bucket en Storage.
-8. **Borrado de capturas:** en la demo el operador puede borrar. En producción,
-   ¿se permite borrar o solo corregir dejando registro?
+| # | Duda | Decisión |
+| --- | --- | --- |
+| 1 | Folios | **ID automático + columna `mascara` aparte.** Ej.: `id = 1` → `OT-26-001`. Aplica a usuarios, clientes, empleados, proveedores, materiales, máquinas, cotizaciones, OT y compras. Las tablas hijas solo llevan `id`. |
+| 2 | IVA | **Sí, desglosado:** `subtotal`, `iva` (16 %) y `total`. La tasa vive en `configuracion`. |
+| 3 | Horas | **Solo hora y minuto** (`time(0)`). Los horarios de turno se guardan en `configuracion`. |
+| 4 | Sucursales | **Una sola.** No se agrega `sucursal_id`. |
+| 5 | Retrabajos | **Se marcan en la inspección de calidad**, sin OT nueva. |
+| 6 | Certificaciones | **Un vencimiento por empleado y curso** (`empleado_certificaciones.fecha_vencimiento`). |
+| 7 | Archivos | **1 MB por archivo y 2 archivos por OT.** |
+| 8 | Borrado | **No se borra:** se corrige dejando rastro (`capturas.estado` + `corrige_a_id`). |
+
+Con esto el modelo queda listo para escribir las migraciones.
+
+### Sigue sin definir (no bloquea el modelo)
+
+- Nombre definitivo del producto y licencia.
+- Alojamiento / despliegue.
+- Política de respaldos (InsForge vs Supabase).
