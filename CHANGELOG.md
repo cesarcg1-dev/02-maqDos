@@ -6,6 +6,16 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Añadido
+- **Módulos conectados a InsForge** (lectura y escritura reales): autenticación
+  con `@insforge/sdk`, Clientes (P-07/P-07.1), Cotizaciones (P-08/P-08.1),
+  Órdenes de Trabajo (P-09/P-09.1), Avance de la OT (P-13) y Captura de piezas
+  (P-14).
+- `src/hooks/use-avance-ot.ts`: OT por máscara con su ruta de operaciones,
+  capturas reales y `guardarCapturaDB()`.
+- Rejilla de avance anclada al lunes de la semana actual (14 días calendario) y
+  `HOY` tomado de la fecha real del sistema.
+
+### Añadido
 - **`Docs/MODELO-DATOS.md`**: modelo de datos completo para PostgreSQL (26
   tablas, diagrama ER, reglas de negocio, permisos por rol, orden de migraciones,
   índices, mapa pantalla → tablas y semilla de la demo).

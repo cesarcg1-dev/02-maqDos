@@ -103,6 +103,9 @@ erDiagram
     ordenes ||--o{ archivos : adjunta
 ```
 
+El mismo diagrama, sin nada más, está en `Docs/Diagrama-Modelo-Datos.md` para
+abrirlo o editarlo en herramientas como draw.io.
+
 Bloques:
 
 1. **Acceso:** `usuarios`.

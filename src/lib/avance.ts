@@ -170,32 +170,33 @@ export function ordenPorOt(ot: string): OrdenAvance | undefined {
 
 const DIAS_SEMANA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"] as const;
 
-/** Lunes 2 de noviembre de 2026: inicio de las dos semanas de la demo. */
-const INICIO = new Date(2026, 10, 2);
-
 function isoDe(d: Date) {
   const mes = String(d.getMonth() + 1).padStart(2, "0");
   const dia = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${mes}-${dia}`;
 }
 
-/** Días hábiles de las dos semanas que muestra la pantalla de avance. */
-export const DIAS = Array.from({ length: 14 }, (_, i) => {
-  const d = new Date(INICIO);
-  d.setDate(d.getDate() + i);
+/** Lunes de la semana actual, a las 00:00. */
+function lunesDeHoy() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const offset = (d.getDay() + 6) % 7; // 0 = lunes
+  d.setDate(d.getDate() - offset);
   return d;
-})
-  .filter((d) => d.getDay() !== 0 && d.getDay() !== 6)
-  .map((d) => ({
-    iso: isoDe(d),
-    etiqueta: `${DIAS_SEMANA[d.getDay()] ?? ""} ${d.getDate()}`,
-  }));
+}
 
-/**
- * Fecha de la demo. Los datos ficticios son de noviembre de 2026; al conectar
- * el backend se usará la fecha real (`new Date()`).
- */
-export const HOY = "2026-11-06";
+/** Los 14 días calendario (dos semanas) que muestra la pantalla de avance. */
+export const DIAS = Array.from({ length: 14 }, (_, i) => {
+  const d = lunesDeHoy();
+  d.setDate(d.getDate() - 7 + i);
+  return d;
+}).map((d) => ({
+  iso: isoDe(d),
+  etiqueta: `${DIAS_SEMANA[d.getDay()] ?? ""} ${d.getDate()}`,
+}));
+
+/** Fecha real del día (se usa para marcar los días que aún no aplican). */
+export const HOY = isoDe(new Date());
 
 export function esFuturo(fecha: string) {
   return fecha > HOY;

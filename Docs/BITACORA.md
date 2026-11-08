@@ -1,3 +1,32 @@
+## 2026-11-08 (10) — Diagrama del modelo en archivo aparte
+
+- `Docs/Diagrama-Modelo-Datos.md`: solo el bloque Mermaid del mapa general
+  (mismas 34 relaciones), listo para pegar en draw.io o mermaid.live.
+- `Docs/modelo-datos.png` y `Docs/modelo-datos.svg`: render del mismo diagrama.
+- Referencia agregada en `Docs/MODELO-DATOS.md`.
+
+## 2026-11-08 (9) — Avance de la OT y Captura conectados
+
+- `src/hooks/use-avance-ot.ts`: carga una OT por máscara con su ruta
+  (`orden_operaciones`), capturas reales, nombres de empleado y máquina, y el
+  avance de `v_avance_orden`. Incluye `guardarCapturaDB()`.
+- `/avance` (P-13): rejilla proceso × día calculada en el cliente con las
+  capturas de la base; totales, avance y últimas capturas.
+- `/captura` (P-14): alta real de capturas (fecha, piezas buenas/rechazadas,
+  horas, nota) y recarga inmediata del resumen.
+- Rejilla de días: 14 días calendario anclados al lunes de la semana actual;
+  `HOY` ahora es la fecha real del sistema (antes fija en 2026-11-06).
+- Verificado en navegador: alta de captura → aparece en Avance (512 piezas
+  acumuladas) y persiste tras recargar.
+
+## 2026-11-07 (8) — Modulo Ordenes de Trabajo conectado
+
+- `src/hooks/use-ordenes.ts`: carga ordenes + clientes + cotizaciones + v_avance_orden.
+- `/ordenes`: listado real y Kanban por estado, alta de OT (P-09.1) con cliente,
+  cotizacion origen, pieza, fechas y prioridad.
+- Avance mostrado desde la vista de la base.
+- Verificado end-to-end: alta + persistencia tras recargar.
+
 ## 2026-11-07 (7) — Modulo Cotizaciones conectado
 
 - `src/hooks/use-cotizaciones.ts`: carga cotizaciones + clientes (join client-side).

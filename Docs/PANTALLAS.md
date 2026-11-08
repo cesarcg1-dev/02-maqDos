@@ -76,12 +76,12 @@ Sistema de Gestión del Taller
 | P-06 | Personal (RH)                   | `/personal`            | `personal.tsx` + `personal.lazy.tsx`  | Wireframe, datos ficticios |
 | P-07 | Clientes (CRM)                  | `/clientes`            | `clientes.tsx` + `clientes.lazy.tsx`  | Wireframe, datos ficticios |
 | P-08 | Cotizaciones                    | `/cotizaciones`        | `cotizaciones.tsx` + `.lazy.tsx`      | Conectada a la base (listado + alta) |
-| P-09 | Órdenes de Trabajo              | `/ordenes`             | `ordenes.tsx` + `ordenes.lazy.tsx`    | Demo funcional (listado real + Kanban) |
+| P-09 | Órdenes de Trabajo              | `/ordenes`             | `ordenes.tsx` + `ordenes.lazy.tsx`    | Conectada a la base (listado + Kanban + alta) |
 | P-10 | Producción                      | `/produccion`          | `produccion.tsx` + `produccion.lazy.tsx` | Wireframe, datos ficticios |
 | P-11 | Inventario                      | `/inventario`          | `inventario.tsx` + `inventario.lazy.tsx` | Wireframe, datos ficticios |
 | P-12 | Maquinaria y Activos            | `/maquinaria`          | `maquinaria.tsx` + `maquinaria.lazy.tsx` | Wireframe, datos ficticios |
-| P-13 | Avance de la OT                 | `/avance`              | `avance.tsx` + `avance.lazy.tsx`      | Demo funcional (localStorage) |
-| P-14 | Capturar piezas (operador)      | `/captura`             | `captura.tsx` + `captura.lazy.tsx`    | Demo funcional (localStorage) |
+| P-13 | Avance de la OT                 | `/avance`              | `avance.tsx` + `avance.lazy.tsx`      | Conectada a la base (DB) |
+| P-14 | Capturar piezas (operador)      | `/captura`             | `captura.tsx` + `captura.lazy.tsx`    | Conectada a la base (DB) |
 
 ## Sub-pantallas (formularios y modales)
 
@@ -89,6 +89,7 @@ Sistema de Gestión del Taller
 | ------ | -------------- | ------------------------------------ | -------------------------------------- |
 | P-07.1 | P-07 Clientes  | Alta de cliente y contacto principal | Modal al pulsar "+ Nuevo cliente" en `/clientes` |
 | P-08.1 | P-08 Cotizaciones | Nueva cotización (formulario) | Modal al pulsar "+ Nueva cotización" en `/cotizaciones` |
+| P-09.1 | P-09 Órdenes de Trabajo | Nueva OT (formulario) | Modal al pulsar "+ Nueva OT" en `/ordenes` |
 
 ## Acceso por rol (menú lateral)
 

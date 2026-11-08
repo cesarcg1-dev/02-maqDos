@@ -2,13 +2,32 @@
 
 Estado actual del proyecto. Actualizar al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-11-06
+**Última actualización:** 2026-11-08
 
 ## Dónde va el trabajo
 
-Proyecto en **Fase 3 (modelo de datos)**. Las 14 pantallas existen y navegan con
-datos ficticios; el modelo de datos ya está documentado y el backend de prueba
-(InsForge) está creado y vacío.
+Proyecto en **Fase 4 (conexión de módulos a la base)**. Las 14 pantallas
+existen; los módulos ya conectados a InsForge leen y escriben datos reales, el
+resto sigue con datos ficticios hasta su turno.
+
+## Hecho (2026-11-08)
+
+- **Autenticación real** contra InsForge Auth (`/entrar`, P-01): sesión con
+  cookie httpOnly y refresh automático vía `@insforge/sdk`. 5 usuarios de
+  prueba con su fila en `public.usuarios`.
+- **Clientes** (P-07) conectado: listado desde `clientes` y alta de
+  cliente/contacto (P-07.1).
+- **Cotizaciones** (P-08) conectado: listado con filtro por estado y alta
+  (P-08.1) con subtotal, IVA y total.
+- **Órdenes de Trabajo** (P-09) conectado: listado + Kanban por estado y alta
+  (P-09.1) con cliente, cotización origen, pieza, fechas y prioridad. Avance
+  leído de `v_avance_orden`.
+- **Avance de la OT** (P-13) conectado: ruta de `orden_operaciones` y capturas
+  reales de `capturas`; rejilla de 14 días calendario anclada a la semana real.
+- **Capturar piezas** (P-14) conectado: alta de capturas en `capturas`
+  (buenas, rechazadas, horas y nota) y refresco inmediato del avance.
+- Verificado en navegador: alta de captura → aparece en Avance y persiste tras
+  recargar.
 
 ## Hecho (2026-11-06)
 
@@ -68,13 +87,14 @@ datos ficticios; el modelo de datos ya está documentado y el backend de prueba
 
 ## En curso
 
-- Nada en curso (modelo y migraciones listos; base de datos con datos de ejemplo).
+- Nada en curso. Siguiente módulo por conectar: **Producción** (`/produccion`),
+  que todavía usa datos ficticios.
 
 ## Pendiente (ver MEJORAS.md)
 
-- Autenticacion real: 5 usuarios creados en InsForge Auth + filas en `usuarios`
-  (dueño, operador, gerente, RH, almacén). Login real en `/entrar`.
-- Siguiente: conectar módulos a la base (empezando por Clientes).
-- Conectar modulos a la base (empezando por Clientes y luego OT/Avance/Captura).
-- Fundamentos P0: layout responsivo, estados de carga/vacio/error.
-- Diseno final (fase 6) y pruebas E2E.
+- Conectar a la base los módulos restantes: Producción, Personal, Inventario,
+  Maquinaria, Calidad/Inspección, Entregas, Reportes y el dashboard del operador.
+- Dashboards por rol: `/dashboard/operador` sigue leyendo capturas de
+  `localStorage`; debe usar `capturas` de la base.
+- Estados de carga/vacío/error homogéneos en todos los módulos.
+- Diseño final (fase 6) y pruebas E2E.

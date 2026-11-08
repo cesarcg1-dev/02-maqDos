@@ -49,20 +49,23 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 - [ ] Mini-gráficas reales (recharts ya está instalado).
 
 ### Clientes (CRM)
-- [ ] CRUD completo de clientes y contactos (hoy el alta no guarda nada).
+- [x] Alta de clientes y contactos guardando en la base (P-07.1).
+- [ ] CRUD completo de clientes y contactos (editar y dar de baja con rastro).
 - [ ] Buscador y filtro por oportunidad funcionando de verdad.
 - [ ] Pipeline de oportunidades (Prospecto → Negociación → Ganada) con arrastre o botones.
 - [ ] Historial de trabajos por cliente, vinculado a OT reales.
 
 ### Cotizaciones
-- [ ] Folio automático (COT-xxx).
-- [ ] Cálculo del total: horas × tarifa + materiales, con subtotal/IVA/total.
+- [x] Folio automático por trigger (COT-26-001…).
+- [x] Cálculo del total con subtotal, IVA (16 %) y total.
+- [ ] Cálculo del costo: horas × tarifa + materiales.
 - [ ] Alta dinámica de líneas de material (hoy es un renglón fijo de relleno).
 - [ ] Generar **PDF** de cotización y enviar por correo.
 - [ ] Convertir cotización aceptada → orden de trabajo.
 
 ### Órdenes de Trabajo
-- [ ] Kanban real con cambio de estado (Pendiente → En proceso → Control de calidad → Terminado).
+- [x] Listado y Kanban leyendo `ordenes`, con alta real (P-09.1).
+- [ ] Cambio de estado desde el Kanban (Pendiente → En proceso → Calidad → Terminado).
 - [ ] Asignación de máquina y técnico responsable.
 - [ ] Registro real de tiempos (inicio/fin, piezas buenas/rechazadas por técnico).
 - [ ] Descuento automático de material al registrar consumo.
@@ -99,7 +102,8 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 - [ ] Evaluación de fin de período de prueba.
 
 ### Avance y captura
-- [ ] Guardar capturas en base de datos (hoy viven en `localStorage`).
+- [x] Guardar capturas en la base y calcular el avance con ellas (P-13/P-14).
+- [ ] El dashboard del operador (`/dashboard/operador`) todavía lee de `localStorage`.
 - [ ] Hacer que **Producción** (`/produccion`) tome el avance real de cada OT en
       vez de los porcentajes fijos de la maqueta.
 - [ ] Ruta de fabricación editable por OT (procesos, máquina y operador).
