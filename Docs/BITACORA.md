@@ -1,3 +1,16 @@
+## 2026-11-28 (3) — Login verificado en navegador
+
+- Se levantó `npm run dev` y se probó `/entrar` con Chrome headless mediante
+  `playwright-core` instalado en una carpeta temporal (no se tocó `package.json`).
+- Contraseña incorrecta: la API devolvió 401 y la pantalla mostró "Correo o
+  contraseña incorrectos".
+- Login de `cesarcg1@gmail.com` (dueno): redirección a `/`, sesión con rol
+  `dueno` en `localStorage` y 4 clientes reales en `/clientes`.
+- Login de `ope@prueba.com` (operador): redirección a `/dashboard/operador`.
+- Llamadas a `/api/auth/*` y `/api/database/records/*` del proyecto nuevo en
+  200 (salvo el 401 esperado); sin errores JS. Se actualizaron ESTADO.md y
+  BITACORA.md.
+
 ## 2026-11-28 (2) — Backend InsForge nuevo y usuarios de prueba
 
 - Se creó `taller-maqdos-2026` (ID `d7c69d34-af9b-45f3-8eeb-2a709e03a47b`,

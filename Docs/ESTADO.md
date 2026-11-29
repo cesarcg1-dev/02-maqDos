@@ -29,6 +29,12 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 - **Respaldo revisado:** `20261119_020336.sql.gz` contiene los mismos 5 usuarios
   y datos extra (7 clientes, 9 OT, 6 capturas, 2 cotizaciones). No se restauró
   el dump completo para no traer secretos ni tablas de sistema del proyecto viejo.
+- **Verificado en navegador:** Chrome headless con `playwright-core` instalado en
+  una carpeta temporal (sin cambios en el repo). Contraseña incorrecta → 401 y
+  mensaje "Correo o contraseña incorrectos"; login de `dueno` → `/` con sesión y
+  rol correctos y 4 clientes leídos de la base; login de `operador` →
+  `/dashboard/operador`. Llamadas a la API nuevas en 200; único error de consola
+  fue el 401 esperado de la contraseña incorrecta.
 
 ## Hecho (2026-11-28)
 
@@ -121,14 +127,14 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 
 - Sin bloqueante de backend: el proyecto nuevo está activo, con esquema,
   semilla y usuarios de prueba.
-- Falta probar en navegador que el frontend lee y escribe contra
-  `taller-maqdos-2026`.
+- Login y lectura ya probados en navegador contra `taller-maqdos-2026`; falta
+  probar una escritura desde la interfaz.
 - Siguiente módulo por conectar: **Producción** (`/produccion`), que todavía
   usa datos ficticios.
 
 ## Pendiente (ver MEJORAS.md)
 
-- Verificar en navegador el login y la lectura de datos contra
+- Probar una escritura desde la interfaz (por ejemplo, alta de cliente) contra
   `taller-maqdos-2026`.
 - Si se decide, importar los datos extra del respaldo (3 clientes, 1 OT,
   1 captura y 2 cotizaciones).
