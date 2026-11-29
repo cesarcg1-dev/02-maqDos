@@ -1,3 +1,22 @@
+## 2026-11-28 (2) — Backend InsForge nuevo y usuarios de prueba
+
+- Se creó `taller-maqdos-2026` (ID `d7c69d34-af9b-45f3-8eeb-2a709e03a47b`,
+  `us-east`, `nano`, activo) y quedó enlazado al directorio; reemplaza al
+  proyecto pausado. La CLI instaló skills, amplió `.gitignore` y añadió la
+  sección InsForge en `AGENTS.md`.
+- `.env.local` apunta a la URL y llave anónima nuevas; `src/lib/insforge.ts`
+  perdió el fallback del proyecto viejo. `test`, `lint` y `build` en verde.
+- `db migrations up --all`: 12 migraciones aplicadas. Verificado: 28 tablas,
+  3 vistas; semilla con 4 clientes, 16 empleados, 8 OT, 26 operaciones y
+  5 capturas.
+- Revisado `20261119_020336.sql.gz`: 5 usuarios en `auth.users` y
+  `public.usuarios`, más datos extra. No se restauró el dump completo para no
+  traer secretos ni tablas de sistema del proyecto viejo.
+- Creados 5 usuarios de Auth con contraseñas nuevas guardadas en
+  `.insforge/usuarios-prueba.json` (ignorado). Verificación por correo
+  desactivada para pruebas; 5/5 logins correctos.
+- Se actualizaron ESTADO.md, BITACORA.md y AGENTS.md con este registro.
+
 ## 2026-11-28 (1) — Proyecto en GitHub; InsForge pausado
 
 - Revisión inicial: Fase 4, 6 módulos conectados; `npm run test` (1 prueba)

@@ -6,9 +6,29 @@ Estado actual del proyecto. Actualizar al final de cada sesión de trabajo.
 
 ## Dónde va el trabajo
 
-Proyecto en **Fase 4 (conexión de módulos a la base)**. Las 14 pantallas
-existen; los módulos ya conectados a InsForge leen y escriben datos reales, el
-resto sigue con datos ficticios hasta su turno.
+Proyecto en **Fase 4 (conexión de módulos a la base)** con backend InsForge
+**activo** (`taller-maqdos-2026`). Las 14 pantallas existen; los módulos ya
+conectados leen y escriben datos reales, el resto sigue con datos ficticios.
+
+## Hecho (2026-11-28, noche)
+
+- **Backend nuevo:** InsForge `taller-maqdos-2026`
+  (`d7c69d34-af9b-45f3-8eeb-2a709e03a47b`, `us-east`, `nano`, v2.3.5) activo.
+  Reemplaza a `taller-maqdos` (pausado; restauración cerrada por el cierre de
+  InsForge). La CLI instaló las skills y añadió la sección InsForge en `AGENTS.md`.
+- **App apuntando al backend nuevo:** `.env.local` usa la URL y la llave anónima
+  del proyecto nuevo; `src/lib/insforge.ts` ya no tiene el respaldo del proyecto
+  viejo. `npm run test`, `npm run lint` y `npm run build` en verde.
+- **Base recreada:** 12 migraciones aplicadas (`db migrations up --all`),
+  28 tablas, 3 vistas y semilla (4 clientes, 16 empleados, 8 OT, 26 operaciones
+  y 5 capturas). Triggers y políticas RLS incluidos.
+- **Usuarios de prueba:** 5 cuentas de Auth con fila en `public.usuarios` y roles
+  dueno/operador/gerente/rh/almacen; 5/5 inicios de sesión verificados. Las
+  contraseñas quedaron solo en `.insforge/usuarios-prueba.json` (ignorado por
+  git). La verificación por correo está desactivada en este proyecto de pruebas.
+- **Respaldo revisado:** `20261119_020336.sql.gz` contiene los mismos 5 usuarios
+  y datos extra (7 clientes, 9 OT, 6 capturas, 2 cotizaciones). No se restauró
+  el dump completo para no traer secretos ni tablas de sistema del proyecto viejo.
 
 ## Hecho (2026-11-28)
 
@@ -99,16 +119,20 @@ resto sigue con datos ficticios hasta su turno.
 
 ## En curso
 
-- **Bloqueante:** backend InsForge pausado sin posibilidad de restauración
-  desde la CLI. Falta decidir si se descarga el respaldo desde el dashboard
-  y se migra a otro backend antes de seguir conectando módulos.
-- Siguiente módulo por conectar después de resolver el backend:
-  **Producción** (`/produccion`), que todavía usa datos ficticios.
+- Sin bloqueante de backend: el proyecto nuevo está activo, con esquema,
+  semilla y usuarios de prueba.
+- Falta probar en navegador que el frontend lee y escribe contra
+  `taller-maqdos-2026`.
+- Siguiente módulo por conectar: **Producción** (`/produccion`), que todavía
+  usa datos ficticios.
 
 ## Pendiente (ver MEJORAS.md)
 
-- Resolver el backend: InsForge en pausa, restauración cerrada y sin backups
-  en la CLI; evaluar descarga desde el dashboard y migración.
+- Verificar en navegador el login y la lectura de datos contra
+  `taller-maqdos-2026`.
+- Si se decide, importar los datos extra del respaldo (3 clientes, 1 OT,
+  1 captura y 2 cotizaciones).
+- Reactivar la verificación por correo antes de salir de fase de pruebas.
 - Conectar a la base los módulos restantes: Producción, Personal, Inventario,
   Maquinaria, Calidad/Inspección, Entregas, Reportes y el dashboard del operador.
 - Dashboards por rol: `/dashboard/operador` sigue leyendo capturas de
