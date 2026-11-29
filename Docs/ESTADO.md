@@ -42,6 +42,8 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
   archivos (`landing.tsx` + `landing.lazy.tsx`), estilo wireframe inspirado en
   el proyecto MttoMex (hero oscuro, acento naranja, secciones y CTA a `/entrar`).
   Sin sesión; enlazada desde `/entrar`. `build` regeneró `routeTree.gen.ts`.
+  Publicada en Vercel (`dpl_6gLWByuP53TFmJ6S6gXHWzB6FJYR`); `/landing`
+  verificado con HTTP 200 y sin errores.
 - **Vercel corregido:** el build publicado no tenía `VITE_INSFORGE_URL` ni
   `VITE_INSFORGE_ANON_KEY`, por lo que el SDK apuntaba a `localhost:7130` y
   cualquier error se mostraba como "contraseña incorrecta". Se inició sesión en

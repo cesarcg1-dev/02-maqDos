@@ -13,6 +13,10 @@
   pantallas. M-01 quedó marcado como terminado en `MEJORAS.md`.
 - `npm run build` regeneró `src/routeTree.gen.ts` y compiló el chunk
   `landing.lazy` sin errores. `test` y `lint` en verde.
+- Con autorización del dueño se desplegó en Vercel:
+  `dpl_6gLWByuP53TFmJ6S6gXHWzB6FJYR`, aliasado a
+  `https://02maqdos.vercel.app`. Verificado `/landing`: HTTP 200, H1 y pie
+  correctos, sin errores de consola.
 
 ## 2026-11-28 (5) — Landing page en la hoja de ruta; MEJORAS.md → ROADMAP.md
 
