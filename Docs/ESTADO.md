@@ -2,13 +2,25 @@
 
 Estado actual del proyecto. Actualizar al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-11-08
+**Última actualización:** 2026-11-28
 
 ## Dónde va el trabajo
 
 Proyecto en **Fase 4 (conexión de módulos a la base)**. Las 14 pantallas
 existen; los módulos ya conectados a InsForge leen y escriben datos reales, el
 resto sigue con datos ficticios hasta su turno.
+
+## Hecho (2026-11-28)
+
+- **Repositorio en GitHub:** el dueño creó `cesarcg1-dev/02-maqDos` (público).
+  Se agregó `origin` y se subió la rama local `master` como `main`
+  (commit `a69e49b`); tracking `master...origin/main` verificado.
+- **Revisión del proyecto:** `npm run test` en verde (1 prueba) y
+  `npm run lint` con 0 errores y 7 avisos de Fast Refresh.
+- **InsForge pausado:** `projects get` reporta `taller-maqdos` en estado
+  `paused`. `projects restore` fue rechazado con `RESTORE_DISABLED`
+  (InsForge está cerrando operaciones) y `backups list` no muestra
+  respaldos desde la CLI. El backend sigue sin conexión.
 
 ## Hecho (2026-11-08)
 
@@ -87,11 +99,16 @@ resto sigue con datos ficticios hasta su turno.
 
 ## En curso
 
-- Nada en curso. Siguiente módulo por conectar: **Producción** (`/produccion`),
-  que todavía usa datos ficticios.
+- **Bloqueante:** backend InsForge pausado sin posibilidad de restauración
+  desde la CLI. Falta decidir si se descarga el respaldo desde el dashboard
+  y se migra a otro backend antes de seguir conectando módulos.
+- Siguiente módulo por conectar después de resolver el backend:
+  **Producción** (`/produccion`), que todavía usa datos ficticios.
 
 ## Pendiente (ver MEJORAS.md)
 
+- Resolver el backend: InsForge en pausa, restauración cerrada y sin backups
+  en la CLI; evaluar descarga desde el dashboard y migración.
 - Conectar a la base los módulos restantes: Producción, Personal, Inventario,
   Maquinaria, Calidad/Inspección, Entregas, Reportes y el dashboard del operador.
 - Dashboards por rol: `/dashboard/operador` sigue leyendo capturas de

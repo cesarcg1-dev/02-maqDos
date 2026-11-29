@@ -1,3 +1,17 @@
+## 2026-11-28 (1) — Proyecto en GitHub; InsForge pausado
+
+- Revisión inicial: Fase 4, 6 módulos conectados; `npm run test` (1 prueba)
+  y `npm run lint` (0 errores, 7 avisos de Fast Refresh) en verde; git sin
+  cambios en `master`.
+- El dueño creó el repo público `cesarcg1-dev/02-maqDos`. Se agregó `origin`
+  y se ejecutó `git push -u origin master:main`; GitHub quedó en `a69e49b`
+  con tracking `master...origin/main`. No se crearon commits nuevos.
+- `npx -y @insforge/cli projects get`: `taller-maqdos` en estado `paused`.
+- `projects restore` falló con `RESTORE_DISABLED: InsForge is winding down:
+  restores are closed`; `backups list` → `No backups found`. Sin cambios en
+  la base; el proyecto sigue sin backend activo.
+- Se actualizaron ESTADO.md y BITACORA.md con este registro.
+
 ## 2026-11-08 (10) — Diagrama del modelo en archivo aparte
 
 - `Docs/Diagrama-Modelo-Datos.md`: solo el bloque Mermaid del mapa general
