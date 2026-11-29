@@ -1,3 +1,22 @@
+## 2026-11-28 (4) — Variables de InsForge en Vercel
+
+- El usuario reportó "contraseña incorrecta" en `https://02maqdos.vercel.app/entrar`.
+  El bundle publicado no contenía `VITE_INSFORGE_URL` ni
+  `VITE_INSFORGE_ANON_KEY`: la prueba con una cuenta válida mostró
+  `POST http://localhost:7130/api/auth/sessions` con `ERR_CONNECTION_REFUSED`.
+  El mensaje genérico de `iniciarSesion()` enmascaraba el error de red.
+- El dueño inició sesión en la CLI de Vercel (`cesarcg1-6147`). Se enlazó el
+  directorio a `chacdev/02maqdos` y se cargaron ambas variables en
+  production, preview y development, leyendo los valores de `.env.local` sin
+  mostrarlos en el chat.
+- Con autorización explícita se ejecutó `vercel --prod --yes`: despliegue
+  `dpl_ai7sN71Q7Ysi4WNxTcTdsd3dvD72`, aliasado a `https://02maqdos.vercel.app`.
+- Repetida la prueba en navegador: login → `/`, `POST /api/auth/sessions` y
+  consulta a `usuarios` en 200 contra `x7c68fi7.us-east.insforge.app`, sin
+  errores de consola.
+- `vercel link` añadió `.vercel` y `.env*` a `.gitignore`. Se actualizaron
+  ESTADO.md y BITACORA.md.
+
 ## 2026-11-28 (3) — Login verificado en navegador
 
 - Se levantó `npm run dev` y se probó `/entrar` con Chrome headless mediante

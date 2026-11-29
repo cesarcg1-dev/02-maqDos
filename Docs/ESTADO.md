@@ -35,6 +35,13 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
   rol correctos y 4 clientes leídos de la base; login de `operador` →
   `/dashboard/operador`. Llamadas a la API nuevas en 200; único error de consola
   fue el 401 esperado de la contraseña incorrecta.
+- **Vercel corregido:** el build publicado no tenía `VITE_INSFORGE_URL` ni
+  `VITE_INSFORGE_ANON_KEY`, por lo que el SDK apuntaba a `localhost:7130` y
+  cualquier error se mostraba como "contraseña incorrecta". Se inició sesión en
+  la CLI de Vercel, se enlazó `chacdev/02maqdos`, se cargaron ambas variables en
+  production/preview/development y se redesplegó (`dpl_ai7sN71Q7Ysi4WNxTcTdsd3dvD72`).
+  Verificado en `https://02maqdos.vercel.app/entrar`: login → `/`, API nueva en
+  200 y sin errores de consola. `.gitignore` ahora ignora `.vercel` y `.env*`.
 
 ## Hecho (2026-11-28)
 
@@ -127,8 +134,9 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 
 - Sin bloqueante de backend: el proyecto nuevo está activo, con esquema,
   semilla y usuarios de prueba.
-- Login y lectura ya probados en navegador contra `taller-maqdos-2026`; falta
-  probar una escritura desde la interfaz.
+- Login y lectura probados en navegador, tanto en local como en la versión de
+  Vercel, contra `taller-maqdos-2026`; falta probar una escritura desde la
+  interfaz.
 - Siguiente módulo por conectar: **Producción** (`/produccion`), que todavía
   usa datos ficticios.
 
