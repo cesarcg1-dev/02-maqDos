@@ -1,4 +1,4 @@
-# MEJORAS.md — Hoja de ruta y pendientes
+# ROADMAP.md — Hoja de ruta y pendientes
 
 De wireframes (esqueleto visual con datos ficticios) a sistema real de gestión del taller.
 Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
@@ -127,6 +127,9 @@ Marcar con `[x]` lo terminado. Prioridad: **P0** = antes de funcionalidad ·
 
 ## P2 — Calidad y entrega
 
+- [ ] **Landing page pública** del proyecto: presentación del sistema para el
+      taller (beneficios, capturas y enlace a `/entrar`). Falta decidir si vive
+      en este mismo proyecto de Vercel o en un sitio aparte.
 - [ ] Pruebas unitarias del cálculo de cotización y de los KPIs.
 - [ ] Ampliar `src/test/app-routing.test.tsx` a todas las rutas.
 - [ ] CI en GitHub Actions: `lint` + `test` + `build`.

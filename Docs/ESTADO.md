@@ -35,6 +35,9 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
   rol correctos y 4 clientes leídos de la base; login de `operador` →
   `/dashboard/operador`. Llamadas a la API nuevas en 200; único error de consola
   fue el 401 esperado de la contraseña incorrecta.
+- **Hoja de ruta:** se agregó la tarea de landing page pública en P2 y
+  `MEJORAS.md` pasó a llamarse `ROADMAP.md` (con `git mv`); referencias
+  actualizadas en todos los documentos.
 - **Vercel corregido:** el build publicado no tenía `VITE_INSFORGE_URL` ni
   `VITE_INSFORGE_ANON_KEY`, por lo que el SDK apuntaba a `localhost:7130` y
   cualquier error se mostraba como "contraseña incorrecta". Se inició sesión en
@@ -140,7 +143,7 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 - Siguiente módulo por conectar: **Producción** (`/produccion`), que todavía
   usa datos ficticios.
 
-## Pendiente (ver MEJORAS.md)
+## Pendiente (ver ROADMAP.md)
 
 - Probar una escritura desde la interfaz (por ejemplo, alta de cliente) contra
   `taller-maqdos-2026`.

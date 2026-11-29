@@ -58,7 +58,7 @@ Los módulos aún no conectados siguen con datos ficticios en los componentes.
 ## Documentación
 
 - Al terminar una tarea relevante, actualizar `Docs/BITACORA.md` y `Docs/ESTADO.md`.
-- Si se toma una decisión técnica importante, anotarla en `MEJORAS.md` o en
+- Si se toma una decisión técnica importante, anotarla en `ROADMAP.md` o en
   `Docs/ARQUITECTURA.md`.
 - **No inventar**: si un dato no está en el código ni en los documentos, preguntar
   o decir que no se sabe.

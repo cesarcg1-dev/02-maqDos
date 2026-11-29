@@ -5,7 +5,7 @@ Sistema de gestión para un **taller de maquinado**: clientes (CRM), cotizacione
 
 > **Estado actual:** el proyecto contiene los **wireframes** (esqueleto visual con
 > datos ficticios). Todavía no hay backend, base de datos ni autenticación.
-> Ver [Docs/ESTADO.md](Docs/ESTADO.md) para el avance y [MEJORAS.md](MEJORAS.md)
+> Ver [Docs/ESTADO.md](Docs/ESTADO.md) para el avance y [ROADMAP.md](ROADMAP.md)
 > para la hoja de ruta hacia el sistema real.
 
 ## Requisitos
@@ -57,7 +57,7 @@ Docs/              Documentación del proyecto (estado, bitácora, alcance...)
 - [Docs/MODELO-DATOS.md](Docs/MODELO-DATOS.md) — tablas, relaciones y reglas de la base de datos
 - [Docs/PANTALLAS.md](Docs/PANTALLAS.md) — inventario de pantallas (P-01…P-14)
 - [Docs/PLAN.md](Docs/PLAN.md) — fases para llevar la maqueta a producción
-- [MEJORAS.md](MEJORAS.md) — pendientes y hoja de ruta
+- [ROADMAP.md](ROADMAP.md) — pendientes y hoja de ruta
 - [CONTRIBUTING.md](CONTRIBUTING.md) — cómo trabajar en el repo
 - [AGENTS.md](AGENTS.md) — reglas para asistentes de IA
 

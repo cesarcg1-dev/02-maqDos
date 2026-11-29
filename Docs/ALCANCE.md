@@ -130,7 +130,7 @@ tablero de control.
 - Descuento automático de inventario y vinculación cotización → OT.
 - Facturación/CFDI, nómina, contabilidad.
 - Multi-sucursal, multi-empresa, aplicación móvil nativa.
-- Reportes exportables (CSV/Excel/PDF) — ver `MEJORAS.md`.
+- Reportes exportables (CSV/Excel/PDF) — ver `ROADMAP.md`.
 
 ## Reglas del negocio detectadas en los wireframes
 

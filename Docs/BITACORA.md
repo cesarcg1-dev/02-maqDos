@@ -1,3 +1,13 @@
+## 2026-11-28 (5) — Landing page en la hoja de ruta; MEJORAS.md → ROADMAP.md
+
+- Se agregó en P2 la tarea de crear la **landing page pública** del proyecto
+  (beneficios, capturas y enlace a `/entrar`), con la decisión pendiente de si
+  vive en este proyecto de Vercel o en un sitio aparte.
+- El dueño pidió cambiar el nombre de `MEJORAS.md` a `ROADMAP.md` en la raíz.
+  Se hizo con `git mv` para conservar el historial y se actualizaron todas las
+  referencias en `AGENTS.md`, `CHANGELOG.md`, `README.md`, `Docs/ALCANCE.md`,
+  `Docs/ESTADO.md`, `Docs/PANTALLAS.md` y esta bitácora. No hubo cambios de código.
+
 ## 2026-11-28 (4) — Variables de InsForge en Vercel
 
 - El usuario reportó "contraseña incorrecta" en `https://02maqdos.vercel.app/entrar`.
@@ -239,7 +249,7 @@
   componentes de `src/components/ui/` y `wf.tsx` (inofensivos; shadcn/ui no se
   modifica). Código de salida 0.
 - No se instaló nada nuevo: las dependencias ya estaban en `devDependencies`.
-- Se retiró de `MEJORAS.md` la tarea pendiente de crear la configuración.
+- Se retiró de `ROADMAP.md` la tarea pendiente de crear la configuración.
 
 ## 2026-11-06 (tarde) — Entrada por usuario y dashboards por rol
 
@@ -333,4 +343,4 @@
   usar `npm run dev` o "Simple Browser" de VS Code con la URL localhost:8080.
 
 **Pendiente para la próxima sesión:** decidir backend/base de datos y alojamiento
-(ver `MEJORAS.md`, sección "Decisiones pendientes").
+(ver `ROADMAP.md`, sección "Decisiones pendientes").

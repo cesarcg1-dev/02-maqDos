@@ -95,4 +95,4 @@ Este proyecto usa versionado [SemVer](https://semver.org/lang/es/).
 - Primer commit `abf3020` en rama `master`.
 
 ### Pendiente
-- Backend y persistencia (ver `MEJORAS.md`).
+- Backend y persistencia (ver `ROADMAP.md`).

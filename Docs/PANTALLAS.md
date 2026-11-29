@@ -120,7 +120,7 @@ P-01 es la única pantalla accesible **sin sesión**; el resto redirige a `/entr
   `src/lib/session.ts` y se expone con `src/hooks/use-sesion.ts`. Todavía no hay
   contraseña ni backend.
 - El bloqueo por **URL directa** no existe aún: el filtro es solo del menú. Los
-  permisos reales en el servidor están en `MEJORAS.md` (sección "Acceso por rol").
+  permisos reales en el servidor están en `ROADMAP.md` (sección "Acceso por rol").
 - **P-09, P-13 y P-14 comparten datos reales de la demo**: el listado de OT y su
   avance se calculan con las capturas del operador, guardadas en `localStorage`
   (`taller.avance`) desde `src/lib/avance.ts` y expuestas con
