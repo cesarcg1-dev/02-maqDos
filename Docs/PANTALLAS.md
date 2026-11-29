@@ -1,7 +1,7 @@
 # Docs/PANTALLAS.md
 
 Inventario de pantallas del sistema, con un ID fijo por pantalla.
-Última actualización: 2026-11-06.
+Última actualización: 2026-11-28.
 
 ## Cómo leer los IDs
 
@@ -22,6 +22,10 @@ Inventario de pantallas del sistema, con un ID fijo por pantalla.
 Sistema de Gestión del Taller
 │
 ├── ACCESO
+│   ├── P-15 · Landing page pública
+│   │          URL: /landing
+│   │          Archivos: landing.tsx + landing.lazy.tsx
+│   │          Acceso: sin sesión
 │   └── P-01 · Entrada / login simulado
 │              URL: /entrar
 │              Archivos: entrar.tsx + entrar.lazy.tsx
@@ -82,6 +86,7 @@ Sistema de Gestión del Taller
 | P-12 | Maquinaria y Activos            | `/maquinaria`          | `maquinaria.tsx` + `maquinaria.lazy.tsx` | Wireframe, datos ficticios |
 | P-13 | Avance de la OT                 | `/avance`              | `avance.tsx` + `avance.lazy.tsx`      | Conectada a la base (DB) |
 | P-14 | Capturar piezas (operador)      | `/captura`             | `captura.tsx` + `captura.lazy.tsx`    | Conectada a la base (DB) |
+| P-15 | Landing page pública            | `/landing`             | `landing.tsx` + `landing.lazy.tsx`    | Pública, sin sesión      |
 
 ## Sub-pantallas (formularios y modales)
 
@@ -109,8 +114,9 @@ Sistema de Gestión del Taller
 | P-12 | Maquinaria            | ✓     | ✓        | ✓       |         | ✓             |
 | P-13 | Avance de la OT       | ✓     | ✓        | ✓       |         |               |
 | P-14 | Capturar piezas       |       | ✓        |         |         |               |
+| P-15 | Landing page          | —     | —        | —       | —       | —             |
 
-P-01 es la única pantalla accesible **sin sesión**; el resto redirige a `/entrar`.
+P-01 y P-15 son las únicas pantallas accesibles **sin sesión**; el resto redirige a `/entrar`.
 
 ## Notas
 

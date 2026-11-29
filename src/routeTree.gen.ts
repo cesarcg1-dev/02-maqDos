@@ -16,6 +16,7 @@ import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as CotizacionesRouteImport } from './routes/cotizaciones'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as InventarioRouteImport } from './routes/inventario'
+import { Route as LandingRouteImport } from './routes/landing'
 import { Route as MaquinariaRouteImport } from './routes/maquinaria'
 import { Route as OrdenesRouteImport } from './routes/ordenes'
 import { Route as PersonalRouteImport } from './routes/personal'
@@ -59,6 +60,11 @@ const InventarioRoute = InventarioRouteImport.update({
   path: '/inventario',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/inventario.lazy').then((d) => d.Route))
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/landing.lazy').then((d) => d.Route))
 const MaquinariaRoute = MaquinariaRouteImport.update({
   id: '/maquinaria',
   path: '/maquinaria',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/cotizaciones': typeof CotizacionesRoute
   '/entrar': typeof EntrarRoute
   '/inventario': typeof InventarioRoute
+  '/landing': typeof LandingRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
   '/personal': typeof PersonalRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/cotizaciones': typeof CotizacionesRoute
   '/entrar': typeof EntrarRoute
   '/inventario': typeof InventarioRoute
+  '/landing': typeof LandingRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
   '/personal': typeof PersonalRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/cotizaciones': typeof CotizacionesRoute
   '/entrar': typeof EntrarRoute
   '/inventario': typeof InventarioRoute
+  '/landing': typeof LandingRoute
   '/maquinaria': typeof MaquinariaRoute
   '/ordenes': typeof OrdenesRoute
   '/personal': typeof PersonalRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/cotizaciones'
     | '/entrar'
     | '/inventario'
+    | '/landing'
     | '/maquinaria'
     | '/ordenes'
     | '/personal'
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/cotizaciones'
     | '/entrar'
     | '/inventario'
+    | '/landing'
     | '/maquinaria'
     | '/ordenes'
     | '/personal'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/cotizaciones'
     | '/entrar'
     | '/inventario'
+    | '/landing'
     | '/maquinaria'
     | '/ordenes'
     | '/personal'
@@ -209,6 +221,7 @@ export interface RootRouteChildren {
   CotizacionesRoute: typeof CotizacionesRoute
   EntrarRoute: typeof EntrarRoute
   InventarioRoute: typeof InventarioRoute
+  LandingRoute: typeof LandingRoute
   MaquinariaRoute: typeof MaquinariaRoute
   OrdenesRoute: typeof OrdenesRoute
   PersonalRoute: typeof PersonalRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/inventario'
       fullPath: '/inventario'
       preLoaderRoute: typeof InventarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maquinaria': {
@@ -329,6 +349,7 @@ const rootRouteChildren: RootRouteChildren = {
   CotizacionesRoute: CotizacionesRoute,
   EntrarRoute: EntrarRoute,
   InventarioRoute: InventarioRoute,
+  LandingRoute: LandingRoute,
   MaquinariaRoute: MaquinariaRoute,
   OrdenesRoute: OrdenesRoute,
   PersonalRoute: PersonalRoute,

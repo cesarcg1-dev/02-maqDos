@@ -1,4 +1,4 @@
-import { createLazyFileRoute, useNavigate } from "@tanstack/react-router";
+import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { iniciarSesion } from "@/lib/auth";
 import { guardarSesion } from "@/lib/session";
@@ -108,6 +108,11 @@ function Entrar() {
 
         <p className="text-center text-[11px] text-muted-foreground">
           Autenticación real contra InsForge. Usuarios de prueba: cesarcg1@gmail.com, ope@prueba.com, pro@prueba.com, rh@preueba.com, alm@prueba.com.
+        </p>
+        <p className="text-center text-[11px]">
+          <Link to="/landing" className="text-muted-foreground underline underline-offset-2 hover:text-foreground">
+            Ver la presentación del sistema
+          </Link>
         </p>
         <p className="text-center text-[11px] text-muted-foreground">P-01 · Entrada / login · /entrar</p>
       </div>

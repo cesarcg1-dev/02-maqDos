@@ -1,3 +1,19 @@
+## 2026-11-28 (6) — M-01: landing page pública
+
+- El dueño pidió usar como referencia `C:\Users\lench\Desktop\01-mttoMexApp\mttoMex`.
+  Su landing es HTML estático con hero oscuro, acento naranja, secciones de
+  servicios, cuatro pasos, beneficios y CTA; se adaptó al estilo wireframe de
+  este proyecto React/Tailwind.
+- Nueva ruta pública `/landing` con ID **P-15**: `src/routes/landing.tsx`
+  (ruta y `head`) y `src/routes/landing.lazy.tsx` (componente). Incluye hero,
+  tres módulos, cuatro pasos, beneficios, CTA a `/entrar` y pie `P-15`.
+- Se registró en la tabla `PANTALLAS` de `src/components/wf.tsx` y en
+  `Docs/PANTALLAS.md`; se añadió un enlace desde `/entrar`. Se actualizaron
+  `AGENTS.md`, `Docs/ARQUITECTURA.md`, `README.md` y `Docs/ESTADO.md` a 15
+  pantallas. M-01 quedó marcado como terminado en `MEJORAS.md`.
+- `npm run build` regeneró `src/routeTree.gen.ts` y compiló el chunk
+  `landing.lazy` sin errores. `test` y `lint` en verde.
+
 ## 2026-11-28 (5) — Landing page en la hoja de ruta; MEJORAS.md → ROADMAP.md
 
 - Se agregó en P2 la tarea de crear la **landing page pública** del proyecto

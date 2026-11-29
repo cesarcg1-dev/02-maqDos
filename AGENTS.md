@@ -28,7 +28,7 @@ Los módulos aún no conectados siguen con datos ficticios en los componentes.
   `<modulo>.lazy.tsx` (componente, `createLazyFileRoute`). La app debe sentirse
   ligera en celular: nada de dependencias pesadas importadas de forma
   estática; si hacen falta, `import()` bajo demanda.
-- **Identificación de pantallas:** cada pantalla tiene un ID (`P-01`…`P-14`)
+- **Identificación de pantallas:** cada pantalla tiene un ID (`P-01`…`P-15`)
   registrado en `Docs/PANTALLAS.md` y un pie de página con su número y ruta
   (ver `Docs/ARQUITECTURA.md` → "Identificación de pantallas"). Una ruta nueva
   se registra en ambos lugares y en la tabla `PANTALLAS` de

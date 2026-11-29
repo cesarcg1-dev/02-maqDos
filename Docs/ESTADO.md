@@ -7,7 +7,7 @@ Estado actual del proyecto. Actualizar al final de cada sesión de trabajo.
 ## Dónde va el trabajo
 
 Proyecto en **Fase 4 (conexión de módulos a la base)** con backend InsForge
-**activo** (`taller-maqdos-2026`). Las 14 pantallas existen; los módulos ya
+**activo** (`taller-maqdos-2026`). Las 15 pantallas existen; los módulos ya
 conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 
 ## Hecho (2026-11-28, noche)
@@ -38,6 +38,10 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 - **Hoja de ruta:** se agregó la tarea de landing page pública en P2 y
   `MEJORAS.md` pasó a llamarse `ROADMAP.md` (con `git mv`); referencias
   actualizadas en todos los documentos.
+- **M-01 terminado:** landing page pública en `/landing` (P-15), con dos
+  archivos (`landing.tsx` + `landing.lazy.tsx`), estilo wireframe inspirado en
+  el proyecto MttoMex (hero oscuro, acento naranja, secciones y CTA a `/entrar`).
+  Sin sesión; enlazada desde `/entrar`. `build` regeneró `routeTree.gen.ts`.
 - **Vercel corregido:** el build publicado no tenía `VITE_INSFORGE_URL` ni
   `VITE_INSFORGE_ANON_KEY`, por lo que el SDK apuntaba a `localhost:7130` y
   cualquier error se mostraba como "contraseña incorrecta". Se inició sesión en
@@ -131,7 +135,7 @@ conectados leen y escriben datos reales, el resto sigue con datos ficticios.
 - **Órdenes de Trabajo** (`/ordenes`, P-09): listado real y Kanban por etapa,
   con avance calculado desde las capturas, buscador, filtro y "Ver detalle"
   hacia `/avance?ot=…`.
-- Inventario de pantallas con IDs en `Docs/PANTALLAS.md` (`P-01` a `P-14`).
+- Inventario de pantallas con IDs en `Docs/PANTALLAS.md` (`P-01` a `P-15`).
 
 ## En curso
 

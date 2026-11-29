@@ -48,6 +48,7 @@ const navPorRol = {
 
 const PANTALLAS: Record<string, { id: string; nombre: string }> = {
   "/entrar": { id: "P-01", nombre: "Entrada / login" },
+  "/landing": { id: "P-15", nombre: "Landing page pública" },
   "/": { id: "P-02", nombre: "Centro de Control (Dueño)" },
   "/dashboard/operador": { id: "P-03", nombre: "Dashboard del Operador" },
   "/dashboard/gerente": { id: "P-04", nombre: "Dashboard del Gerente" },

@@ -60,7 +60,7 @@ src/
 
 ## Rutas
 
-Inventario con ID por pantalla (`P-01`…`P-14`): ver
+Inventario con ID por pantalla (`P-01`…`P-15`): ver
 [`Docs/PANTALLAS.md`](./PANTALLAS.md).
 
 Cada ruta se compone de dos archivos (ver "Principios del proyecto"):
